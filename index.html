@@ -3,13 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meevbrandz | Graphics Portfolio</title>
-    <meta name="description" content="Minimal graphics portfolio by Meevbrandz.">
+    <title>Meevbrandz | Visual Identity &amp; Branding Studio in Lagos</title>
+    <meta name="description" content="Meevbrandz is a design studio crafting logos, brand identities and graphics that drive visibility and growth. See our portfolio, services and pricing." />
+    <meta name="author" content="Meevbrandz" />
+    <link rel="canonical" href="https://meevbrandz.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#000000" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meevbrandz" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:title" content="Meevbrandz | Visual Identity &amp; Branding" />
+    <meta property="og:description" content="We craft timeless brands through simplicity, precision, and clarity that drive visibility and growth." />
+    <meta property="og:url" content="https://meevbrandz.com/" />
+    <meta property="og:image" content="https://meevbrandz.com/assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Meevbrandz - Visual Identity and Branding Studio" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meevbrandz | Visual Identity &amp; Branding" />
+    <meta name="twitter:description" content="We craft timeless brands through simplicity, precision, and clarity that drive visibility and growth." />
+    <meta name="twitter:image" content="https://meevbrandz.com/assets/images/og-image.jpg" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Meevbrandz",
+      "url": "https://meevbrandz.com/",
+      "image": "https://meevbrandz.com/assets/images/og-image.jpg",
+      "description": "Design studio for visual identity, logo design and branding.",
+      "areaServed": "NG",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lagos",
+        "addressCountry": "NG"
+      },
+      "sameAs": [
+        "https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr",
+        "https://pin.it/4nW8w15Vr",
+        "https://instagram.com/meevbrandz.initiatives"
+      ]
+    }
+    </script>
     
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
           integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
           crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
     <link rel="apple-touch-icon" href="assets/images/logo.avif">
@@ -69,7 +113,7 @@
         /* ==================== SMALLER MARQUEE ==================== */
         .marquee-container {
             background: #000;
-            padding: 14px 0;               /* Reduced height */
+            padding: 14px 0;
             overflow: hidden;
             white-space: nowrap;
             position: relative;
@@ -86,25 +130,22 @@
             color: #fff;
             font-family: 'Inter', sans-serif;
             font-weight: 500;
-            font-size: 1.1rem;             /* Smaller text */
+            font-size: 1.1rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin-right: 3rem;            /* Space between repeats */
+            margin-right: 3rem;
             opacity: 0.9;
         }
 
-        /* Infinite scroll animation */
         @keyframes marquee {
             0%   { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
 
-        /* Pause on hover (optional but nice) */
         .marquee-container:hover .marquee-content {
             animation-play-state: paused;
         }
 
-        /* Responsive – even smaller on mobile */
         @media (max-width: 640px) {
             .marquee-container { padding: 10px 0; }
             .marquee-item {
@@ -114,6 +155,8 @@
         }
         /* ========================================================= */
     </style>
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/images/favicon-192.png">
 </head>
 <body>
     <div class="noise-overlay"></div>
@@ -121,7 +164,7 @@
     <nav class="navbar">
         <div class="container nav-container">
             <a href="/" class="logo">
-                <img src="assets/images/logo.avif" alt="Meevbrandz" class="logo-img">
+                <img src="assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
                 <span class="logo-text">Meevbrandz</span>
             </a>
             <div class="mobile-menu-btn" aria-expanded="false">☰</div>
@@ -140,7 +183,7 @@
 
     <section class="hero">
         <div class="video-bg">
-            <video autoplay muted loop playsinline preload="auto">
+            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
                 <source src="assets/videos/hero-bg.mp4" type="video/mp4">
                 Your browser does not support HTML5 video.
             </video>
@@ -161,7 +204,6 @@
         </div>
     </section>
 
-    <!-- Smaller marquee -->
     <div class="marquee-container">
         <div class="marquee-content">
             <span class="marquee-item">Branding • Digital Design • Art Direction • Motion • UI/UX • Strategy • </span>
@@ -169,12 +211,11 @@
         </div>
     </div>
 
-    <!-- Rest of your sections remain unchanged -->
     <section class="section container">
         <div class="grid grid-2">
             <div class="reveal-up">
                 <div class="gallery-item" style="height:600px;overflow:hidden;">
-                    <img src="assets/images/meev-opt.avif" alt="Meevbrandz" loading="lazy" decoding="async" 
+                    <img src="assets/images/meev-opt.avif" alt="Meevbrandz creative studio workspace" loading="lazy" decoding="async" 
                          width="1400" height="933" style="width:100%;height:100%;object-fit:cover;">
                 </div>
             </div>
@@ -190,23 +231,20 @@
         </div>
     </section>
 
-    <!-- ... the rest of your existing code (Completed Projects, Clients, Footer, etc.) ... -->
-    <!-- (I kept everything else exactly the same to avoid breaking anything) -->
-
     <section class="section" style="background:var(--gray-light);">
         <div class="container">
             <h2 class="reveal-up" style="text-align:center;margin-bottom:var(--spacing-lg);">Completed Projects</h2>
             <div class="gallery-grid">
                 <div class="gallery-item reveal-up delay-1">
-                    <img src="assets/images/smile.avif" alt="smile In Project" loading="lazy" width="800" height="1000">
+                    <img src="assets/images/smile.avif" alt="Smile In brand identity project by Meevbrandz" loading="lazy" width="800" height="1000">
                     <div class="gallery-overlay"><h3>smile In Project</h3></div>
                 </div>
                 <div class="gallery-item reveal-up delay-1">
-                    <img src="assets/images/fitin.avif" alt="Fit In Project" loading="lazy" width="800" height="1000">
+                    <img src="assets/images/fitin.avif" alt="Fit In branding project by Meevbrandz" loading="lazy" width="800" height="1000">
                     <div class="gallery-overlay"><h3>Fit In Project</h3></div>
                 </div>
                 <div class="gallery-item reveal-up delay-2">
-                    <img src="assets/images/design.avif" alt="October Project" loading="lazy" width="800" height="1000">
+                    <img src="assets/images/design.avif" alt="October graphic design project by Meevbrandz" loading="lazy" width="800" height="1000">
                     <div class="gallery-overlay"><h3>October Project</h3></div>
                 </div>
             </div>
@@ -224,20 +262,20 @@
             </h2>
 
             <div class="clients-grid">
-                <img src="assets/images/clients/client1.avif" alt="Client 1" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client2.avif" alt="Client 2" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client3.avif" alt="Client 3" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client4.avif" alt="Client 4" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client5.avif" alt="Client 5" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client6.avif" alt="Client 6" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client7.avif" alt="Client 7" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client8.avif" alt="Client 8" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client9.jpeg" alt="Client 9" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client10.jpeg" alt="Client 12" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client11.jpeg" alt="Client 11" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client12.jpeg" alt="Client 12" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client13.jpeg" alt="Client 13" class="client-logo" loading="lazy">
-                <img src="assets/images/clients/client14.jpeg" alt="Client 8" class="client-logo" loading="lazy">                
+                <img src="assets/images/clients/client1.avif" alt="Meevbrandz client logo 1" class="client-logo" loading="lazy" width="1080" height="1080">
+                <img src="assets/images/clients/client2.avif" alt="Meevbrandz client logo 2" class="client-logo" loading="lazy" width="1080" height="1080">
+                <img src="assets/images/clients/client3.avif" alt="Meevbrandz client logo 3" class="client-logo" loading="lazy" width="1080" height="1080">
+                <img src="assets/images/clients/client4.avif" alt="Meevbrandz client logo 4" class="client-logo" loading="lazy" width="500" height="500">
+                <img src="assets/images/clients/client5.avif" alt="Meevbrandz client logo 5" class="client-logo" loading="lazy" width="1080" height="1080">
+                <img src="assets/images/clients/client6.avif" alt="Meevbrandz client logo 6" class="client-logo" loading="lazy" width="1600" height="1600">
+                <img src="assets/images/clients/client7.avif" alt="Meevbrandz client logo 7" class="client-logo" loading="lazy" width="1600" height="1600">
+                <img src="assets/images/clients/client8.avif" alt="Meevbrandz client logo 8" class="client-logo" loading="lazy" width="1080" height="1080">
+                <img src="assets/images/clients/client9.jpeg" alt="Meevbrandz client logo 9" class="client-logo" loading="lazy" width="954" height="1600">
+                <img src="assets/images/clients/client10.jpeg" alt="Meevbrandz client logo 10" class="client-logo" loading="lazy" width="1600" height="1600">
+                <img src="assets/images/clients/client11.jpeg" alt="Meevbrandz client logo 11" class="client-logo" loading="lazy" width="194" height="98">
+                <img src="assets/images/clients/client12.jpeg" alt="Meevbrandz client logo 12" class="client-logo" loading="lazy" width="1080" height="1080">
+                <img src="assets/images/clients/client13.jpeg" alt="Meevbrandz client logo 13" class="client-logo" loading="lazy" width="1080" height="1350">
+                <img src="assets/images/clients/client14.jpeg" alt="Meevbrandz client logo 14" class="client-logo" loading="lazy" width="286" height="154">
             </div>
         </div>
     </section>
@@ -262,7 +300,7 @@
                 </div>
             </div>
             <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
-                © 2025 Meevbrandz. All Rights Reserved.
+                © 2026 Meevbrandz. All Rights Reserved.
             </p>
         </div>
     </footer>
