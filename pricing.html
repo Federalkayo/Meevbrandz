@@ -226,6 +226,7 @@
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="/about.html">About</a>
+                <a href="/work">Work</a>
                 <a href="/gallery.html">Gallery</a>
                 <a href="/testimonials.html">Testimonials</a>
                 <a href="/videos.html">Videos</a>
@@ -240,7 +241,7 @@
             <h1>Investment.</h1>
             <p class="subtitle">High-end creative services. Transparent pricing in NGN.</p>
 
-            <div class="pricing-grid">
+            <div class="pricing-grid" id="pricing-grid">
 
                 <!-- LOGO BRAND DEVELOPMENT - NANO -->
                 <div class="package-card">
@@ -365,6 +366,95 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        (async function loadLivePricing() {
+            const sb = window.supabase.createClient(
+                'https://dcwmqnonfruqgrzaqbas.supabase.co',
+                'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjd21xbm9uZnJ1cWdyemFxYmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ1ODc0NjAsImV4cCI6MjA4MDE2MzQ2MH0.vxHW-xZpbVuhjjaK66b5sOQkIHLamEB7KDE8j5eVFN8'
+            );
+
+            const gridEl = document.getElementById('pricing-grid');
+            if (!gridEl) return;
+
+            const { data: packages, error } = await sb
+                .from('pricing_packages')
+                .select('*')
+                .eq('published', true)
+                .order('sort_order', { ascending: true })
+                .order('created_at', { ascending: true });
+
+            if (error || !packages || packages.length === 0) return;
+
+            function safeIcon(cls) {
+                const val = String(cls || '').trim();
+                return /^fa[bsrl]?\s+fa-[a-z0-9-]+$/i.test(val) ? val : 'fas fa-star';
+            }
+
+            function safeHref(url) {
+                const val = String(url || '').trim();
+                if (val.startsWith('/') || val.startsWith('https://') || val.startsWith('http://') || val.startsWith('mailto:')) {
+                    return val;
+                }
+                return '/contact.html';
+            }
+
+            gridEl.textContent = '';
+
+            packages.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = 'package-card' + (pkg.featured ? ' featured' : '');
+
+                const iconWrap = document.createElement('div');
+                iconWrap.className = 'package-icon';
+                const icon = document.createElement('i');
+                icon.className = safeIcon(pkg.icon_class);
+                iconWrap.appendChild(icon);
+
+                const title = document.createElement('h3');
+                title.className = 'package-name';
+                title.textContent = pkg.name || 'Package';
+                if (pkg.subtitle && pkg.subtitle.trim()) {
+                    title.appendChild(document.createElement('br'));
+                    const small = document.createElement('small');
+                    small.textContent = pkg.subtitle.trim();
+                    title.appendChild(small);
+                }
+
+                const priceEl = document.createElement('div');
+                priceEl.className = 'package-price';
+                priceEl.textContent = pkg.price || '';
+                if (pkg.price_suffix && pkg.price_suffix.trim()) {
+                    const suffix = document.createElement('small');
+                    suffix.textContent = pkg.price_suffix.trim();
+                    priceEl.appendChild(suffix);
+                }
+
+                const ul = document.createElement('ul');
+                ul.className = 'package-features';
+                const feats = Array.isArray(pkg.features) ? pkg.features : [];
+                feats.forEach(f => {
+                    const text = String(f || '').trim();
+                    if (!text) return;
+                    const li = document.createElement('li');
+                    li.textContent = text;
+                    ul.appendChild(li);
+                });
+
+                const btn = document.createElement('a');
+                btn.href = safeHref(pkg.cta_url);
+                btn.className = 'btn ' + (pkg.featured ? 'btn-primary' : 'btn-outline');
+                btn.textContent = (pkg.cta_text || '').trim() || 'Get Started';
+
+                card.appendChild(iconWrap);
+                card.appendChild(title);
+                card.appendChild(priceEl);
+                card.appendChild(ul);
+                card.appendChild(btn);
+                gridEl.appendChild(card);
+            });
+        })();
+    </script>
     <script src="/js/main.js"></script>
 </body>
 </html>

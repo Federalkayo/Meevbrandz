@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="apple-touch-icon" href="/assets/images/logo.avif">
+    <link rel="icon" type="image/avif" sizes="32x32" href="/assets/images/logo.avif">
+    <link rel="icon" type="image/avif" sizes="16x16" href="/assets/images/logo.avif">
+    <link rel="icon" href="/assets/images/logo.avif" type="image/avif">
+    <link rel="alternate icon" href="/assets/images/logo.avif" type="image/avif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title id="meta-title">Project | Meevbrandz</title>
+    <meta name="description" id="meta-description" content="Completed branding and visual identity project by Meevbrandz.">
+    <link rel="canonical" id="meta-canonical" href="https://meevbrandz.com/work">
+    <meta name="robots" id="meta-robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Meevbrandz">
+    <meta property="og:title" id="meta-og-title" content="Project | Meevbrandz">
+    <meta property="og:description" id="meta-og-description" content="Completed branding and visual identity project by Meevbrandz.">
+    <meta property="og:url" id="meta-og-url" content="https://meevbrandz.com/work">
+    <meta property="og:image" id="meta-og-image" content="https://meevbrandz.com/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="meta-twitter-title" content="Project | Meevbrandz">
+    <meta name="twitter:description" id="meta-twitter-description" content="Completed branding and visual identity project by Meevbrandz.">
+    <meta name="twitter:image" id="meta-twitter-image" content="https://meevbrandz.com/assets/images/og-image.jpg">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
+
+    <style>
+        .project-status-view {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: calc(var(--spacing-xl) + var(--spacing-sm)) var(--spacing-md) var(--spacing-xl);
+        }
+        .project-status-view[hidden] {
+            display: none;
+        }
+        .project-status-view h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+        .project-status-view p {
+            max-width: 48ch;
+            opacity: 0.75;
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem;
+        }
+
+        #project-content[hidden] {
+            display: none;
+        }
+
+        /* 1. Full-width Hero under fixed navbar */
+        .project-hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100svh;
+            height: 100vh;
+            height: 100svh;
+            display: flex;
+            align-items: flex-end;
+            padding: var(--spacing-xl) 0 var(--spacing-lg);
+            background-color: #000;
+            overflow: hidden;
+        }
+        .project-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            z-index: 0;
+        }
+        .project-hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 28%),
+                linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.2) 65%, rgba(0,0,0,0) 85%),
+                rgba(0,0,0,0.22);
+        }
+        .project-hero-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            text-align: left;
+        }
+        .project-hero-cats {
+            font-family: var(--font-main);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--white) !important;
+            opacity: 1;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 4px 32px rgba(0,0,0,0.6);
+        }
+        .project-hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.75rem, 7vw, 6.25rem);
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+            color: var(--white) !important;
+            margin: 0;
+            max-width: 18ch;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 4px 32px rgba(0,0,0,0.6);
+        }
+        @media (max-width: 768px) {
+            .project-hero {
+                padding-bottom: var(--spacing-md);
+            }
+        }
+
+        /* 2. Intro */
+        .project-intro-section {
+            padding: var(--spacing-lg) 0 var(--spacing-md);
+        }
+        .project-intro-section[hidden] {
+            display: none;
+        }
+        .project-intro-text {
+            font-family: var(--font-main);
+            font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+            font-weight: 300;
+            line-height: 1.75;
+            color: var(--text-color);
+            max-width: 68ch;
+            margin: 0;
+        }
+
+        /* 3. Two Columns: The Challenge & What We Did */
+        .project-columns-section {
+            padding: var(--spacing-md) 0 var(--spacing-lg);
+            border-top: 1px solid var(--gray-medium);
+        }
+        .project-columns-section[hidden] {
+            display: none;
+        }
+        .project-columns-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-lg);
+        }
+        @media (max-width: 768px) {
+            .project-columns-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+        }
+        .project-detail-col[hidden] {
+            display: none;
+        }
+        .project-detail-col h2 {
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-color);
+            opacity: 0.65;
+            margin-bottom: var(--spacing-sm);
+        }
+        .project-dash-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        .project-dash-list li {
+            display: flex;
+            align-items: baseline;
+            gap: var(--spacing-xs);
+            font-family: var(--font-main);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--text-color);
+        }
+        .project-list-dash {
+            flex-shrink: 0;
+            opacity: 0.6;
+        }
+
+        /* 4. Image Gallery */
+        .project-gallery-section {
+            padding: var(--spacing-md) 0 var(--spacing-lg);
+        }
+        .project-gallery-section[hidden] {
+            display: none;
+        }
+        .project-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+        }
+        @media (max-width: 768px) {
+            .project-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .project-gallery-item {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--gray-light);
+            aspect-ratio: 4 / 3;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+            width: 100%;
+            display: block;
+        }
+        .project-gallery-item:first-child {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 9;
+        }
+        @media (max-width: 768px) {
+            .project-gallery-item:first-child {
+                aspect-ratio: 4 / 3;
+            }
+        }
+        .project-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+        .project-gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        /* 5. Previous / Next Navigation */
+        .project-pager-section {
+            padding: var(--spacing-lg) 0 var(--spacing-xl);
+            border-top: 1px solid var(--gray-medium);
+        }
+        .project-pager-section[hidden] {
+            display: none;
+        }
+        .project-pager {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            align-items: start;
+        }
+        @media (max-width: 768px) {
+            .project-pager {
+                grid-template-columns: 1fr;
+            }
+        }
+        .project-pager-link {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+        .project-pager-link.next {
+            text-align: right;
+            align-items: flex-end;
+            grid-column: 2;
+        }
+        .project-pager-link.prev {
+            text-align: left;
+            align-items: flex-start;
+            grid-column: 1;
+        }
+        @media (max-width: 768px) {
+            .project-pager-link.prev,
+            .project-pager-link.next {
+                grid-column: 1;
+                text-align: left;
+                align-items: flex-start;
+            }
+        }
+        .project-pager-link[hidden] {
+            display: none;
+        }
+        .project-pager-dir {
+            font-family: var(--font-main);
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            opacity: 0.6;
+        }
+        .project-pager-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+            font-weight: 600;
+            line-height: 1.15;
+            transition: var(--transition);
+        }
+        .project-pager-link:hover .project-pager-title {
+            opacity: 0.7;
+        }
+        .project-pager-cats {
+            font-family: var(--font-main);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            opacity: 0.55;
+        }
+
+        /* Fullscreen Lightbox */
+        #project-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: color-mix(in srgb, var(--accent-color) 96%, transparent);
+            backdrop-filter: blur(20px);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: var(--spacing-md);
+        }
+        #project-lightbox.active {
+            display: flex;
+        }
+        #project-lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+        }
+        .lightbox-btn {
+            position: absolute;
+            background: transparent;
+            border: 1px solid color-mix(in srgb, var(--white) 30%, transparent);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-family: var(--font-main);
+        }
+        .lightbox-btn:hover {
+            background: color-mix(in srgb, var(--white) 15%, transparent);
+            border-color: var(--white);
+        }
+        .lightbox-close {
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            width: 48px;
+            height: 48px;
+            font-size: 1.75rem;
+            line-height: 1;
+        }
+        .lightbox-prev,
+        .lightbox-next {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            font-size: 1.5rem;
+        }
+        .lightbox-prev {
+            left: var(--spacing-sm);
+        }
+        .lightbox-next {
+            right: var(--spacing-sm);
+        }
+        .lightbox-btn[hidden] {
+            display: none;
+        }
+        .lightbox-counter {
+            position: absolute;
+            bottom: var(--spacing-sm);
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            color: var(--white);
+            opacity: 0.75;
+        }
+        @media (max-width: 768px) {
+            .lightbox-prev { left: var(--spacing-xs); width: 42px; height: 42px; }
+            .lightbox-next { right: var(--spacing-xs); width: 42px; height: 42px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <img src="/assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
+                <span class="logo-text">Meevbrandz</span>
+            </a>
+            <div class="mobile-menu-btn">☰</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/work" class="active">Work</a>
+                <a href="/gallery.html">Gallery</a>
+                <a href="/testimonials.html">Testimonials</a>
+                <a href="/videos.html">Videos</a>
+                <a href="/services.html">Services</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="project-loading" class="project-status-view container">
+            <p>Loading project...</p>
+        </div>
+
+        <div id="project-not-found" class="project-status-view container" hidden>
+            <h1>Project not found</h1>
+            <p>The project you are looking for does not exist or is no longer published.</p>
+            <a href="/work" class="btn">Back to Work</a>
+        </div>
+
+        <article id="project-content" hidden>
+            <header class="project-hero">
+                <img id="project-hero-img" class="project-hero-bg" src="" alt="" hidden>
+                <div class="project-hero-overlay"></div>
+                <div class="container project-hero-inner">
+                    <div id="project-hero-cats" class="project-hero-cats reveal-up" hidden></div>
+                    <h1 id="project-hero-title" class="project-hero-title reveal-up delay-1"></h1>
+                </div>
+            </header>
+
+            <section id="project-intro-section" class="project-intro-section" hidden>
+                <div class="container">
+                    <p id="project-description" class="project-intro-text reveal-up"></p>
+                </div>
+            </section>
+
+            <section id="project-columns-section" class="project-columns-section" hidden>
+                <div class="container">
+                    <div class="project-columns-grid">
+                        <div id="challenge-col" class="project-detail-col reveal-up" hidden>
+                            <h2>The Challenge</h2>
+                            <ul id="challenge-list" class="project-dash-list"></ul>
+                        </div>
+                        <div id="what-we-did-col" class="project-detail-col reveal-up delay-1" hidden>
+                            <h2>What We Did</h2>
+                            <ul id="what-we-did-list" class="project-dash-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="project-gallery-section" class="project-gallery-section" hidden>
+                <div class="container">
+                    <div id="project-gallery-grid" class="project-gallery-grid reveal-up"></div>
+                </div>
+            </section>
+
+            <section id="project-pager-section" class="project-pager-section" hidden>
+                <nav class="container project-pager" aria-label="Project navigation">
+                    <a id="prev-project-link" class="project-pager-link prev reveal-up" href="/work" hidden>
+                        <span class="project-pager-dir">← Previous</span>
+                        <span class="project-pager-title" id="prev-project-title"></span>
+                        <span class="project-pager-cats" id="prev-project-cats"></span>
+                    </a>
+                    <a id="next-project-link" class="project-pager-link next reveal-up delay-1" href="/work" hidden>
+                        <span class="project-pager-dir">Next →</span>
+                        <span class="project-pager-title" id="next-project-title"></span>
+                        <span class="project-pager-cats" id="next-project-cats"></span>
+                    </a>
+                </nav>
+            </section>
+        </article>
+    </main>
+
+    <div id="project-lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer">
+        <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close lightbox">×</button>
+        <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+        <img id="project-lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <footer style="background:#1a1a1a;padding:60px 0 40px;">
+        <div class="container" style="max-width:1200px;margin:0 auto;padding:0 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:3rem;">
+                <a href="/" class="logo" style="color:white;font-size:1.8rem;font-weight:600;text-decoration:none;">Meevbrandz</a>
+                <div style="display:flex;gap:2rem;">
+                    <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" style="color:white;font-size:1.5rem;opacity:0.8;transition:opacity .2s;">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest" style="color:white;font-size:1.5rem;opacity:0.8;">
+                        <i class="fab fa-pinterest-p"></i>
+                    </a>
+                    <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram" style="color:white;font-size:1.5rem;opacity:0.8;">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:white;font-size:1.5rem;opacity:0.8;">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
+                © 2025 Meevbrandz. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const sb = window.supabase.createClient(
+            'https://dcwmqnonfruqgrzaqbas.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjd21xbm9uZnJ1cWdyemFxYmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ1ODc0NjAsImV4cCI6MjA4MDE2MzQ2MH0.vxHW-xZpbVuhjjaK66b5sOQkIHLamEB7KDE8j5eVFN8'
+        );
+
+        const loadingEl = document.getElementById('project-loading');
+        const notFoundEl = document.getElementById('project-not-found');
+        const contentEl = document.getElementById('project-content');
+
+        const lightboxEl = document.getElementById('project-lightbox');
+        const lightboxImgEl = document.getElementById('project-lightbox-img');
+        const lightboxPrevBtn = document.getElementById('lightbox-prev');
+        const lightboxNextBtn = document.getElementById('lightbox-next');
+        const lightboxCloseBtn = document.getElementById('lightbox-close');
+        const lightboxCounterEl = document.getElementById('lightbox-counter');
+
+        let galleryImages = [];
+        let lightboxIndex = 0;
+
+        function getSlugFromLocation() {
+            const cleanPath = window.location.pathname.replace(/\/+$/, '');
+            const match = cleanPath.match(/^\/work\/([^/]+)$/);
+            if (match && match[1]) {
+                try {
+                    return decodeURIComponent(match[1]).trim();
+                } catch (e) {
+                    return match[1].trim();
+                }
+            }
+            const params = new URLSearchParams(window.location.search);
+            const fallback = params.get('slug');
+            return fallback ? fallback.trim() : '';
+        }
+
+        function getPublicImageUrl(path) {
+            if (!path) return '';
+            return sb.storage.from('portfolio_media').getPublicUrl(path).data.publicUrl;
+        }
+
+        function normalizeList(arr) {
+            if (!Array.isArray(arr)) return [];
+            return arr.map(item => String(item || '').trim()).filter(Boolean);
+        }
+
+        function showNotFound() {
+            loadingEl.hidden = true;
+            contentEl.hidden = true;
+            notFoundEl.hidden = false;
+            document.title = 'Project Not Found | Meevbrandz';
+            const robotsMeta = document.getElementById('meta-robots');
+            if (robotsMeta) {
+                robotsMeta.setAttribute('content', 'noindex');
+            } else {
+                const meta = document.createElement('meta');
+                meta.name = 'robots';
+                meta.content = 'noindex';
+                document.head.appendChild(meta);
+            }
+        }
+
+        function renderDashList(listEl, items) {
+            listEl.textContent = '';
+            items.forEach(text => {
+                const li = document.createElement('li');
+                const dash = document.createElement('span');
+                dash.className = 'project-list-dash';
+                dash.setAttribute('aria-hidden', 'true');
+                dash.textContent = '—';
+
+                const body = document.createElement('span');
+                body.textContent = text;
+
+                li.appendChild(dash);
+                li.appendChild(body);
+                listEl.appendChild(li);
+            });
+        }
+
+        function updateSeoMetadata(project, categories, coverUrl) {
+            const titleText = `${project.title || 'Project'} | Meevbrandz`;
+            const descText = (project.description || '').trim() ||
+                `${project.title || 'Branding project'} by Meevbrandz.`;
+            const canonicalUrl = `https://meevbrandz.com/work/${encodeURIComponent(project.slug)}`;
+            const ogImage = coverUrl || 'https://meevbrandz.com/assets/images/og-image.jpg';
+
+            document.title = titleText;
+            document.getElementById('meta-description').setAttribute('content', descText);
+            document.getElementById('meta-canonical').setAttribute('href', canonicalUrl);
+            document.getElementById('meta-og-title').setAttribute('content', titleText);
+            document.getElementById('meta-og-description').setAttribute('content', descText);
+            document.getElementById('meta-og-url').setAttribute('content', canonicalUrl);
+            document.getElementById('meta-og-image').setAttribute('content', ogImage);
+            document.getElementById('meta-twitter-title').setAttribute('content', titleText);
+            document.getElementById('meta-twitter-description').setAttribute('content', descText);
+            document.getElementById('meta-twitter-image').setAttribute('content', ogImage);
+
+            const existingLd = document.getElementById('project-json-ld');
+            if (existingLd) existingLd.remove();
+
+            const ldJson = {
+                '@context': 'https://schema.org',
+                '@type': 'CreativeWork',
+                name: project.title || '',
+                description: descText,
+                url: canonicalUrl,
+                image: ogImage,
+                creator: {
+                    '@type': 'Organization',
+                    name: 'Meevbrandz',
+                    url: 'https://meevbrandz.com/'
+                }
+            };
+            if (categories.length > 0) {
+                ldJson.keywords = categories.join(', ');
+            }
+
+            const script = document.createElement('script');
+            script.id = 'project-json-ld';
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(ldJson).replace(/</g, '\\u003c');
+            document.head.appendChild(script);
+        }
+
+        function updateLightboxView() {
+            if (!galleryImages.length) return;
+            const current = galleryImages[lightboxIndex];
+            lightboxImgEl.src = current.url;
+            lightboxImgEl.alt = current.alt;
+            lightboxCounterEl.textContent = `${lightboxIndex + 1} / ${galleryImages.length}`;
+
+            const multi = galleryImages.length > 1;
+            lightboxPrevBtn.hidden = !multi;
+            lightboxNextBtn.hidden = !multi;
+        }
+
+        function openLightbox(index) {
+            if (!galleryImages.length) return;
+            lightboxIndex = ((index % galleryImages.length) + galleryImages.length) % galleryImages.length;
+            updateLightboxView();
+            lightboxEl.classList.add('active');
+        }
+
+        function closeLightbox() {
+            lightboxEl.classList.remove('active');
+        }
+
+        function stepLightbox(delta) {
+            if (galleryImages.length <= 1) return;
+            lightboxIndex = (lightboxIndex + delta + galleryImages.length) % galleryImages.length;
+            updateLightboxView();
+        }
+
+        lightboxCloseBtn.addEventListener('click', closeLightbox);
+        lightboxPrevBtn.addEventListener('click', () => stepLightbox(-1));
+        lightboxNextBtn.addEventListener('click', () => stepLightbox(1));
+        lightboxEl.addEventListener('click', (e) => {
+            if (e.target === lightboxEl) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!lightboxEl.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        async function loadPager(currentSlug) {
+            const { data: ordered, error } = await sb
+                .from('projects')
+                .select('slug, title, categories, sort_order, created_at')
+                .eq('published', true)
+                .order('sort_order', { ascending: true })
+                .order('created_at', { ascending: true });
+
+            if (error || !ordered || ordered.length === 0) return;
+
+            const idx = ordered.findIndex(p => p.slug === currentSlug);
+            if (idx === -1) return;
+
+            const prev = idx > 0 ? ordered[idx - 1] : null;
+            const next = idx < ordered.length - 1 ? ordered[idx + 1] : null;
+
+            const pagerSection = document.getElementById('project-pager-section');
+            const prevLink = document.getElementById('prev-project-link');
+            const nextLink = document.getElementById('next-project-link');
+
+            if (!prev && !next) return;
+
+            if (prev) {
+                prevLink.href = '/work/' + encodeURIComponent(prev.slug);
+                document.getElementById('prev-project-title').textContent = prev.title || 'Untitled';
+                const prevCats = normalizeList(prev.categories);
+                const prevCatsEl = document.getElementById('prev-project-cats');
+                prevCatsEl.textContent = prevCats.join(' · ');
+                prevCatsEl.hidden = prevCats.length === 0;
+                prevLink.hidden = false;
+            } else {
+                prevLink.hidden = true;
+            }
+
+            if (next) {
+                nextLink.href = '/work/' + encodeURIComponent(next.slug);
+                document.getElementById('next-project-title').textContent = next.title || 'Untitled';
+                const nextCats = normalizeList(next.categories);
+                const nextCatsEl = document.getElementById('next-project-cats');
+                nextCatsEl.textContent = nextCats.join(' · ');
+                nextCatsEl.hidden = nextCats.length === 0;
+                nextLink.hidden = false;
+            } else {
+                nextLink.hidden = true;
+            }
+
+            pagerSection.hidden = false;
+        }
+
+        async function loadProject() {
+            const slug = getSlugFromLocation();
+            if (!slug) {
+                showNotFound();
+                return;
+            }
+
+            const { data: project, error } = await sb
+                .from('projects')
+                .select('*')
+                .eq('slug', slug)
+                .eq('published', true)
+                .maybeSingle();
+
+            if (error || !project) {
+                showNotFound();
+                return;
+            }
+
+            const categories = normalizeList(project.categories);
+            const challenges = normalizeList(project.challenge);
+            const whatWeDid = normalizeList(project.what_we_did);
+            const coverPath = (project.cover_image || '').trim();
+            const coverUrl = coverPath ? getPublicImageUrl(coverPath) : '';
+
+            updateSeoMetadata(project, categories, coverUrl);
+
+            // 1. Hero
+            const heroImgEl = document.getElementById('project-hero-img');
+            if (coverUrl) {
+                heroImgEl.src = coverUrl;
+                heroImgEl.alt = (project.title || 'Project') + ' cover image';
+                heroImgEl.hidden = false;
+            }
+            const heroCatsEl = document.getElementById('project-hero-cats');
+            if (categories.length > 0) {
+                heroCatsEl.textContent = categories.join(' · ');
+                heroCatsEl.hidden = false;
+            }
+            document.getElementById('project-hero-title').textContent = project.title || 'Untitled Project';
+
+            // 2. Intro
+            const desc = (project.description || '').trim();
+            if (desc) {
+                document.getElementById('project-description').textContent = desc;
+                document.getElementById('project-intro-section').hidden = false;
+            }
+
+            // 3. Challenge & What We Did
+            const challengeCol = document.getElementById('challenge-col');
+            const whatWeDidCol = document.getElementById('what-we-did-col');
+            if (challenges.length > 0) {
+                renderDashList(document.getElementById('challenge-list'), challenges);
+                challengeCol.hidden = false;
+            }
+            if (whatWeDid.length > 0) {
+                renderDashList(document.getElementById('what-we-did-list'), whatWeDid);
+                whatWeDidCol.hidden = false;
+            }
+            if (challenges.length > 0 || whatWeDid.length > 0) {
+                document.getElementById('project-columns-section').hidden = false;
+            }
+
+            // 4. Image Gallery (cover first, then images[])
+            const orderedPaths = [];
+            if (coverPath) orderedPaths.push(coverPath);
+            normalizeList(project.images).forEach(p => {
+                if (!orderedPaths.includes(p)) orderedPaths.push(p);
+            });
+
+            galleryImages = orderedPaths.map((path, idx) => ({
+                url: getPublicImageUrl(path),
+                alt: `${project.title || 'Project'} — image ${idx + 1}`
+            }));
+
+            const galleryGridEl = document.getElementById('project-gallery-grid');
+            galleryGridEl.textContent = '';
+            if (galleryImages.length > 0) {
+                galleryImages.forEach((imgObj, index) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'project-gallery-item';
+                    btn.setAttribute('aria-label', `Open ${imgObj.alt} in fullscreen`);
+
+                    const img = document.createElement('img');
+                    img.src = imgObj.url;
+                    img.loading = 'lazy';
+                    img.alt = imgObj.alt;
+
+                    btn.appendChild(img);
+                    btn.addEventListener('click', () => openLightbox(index));
+                    galleryGridEl.appendChild(btn);
+                });
+                document.getElementById('project-gallery-section').hidden = false;
+            }
+
+            loadingEl.hidden = true;
+            contentEl.hidden = false;
+
+            // 5. Previous / Next Navigation
+            await loadPager(project.slug);
+        }
+
+        loadProject();
+    </script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

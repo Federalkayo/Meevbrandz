@@ -83,21 +83,21 @@
         }
         .lightbox-close:hover { transform: scale(1.3); color: #ff5a5a; }
     </style>
-    <title>Portfolio | Logo &amp; Brand Identity Projects | Meevbrandz</title>
-    <meta name="description" content="Browse completed logo, branding and graphic design projects by Meevbrandz.">
+    <title>Gallery | Brand Visuals &amp; Design Archive | Meevbrandz</title>
+    <meta name="description" content="Explore Meevbrandz's visual gallery of logos, brand visuals, and graphic design explorations.">
     <link rel="canonical" href="https://meevbrandz.com/gallery.html">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Meevbrandz">
-    <meta property="og:title" content="Portfolio | Logo &amp; Brand Identity Projects | Meevbrandz">
-    <meta property="og:description" content="Browse completed logo, branding and graphic design projects by Meevbrandz.">
+    <meta property="og:title" content="Gallery | Brand Visuals &amp; Design Archive | Meevbrandz">
+    <meta property="og:description" content="Explore Meevbrandz's visual gallery of logos, brand visuals, and graphic design explorations.">
     <meta property="og:url" content="https://meevbrandz.com/gallery.html">
     <meta property="og:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Portfolio | Logo &amp; Brand Identity Projects | Meevbrandz">
-    <meta name="twitter:description" content="Browse completed logo, branding and graphic design projects by Meevbrandz.">
+    <meta name="twitter:title" content="Gallery | Brand Visuals &amp; Design Archive | Meevbrandz">
+    <meta name="twitter:description" content="Explore Meevbrandz's visual gallery of logos, brand visuals, and graphic design explorations.">
     <meta name="twitter:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
     <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
     <link rel="apple-touch-icon" href="assets/images/favicon-192.png">
@@ -115,6 +115,7 @@
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="/about.html">About</a>
+                <a href="/work">Work</a>
                 <a href="/gallery.html" class="active">Gallery</a>
                 <a href="/testimonials.html">Testimonials</a>
                 <a href="/videos.html">Videos</a>
@@ -126,8 +127,8 @@
 
     <section class="section container" style="padding-top: 150px;">
         <div style="text-align: center; margin-bottom: 3rem;">
-            <h1 class="reveal-up">Selected Works.</h1>
-            <p class="reveal-up delay-1">A curation of our finest graphic design projects.</p>
+            <h1 class="reveal-up">Gallery.</h1>
+            <p class="reveal-up delay-1">Logos, brand visuals and design explorations.</p>
         </div>
 
         <div class="gallery-grid" id="gallery-grid">
@@ -139,7 +140,7 @@
 
     <div id="lightbox">
         <span class="lightbox-close">×</span>
-        <img src="" alt="Expanded Meevbrandz portfolio project" id="lightbox-img">
+        <img src="" alt="Expanded Meevbrandz design gallery item" id="lightbox-img">
     </div>
 
     <footer style="background:#1a1a1a;padding:60px 0 40px;">
@@ -187,11 +188,15 @@
                 });
 
             if (error || !files || files.length === 0) {
-                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:10rem;color:#999;font-size:1.6rem;">No images uploaded yet.</p>';
+                grid.textContent = '';
+                const emptyMsg = document.createElement('p');
+                emptyMsg.style.cssText = 'grid-column:1/-1;text-align:center;padding:10rem;color:#999;font-size:1.6rem;';
+                emptyMsg.textContent = 'No images uploaded yet.';
+                grid.appendChild(emptyMsg);
                 return;
             }
 
-            grid.innerHTML = '';
+            grid.textContent = '';
 
             for (const file of files) {
                 if (!/\.(jpe?g|png|gif|webp|avif)$/i.test(file.name)) continue;
@@ -210,13 +215,24 @@
 
                 const item = document.createElement('div');
                 item.className = 'gallery-item';
-                item.innerHTML = `
-                    <img src="${publicUrl}" loading="lazy" alt="${cleanName} - design project by Meevbrandz">
-                    <div class="gallery-overlay"><h3>${cleanName}</h3></div>
-                `;
+
+                const img = document.createElement('img');
+                img.src = publicUrl;
+                img.loading = 'lazy';
+                img.alt = `${cleanName} - design project by Meevbrandz`;
+
+                const overlay = document.createElement('div');
+                overlay.className = 'gallery-overlay';
+                const heading = document.createElement('h3');
+                heading.textContent = cleanName;
+                overlay.appendChild(heading);
+
+                item.appendChild(img);
+                item.appendChild(overlay);
 
                 item.onclick = () => {
                     lightboxImg.src = publicUrl;
+                    lightboxImg.alt = `${cleanName} - design project by Meevbrandz`;
                     lightbox.classList.add('active');
                 };
 

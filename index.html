@@ -151,6 +151,95 @@
                 margin-right: 2rem;
             }
         }
+
+        /* ==================== WORKED WITH 2-ROW MARQUEE ==================== */
+        .clients-marquee-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+        .clients-marquee-row {
+            overflow: hidden;
+            width: 100%;
+        }
+        .clients-marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+        }
+        .clients-marquee-track--right {
+            animation: clients-scroll-right 28s linear infinite;
+        }
+        .clients-marquee-track--left {
+            animation: clients-scroll-left 28s linear infinite;
+        }
+        .clients-marquee-row:hover .clients-marquee-track {
+            animation-play-state: paused;
+        }
+        .clients-marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        .client-tile {
+            width: 155px;
+            height: 96px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+        .client-tile:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .client-tile .client-logo {
+            width: 100%;
+            height: 100%;
+            max-height: 68px;
+            object-fit: contain;
+            opacity: 0.92;
+        }
+        .client-tile:hover .client-logo {
+            transform: none;
+            opacity: 1;
+        }
+        @keyframes clients-scroll-right {
+            0%   { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes clients-scroll-left {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @media (max-width: 768px) {
+            .clients-marquee-wrapper { gap: 1rem; }
+            .clients-marquee-group { gap: 1rem; padding-right: 1rem; }
+            .client-tile {
+                width: 125px;
+                height: 78px;
+                padding: 10px 12px;
+            }
+            .client-tile .client-logo { max-height: 54px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .clients-marquee-track--right,
+            .clients-marquee-track--left {
+                animation: none;
+            }
+        }
         /* ========================================================= */
     </style>
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
@@ -170,6 +259,7 @@
             <div class="nav-links">
                 <a href="/" class="active">Home</a>
                 <a href="about.html">About</a>
+                <a href="/work">Work</a>
                 <a href="gallery.html">Gallery</a>
                 <a href="testimonials.html">Testimonials</a>
                 <a href="videos.html">Videos</a>
@@ -196,7 +286,7 @@
                 We craft timeless brands through simplicity, precision, and clarity that drive visibility and growth.
             </p>
             <div class="reveal-up delay-2">
-                <a href="gallery.html" class="btn">Completed Projects</a>
+                <a href="/work" class="btn">Completed Projects</a>
                 <a href="contact.html" class="btn btn-outline" style="margin-left: 1rem;">Get in Touch</a>
             </div>
         </div>
@@ -259,21 +349,54 @@
                 Worked With
             </h2>
 
-            <div class="clients-grid">
-                <img src="assets/images/clients/client1.avif" alt="Meevbrandz client logo 1" class="client-logo" loading="lazy" width="1080" height="1080">
-                <img src="assets/images/clients/client2.avif" alt="Meevbrandz client logo 2" class="client-logo" loading="lazy" width="1080" height="1080">
-                <img src="assets/images/clients/client3.avif" alt="Meevbrandz client logo 3" class="client-logo" loading="lazy" width="1080" height="1080">
-                <img src="assets/images/clients/client4.avif" alt="Meevbrandz client logo 4" class="client-logo" loading="lazy" width="500" height="500">
-                <img src="assets/images/clients/client5.avif" alt="Meevbrandz client logo 5" class="client-logo" loading="lazy" width="1080" height="1080">
-                <img src="assets/images/clients/client6.avif" alt="Meevbrandz client logo 6" class="client-logo" loading="lazy" width="1600" height="1600">
-                <img src="assets/images/clients/client7.avif" alt="Meevbrandz client logo 7" class="client-logo" loading="lazy" width="1600" height="1600">
-                <img src="assets/images/clients/client8.avif" alt="Meevbrandz client logo 8" class="client-logo" loading="lazy" width="1080" height="1080">
-                <img src="assets/images/clients/client9.jpeg" alt="Meevbrandz client logo 9" class="client-logo" loading="lazy" width="954" height="1600">
-                <img src="assets/images/clients/client10.jpeg" alt="Meevbrandz client logo 10" class="client-logo" loading="lazy" width="1600" height="1600">
-                <img src="assets/images/clients/client11.jpeg" alt="Meevbrandz client logo 11" class="client-logo" loading="lazy" width="194" height="98">
-                <img src="assets/images/clients/client12.jpeg" alt="Meevbrandz client logo 12" class="client-logo" loading="lazy" width="1080" height="1080">
-                <img src="assets/images/clients/client13.jpeg" alt="Meevbrandz client logo 13" class="client-logo" loading="lazy" width="1080" height="1350">
-                <img src="assets/images/clients/client14.jpeg" alt="Meevbrandz client logo 14" class="client-logo" loading="lazy" width="286" height="154">
+            <div class="clients-marquee-wrapper">
+                <!-- Row 1: Moving Right -->
+                <div class="clients-marquee-row">
+                    <div class="clients-marquee-track clients-marquee-track--right">
+                        <div class="clients-marquee-group">
+                            <div class="client-tile"><img src="assets/images/clients/client1.avif" alt="Meevbrandz client logo 1" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client2.avif" alt="Meevbrandz client logo 2" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client3.avif" alt="Meevbrandz client logo 3" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client4.avif" alt="Meevbrandz client logo 4" class="client-logo" loading="lazy" width="500" height="500"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client5.avif" alt="Meevbrandz client logo 5" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client6.avif" alt="Meevbrandz client logo 6" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client7.avif" alt="Meevbrandz client logo 7" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                        </div>
+                        <div class="clients-marquee-group" aria-hidden="true">
+                            <div class="client-tile"><img src="assets/images/clients/client1.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client2.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client3.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client4.avif" alt="" class="client-logo" loading="lazy" width="500" height="500"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client5.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client6.avif" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client7.avif" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Moving Left -->
+                <div class="clients-marquee-row">
+                    <div class="clients-marquee-track clients-marquee-track--left">
+                        <div class="clients-marquee-group">
+                            <div class="client-tile"><img src="assets/images/clients/client8.avif" alt="Meevbrandz client logo 8" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client9.jpeg" alt="Meevbrandz client logo 9" class="client-logo" loading="lazy" width="954" height="1600"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client10.jpeg" alt="Meevbrandz client logo 10" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client11.jpeg" alt="Meevbrandz client logo 11" class="client-logo" loading="lazy" width="194" height="98"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client12.jpeg" alt="Meevbrandz client logo 12" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client13.jpeg" alt="Meevbrandz client logo 13" class="client-logo" loading="lazy" width="1080" height="1350"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client14.jpeg" alt="Meevbrandz client logo 14" class="client-logo" loading="lazy" width="286" height="154"></div>
+                        </div>
+                        <div class="clients-marquee-group" aria-hidden="true">
+                            <div class="client-tile"><img src="assets/images/clients/client8.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client9.jpeg" alt="" class="client-logo" loading="lazy" width="954" height="1600"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client10.jpeg" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client11.jpeg" alt="" class="client-logo" loading="lazy" width="194" height="98"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client12.jpeg" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client13.jpeg" alt="" class="client-logo" loading="lazy" width="1080" height="1350"></div>
+                            <div class="client-tile"><img src="assets/images/clients/client14.jpeg" alt="" class="client-logo" loading="lazy" width="286" height="154"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

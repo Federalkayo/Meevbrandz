@@ -7,263 +7,585 @@
     <title>Settings | Meevbrandz Admin</title>
     <link rel="apple-touch-icon" href="assets/images/logo.avif">
     <link rel="icon" href="assets/images/logo.avif" type="image/avif">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
+            document.documentElement.classList.add('embed-mode');
+        }
+    </script>
     <style>
         :root {
-            --bg: #f8f9fc;
-            --sidebar: #111;
-            --text: #1a1a1a;
-            --accent: #000;
-            --danger: #e74c3c;
-            --success: #27ae60;
+            --bg: #f6f7f9;
+            --surface: #ffffff;
+            --surface-subtle: #f9fafb;
+            --sidebar: #0b0c0e;
+            --sidebar-hover: rgba(255, 255, 255, 0.06);
+            --sidebar-active: rgba(255, 255, 255, 0.11);
+            --text: #111317;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --border-strong: #d1d5db;
+            --accent: #111317;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --shadow-xs: 0 1px 2px rgba(17, 19, 23, 0.04);
+            --shadow-sm: 0 2px 8px rgba(17, 19, 23, 0.04), 0 1px 2px rgba(17, 19, 23, 0.04);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --sidebar-w: 264px;
+            --topbar-h: 68px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Top Bar Clock */
+        /* Top Bar */
         #top-bar {
             position: fixed;
-            top: 0; left: 280px; right: 0; height: 70px;
-            background: white;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            top: 0;
+            left: var(--sidebar-w);
+            right: 0;
+            height: var(--topbar-h);
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            justify-content: flex-end;
-            padding: 0 2rem;
-            z-index: 998;
-            transition: left 0.4s;
+            justify-content: space-between;
+            padding: 0 2.25rem;
+            z-index: 990;
         }
-        #live-clock {
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 0.6rem 1.2rem;
-            border-radius: 12px;
-            font-weight: 600;
-            backdrop-filter: blur(10px);
+        .topbar-left { display: flex; align-items: center; gap: 0.85rem; }
+        .topbar-crumb {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
+        .topbar-crumb strong { color: var(--text); font-weight: 600; }
+        .topbar-right { display: flex; align-items: center; gap: 0.85rem; }
+        .topbar-site-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .topbar-site-link:hover { border-color: var(--text); background: var(--surface-subtle); }
+
+        #live-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        #live-clock i { color: var(--muted); font-size: 0.8rem; }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            display: inline-block;
+        }
 
         /* Sidebar */
         #admin-sidebar {
-            position: fixed; left: 0; top: 0; bottom: 0; width: 280px;
-            background: var(--sidebar); color: white; padding: 2rem 0;
-            z-index: 999; box-shadow: 4px 0 20px rgba(0,0,0,0.1);
-            transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-w);
+            background: var(--sidebar);
+            color: white;
+            padding: 1.5rem 0.9rem;
+            z-index: 999;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             transform: translateX(-100%);
-            display: flex; flex-direction: column;
+            display: flex;
+            flex-direction: column;
         }
         body.logged-in #admin-sidebar { transform: translateX(0); }
         #admin-sidebar.open { transform: translateX(0); }
 
-        .sidebar-header { padding: 0 2rem 2rem; border-bottom: 1px solid #333; }
-        .sidebar-header h2 { margin: 0; font-family: 'Playfair Display', serif; font-size: 2rem; }
-
-        .sidebar-nav { flex: 1; padding: 1rem 0; }
-        .sidebar-nav a {
-            display: flex; align-items: center; gap: 1rem; padding: 1rem 2rem;
-            color: #ccc; text-decoration: none; transition: 0.3s;
+        .sidebar-header {
+            padding: 0.35rem 0.75rem 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
-        .sidebar-nav a:hover, .sidebar-nav a.active { background: #222; color: white; }
-        .sidebar-nav i { width: 20px; text-align: center; }
+        .sidebar-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.08);
+            padding: 5px;
+            object-fit: contain;
+        }
+        .sidebar-header h2 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .sidebar-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: rgba(255,255,255,0.45);
+            margin-top: 2px;
+        }
+        .sidebar-group-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.38);
+            padding: 0.9rem 0.75rem 0.45rem;
+        }
+        .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            border-radius: var(--radius-sm);
+            color: rgba(255,255,255,0.68);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+            position: relative;
+        }
+        .sidebar-nav a i { width: 18px; text-align: center; font-size: 0.92rem; opacity: 0.85; }
+        .sidebar-nav a:hover { background: var(--sidebar-hover); color: #ffffff; }
+        .sidebar-nav a.active { background: var(--sidebar-active); color: #ffffff; font-weight: 600; }
+        .sidebar-nav a.active::before {
+            content: '';
+            position: absolute;
+            left: -0.9rem;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #ffffff;
+        }
 
-        /* LOGOUT AT THE VERY BOTTOM */
         .sidebar-logout {
             margin-top: auto;
-            padding: 1.5rem 2rem;
-            border-top: 1px solid #333;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
         }
         .sidebar-logout a {
-            display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem;
-            background: rgba(231,76,60,0.15); color: #e74c3c !important;
-            border-radius: 12px; font-weight: 600; text-decoration: none;
-            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            background: rgba(220, 38, 38, 0.12);
+            color: #f87171 !important;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
         }
-        .sidebar-logout a:hover {
-            background: #e74c3c; color: white !important; transform: translateX(6px);
-        }
+        .sidebar-logout a:hover { background: var(--danger); color: white !important; }
 
         #hamburger {
-            position: fixed; top: 1.5rem; left: 1.5rem; z-index: 1000;
-            background: #000; color: white; border: none; width: 56px; height: 56px;
-            border-radius: 50%; font-size: 1.5rem; cursor: pointer;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: none;
+            display: none;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
         }
         #sidebar-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-            opacity: 0; pointer-events: none; transition: opacity 0.4s; z-index: 998;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 998;
         }
         #sidebar-overlay.open { opacity: 1; pointer-events: all; }
 
-        @media (max-width: 992px) {
-            #top-bar { left: 0; }
-            #hamburger, #sidebar-overlay { display: block; }
-        }
-
+        /* Main Content */
         #settings-content {
-            margin-left: 280px;
-            padding: 6rem 3rem 4rem;
-            max-width: 900px;
-            transition: margin-left 0.4s;
+            margin-left: var(--sidebar-w);
+            padding: calc(var(--topbar-h) + 2rem) 2.25rem 4rem;
+            max-width: calc(var(--sidebar-w) + 860px);
         }
-        @media (max-width: 992px) { #settings-content { margin-left: 0; padding-top: 9rem; } }
+        @media (min-width: 993px) {
+            #admin-sidebar { transition: none; }
+        }
+        html.embed-mode #admin-sidebar,
+        html.embed-mode #top-bar,
+        html.embed-mode #sidebar-overlay { display: none !important; }
+        html.embed-mode #settings-content {
+            margin-left: 0 !important;
+            padding: 2rem 2.25rem 4rem !important;
+            max-width: 860px;
+        }
 
-        h1 { font-family: 'Playfair Display', serif; font-size: 3.2rem; margin-bottom: 0.5rem; }
-        .subtitle { color: #555; margin-bottom: 2.5rem; }
+        .page-head { margin-bottom: 1.75rem; }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 0.25rem;
+        }
+        .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+        .settings-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-xs);
+            margin-bottom: 1.5rem;
+        }
+        .settings-card-head {
+            padding-bottom: 1rem;
+            margin-bottom: 1.35rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .settings-card-head h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .settings-card-head p {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
 
         .profile-section {
-            background: white;
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-            text-align: center;
-            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
         }
         #profile-avatar {
-            width: 120px; height: 120px; border-radius: 50%;
-            object-fit: cover; border: 5px solid #f0f0f0;
-            margin-bottom: 1rem;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            background: var(--surface-subtle);
+            flex-shrink: 0;
         }
         #avatar-upload { display: none; }
         .upload-btn {
-            background: #000; color: white; padding: 0.8rem 1.8rem;
-            border: none; border-radius: 12px; cursor: pointer; font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.6rem 1.1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        .upload-btn:hover { background: #262930; }
+        .avatar-hint {
+            margin-top: 0.45rem;
+            color: var(--muted);
+            font-size: 0.8rem;
         }
 
-        .form-group { margin-bottom: 1.8rem; }
-        label {
-            display: block; margin-bottom: 0.6rem; font-weight:500;
-            color: #333;
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15rem;
+        }
+        .form-group { margin-bottom: 0; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--text);
         }
         input[type="text"], input[type="email"], input[type="password"] {
-            width: 100%; padding: 1rem;
-            border: 2px solid #ddd; border-radius: 12px;
-            font-size: 1rem;
+            width: 100%;
+            padding: 0.72rem 0.9rem;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--surface);
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        input:focus { border-color: #000; outline: none; }
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(17, 19, 23, 0.08);
+            outline: none;
+        }
 
-        .save-btn {
-            background: var(--accent); color: white;
-            padding: 1rem 2.5rem; border: none; border-radius: 12px;
-            font-size: 1.1rem; font-weight: 600; cursor: pointer;
-            transition: 0.3s;
+        .form-actions {
+            margin-top: 1.35rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
         }
-        .save-btn:hover { background: #222; transform: translateY(-2px); }
+        .save-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.7rem 1.4rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .save-btn:hover { background: #262930; transform: translateY(-1px); }
 
         .danger-zone {
-            background: #ffe6e6;
-            border: 2px solid var(--danger);
-            border-radius: 16px;
-            padding: 2rem;
-            margin-top: 3rem;
-            text-align: center;
+            background: var(--surface);
+            border: 1px solid rgba(220, 38, 38, 0.28);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            flex-wrap: wrap;
         }
         .danger-zone h3 {
             color: var(--danger);
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
+            margin-bottom: 0.25rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+        .danger-zone p {
+            color: var(--muted);
+            font-size: 0.84rem;
         }
         .delete-btn {
-            background: var(--danger);
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 12px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid rgba(220, 38, 38, 0.28);
+            padding: 0.65rem 1.15rem;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
-            margin-top: 1rem;
+            transition: all 0.2s;
+            flex-shrink: 0;
         }
-        .delete-btn:hover { background: #c0392b; }
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
 
         .success-msg, .error-msg {
-            font-weight: 600; margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none;
+            font-weight: 600;
+            font-size: 0.86rem;
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            display: none;
         }
-        .success-msg { background: #d4edda; color: var(--success); }
-        .error-msg { background: #f8d7da; color: var(--danger); }
+        .success-msg {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+        }
+        .error-msg {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+
+        @media (max-width: 992px) {
+            #top-bar { left: 0; padding: 0 1.15rem; }
+            #hamburger { display: inline-flex; }
+            #settings-content {
+                margin-left: 0;
+                padding: calc(var(--topbar-h) + 1.5rem) 1.15rem 3rem;
+            }
+            .topbar-site-link span { display: none; }
+        }
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .topbar-crumb { display: none; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Top Bar Clock -->
-    <div id="top-bar">
-        <div id="live-clock">
-            <i class="fas fa-clock"></i>
-            <span id="clock-time">00:00:00</span>
-        </div>
-    </div>
-
     <!-- Sidebar -->
     <div id="admin-sidebar">
-        <div class="sidebar-header"><h2>Meevbrandz</h2></div>
+        <div class="sidebar-header">
+            <img src="assets/images/logo.avif" alt="Meevbrandz" class="sidebar-logo">
+            <div>
+                <h2>Meevbrandz</h2>
+                <div class="sidebar-tag">Studio Portal</div>
+            </div>
+        </div>
+
+        <div class="sidebar-group-label">Workspace</div>
         <nav class="sidebar-nav">
-            <a href="admin.html"><i class="fas fa-images"></i> Media</a>
-            <a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
-            <a href="settings.html" class="active"><i class="fas fa-cog"></i> Settings</a>
-            <a href="pricing-editor.html"><i class="fas fa-dollar-sign"></i> Pricing Editor</a>
+            <a href="admin.html#media"><i class="fas fa-images"></i> Media Library</a>
+            <a href="admin.html#projects"><i class="fas fa-briefcase"></i> Projects</a>
+
+            <div class="sidebar-group-label">Insights &amp; Config</div>
+            <a href="admin.html#analytics"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="admin.html#settings" class="active"><i class="fas fa-cog"></i> Settings</a>
+            <a href="admin.html#pricing"><i class="fas fa-dollar-sign"></i> Pricing Editor</a>
         </nav>
 
-        <!-- LOGOUT AT THE VERY BOTTOM -->
         <div class="sidebar-logout">
             <a href="#" id="logout-btn">
-                <i class="fas fa-sign-out-alt"></i> Logout
+                <i class="fas fa-sign-out-alt"></i> Sign Out
             </a>
         </div>
     </div>
 
     <div id="sidebar-overlay"></div>
-    <button id="hamburger"><i class="fas fa-bars"></i></button>
+
+    <header id="top-bar">
+        <div class="topbar-left">
+            <button id="hamburger" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+            <div class="topbar-crumb">
+                <span>Meevbrandz</span>
+                <span>/</span>
+                <strong>Settings</strong>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <a href="/work" target="_blank" rel="noopener" class="topbar-site-link">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+                <span>View Live Work</span>
+            </a>
+            <div id="live-clock">
+                <span class="status-dot"></span>
+                <i class="fas fa-clock"></i>
+                <span id="clock-time">00:00:00</span>
+            </div>
+        </div>
+    </header>
 
     <!-- Settings Content -->
     <div id="settings-content">
-        <h1>Account Settings</h1>
-        <p class="subtitle">Update your profile and manage your account</p>
-
-        <div class="profile-section">
-            <img id="profile-avatar" src="https://via.placeholder.com/120/333/fff?text=A" alt="Profile">
-            <br>
-            <label class="upload-btn">
-                <i class="fas fa-camera"></i> Change Avatar
-                <input type="file" id="avatar-upload" accept="image/*">
-            </label>
-            <p style="margin-top:1rem;color:#666;">Click to upload new photo (max 2MB)</p>
+        <div class="page-head">
+            <h1>Account Settings</h1>
+            <p class="subtitle">Manage your studio profile, credentials, and account preferences</p>
         </div>
 
-        <form id="settings-form">
-            <div class="form-group">
-                <label>Full Name</label>
-                <input type="text" id="fullName" placeholder="John Doe" required>
+        <div class="settings-card">
+            <div class="settings-card-head">
+                <h2>Profile Photo</h2>
+                <p>Displayed across the admin dashboard greeting</p>
             </div>
-
-            <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" id="userEmail" placeholder="admin@meevbrandz.com" required>
+            <div class="profile-section">
+                <img id="profile-avatar" src="assets/images/logo.avif" alt="Profile">
+                <div>
+                    <label class="upload-btn">
+                        <i class="fas fa-camera"></i> Change Avatar
+                        <input type="file" id="avatar-upload" accept="image/*">
+                    </label>
+                    <p class="avatar-hint">JPG, PNG, or WEBP • Max file size 2MB</p>
+                </div>
             </div>
+        </div>
 
-            <div class="form-group">
-                <label>New Password (leave blank to keep current)</label>
-                <input type="password" id="newPassword" placeholder="">
+        <div class="settings-card">
+            <div class="settings-card-head">
+                <h2>Account Details</h2>
+                <p>Update your display name, email address, or password</p>
             </div>
+            <form id="settings-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
 
-            <button type="submit" class="save-btn">
-                <i class="fas fa-save"></i> Save Changes
-            </button>
+                    <div class="form-group">
+                        <label for="userEmail">Email Address</label>
+                        <input type="email" id="userEmail" placeholder="admin@meevbrandz.com" required>
+                    </div>
 
-            <p class="success-msg" id="successMsg">Changes saved successfully!</p>
-            <p class="error-msg" id="errorMsg"></p>
-        </form>
+                    <div class="form-group full">
+                        <label for="newPassword">New Password (leave blank to keep current)</label>
+                        <input type="password" id="newPassword" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <p class="success-msg" id="successMsg">Changes saved successfully!</p>
+                <p class="error-msg" id="errorMsg"></p>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
 
         <!-- Danger Zone -->
         <div class="danger-zone">
-            <h3>Danger Zone</h3>
-            <p>Permanently delete your account and all data. This cannot be undone.</p>
+            <div>
+                <h3>Danger Zone</h3>
+                <p>Permanently remove your avatar and sign out of your studio account.</p>
+            </div>
             <button class="delete-btn" id="deleteAccountBtn">
                 Delete My Account
             </button>
@@ -292,7 +614,7 @@
                 document.body.classList.add('logged-in');
                 loadUserData();
             } else {
-                window.location.href = 'admin.html';
+                window.top.location.href = 'admin.html';
             }
         }
 
@@ -309,7 +631,7 @@
             }
         }
 
-        // FIXED: Full Name + Avatar both work perfectly now
+        // Full Name + Email + Password update
         document.getElementById('settings-form').onsubmit = async (e) => {
             e.preventDefault();
 
@@ -345,8 +667,18 @@
                 successMsg.textContent = 'All changes saved!';
                 successMsg.style.display = 'block';
 
+                if (window.self !== window.top) {
+                    window.parent.postMessage({ type: 'profile-updated' }, window.location.origin);
+                }
+
                 setTimeout(() => {
-                    if (confirm('Go back to dashboard?')) window.location.href = 'admin.html';
+                    if (confirm('Go back to dashboard?')) {
+                        if (window.self !== window.top) {
+                            window.parent.postMessage({ type: 'navigate', section: 'media' }, window.location.origin);
+                        } else {
+                            window.location.href = 'admin.html';
+                        }
+                    }
                 }, 1500);
 
             } catch (err) {
@@ -355,7 +687,7 @@
             }
         };
 
-        // FIXED: Avatar upload now preserves full_name and everything else
+        // Avatar upload preserving existing metadata
         document.getElementById('avatar-upload').onchange = async (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -370,7 +702,6 @@
 
             const { data } = sb.storage.from('avatars').getPublicUrl(fileName);
 
-            // This line is the key — we merge existing metadata instead of overwriting
             await sb.auth.updateUser({
                 data: {
                     ...(user.user_metadata || {}),
@@ -379,10 +710,13 @@
             });
 
             document.getElementById('profile-avatar').src = data.publicUrl + '?t=' + Date.now();
+            if (window.self !== window.top) {
+                window.parent.postMessage({ type: 'profile-updated' }, window.location.origin);
+            }
             alert('Avatar updated successfully!');
         };
 
-        // Delete Account (unchanged)
+        // Delete Account
         document.getElementById('deleteAccountBtn').onclick = async () => {
             const confirm1 = prompt('Type DELETE to confirm account deletion:', '');
             if (confirm1 !== 'DELETE') return alert('Account deletion cancelled.');
@@ -397,13 +731,13 @@
                 }
                 await sb.auth.signOut();
                 alert('Account deleted successfully.');
-                window.location.href = 'admin.html';
+                window.top.location.href = 'admin.html';
             } catch (err) {
                 alert('Error: ' + err.message);
             }
         };
 
-        // Mobile menu & logout (unchanged)
+        // Mobile menu & logout
         document.getElementById('hamburger').onclick = () => {
             document.getElementById('admin-sidebar').classList.toggle('open');
             document.getElementById('sidebar-overlay').classList.toggle('open');
@@ -417,12 +751,11 @@
             e.preventDefault();
             if (confirm('Logout from admin portal?')) {
                 sb.auth.signOut().then(() => {
-                    window.location.href = 'admin.html';
+                    window.top.location.href = 'admin.html';
                 });
             }
         };
 
-        // Start
         initPage();
     </script>
 </body>

@@ -5,123 +5,915 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing Editor | Meevbrandz Admin</title>
+    <link rel="apple-touch-icon" href="assets/images/logo.avif">
     <link rel="icon" href="assets/images/logo.avif" type="image/avif">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
+            document.documentElement.classList.add('embed-mode');
+        }
+    </script>
     <style>
-        :root { --bg: #f8f9fc; --sidebar: #111; --accent: #000; --success: #27ae60; --danger: #e74c3c; }
+        :root {
+            --bg: #f6f7f9;
+            --surface: #ffffff;
+            --surface-subtle: #f9fafb;
+            --sidebar: #0b0c0e;
+            --sidebar-hover: rgba(255, 255, 255, 0.06);
+            --sidebar-active: rgba(255, 255, 255, 0.11);
+            --text: #111317;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --border-strong: #d1d5db;
+            --accent: #111317;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --shadow-xs: 0 1px 2px rgba(17, 19, 23, 0.04);
+            --shadow-sm: 0 2px 8px rgba(17, 19, 23, 0.04), 0 1px 2px rgba(17, 19, 23, 0.04);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --sidebar-w: 264px;
+            --topbar-h: 68px;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--bg); font-family: 'Inter', sans-serif; min-height: 100vh; overflow-x: hidden; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        #top-bar { position: fixed; top: 0; left: 280px; right: 0; height: 70px; background: white; box-shadow: 0 2px 15px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: flex-end; padding: 0 2rem; z-index: 998; }
-        #live-clock { background: rgba(0,0,0,0.8); color: white; padding: 0.6rem 1.2rem; border-radius: 12px; font-weight: 600; backdrop-filter: blur(10px); display: flex; align-items: center; gap: 0.5rem; }
+        /* Top Bar */
+        #top-bar {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-w);
+            right: 0;
+            height: var(--topbar-h);
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.25rem;
+            z-index: 990;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 0.85rem; }
+        .topbar-crumb {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .topbar-crumb strong { color: var(--text); font-weight: 600; }
+        .topbar-right { display: flex; align-items: center; gap: 0.85rem; }
+        .topbar-site-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .topbar-site-link:hover { border-color: var(--text); background: var(--surface-subtle); }
 
+        #live-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        #live-clock i { color: var(--muted); font-size: 0.8rem; }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            display: inline-block;
+        }
+
+        /* Sidebar */
         #admin-sidebar {
-            position: fixed; left: 0; top: 0; bottom: 0; width: 280px;
-            background: var(--sidebar); color: white; padding: 2rem 0;
-            z-index: 999; box-shadow: 4px 0 20px rgba(0,0,0,0.1);
-            transition: transform 0.4s; transform: translateX(-100%);
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-w);
+            background: var(--sidebar);
+            color: white;
+            padding: 1.5rem 0.9rem;
+            z-index: 999;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateX(-100%);
+            display: flex;
+            flex-direction: column;
         }
         body.logged-in #admin-sidebar { transform: translateX(0); }
         #admin-sidebar.open { transform: translateX(0); }
 
-        .sidebar-header h2 { padding: 0 2rem 2rem; border-bottom: 1px solid #333; font-family: 'Playfair Display', serif; font-size: 2rem; }
-        .sidebar-nav a { display: flex; align-items: center; gap: 1rem; padding: 1rem 2rem; color: #ccc; text-decoration: none; transition: 0.3s; }
-        .sidebar-nav a:hover, .sidebar-nav a.active { background: #222; color: white; }
-        .sidebar-logout { margin-top: auto; padding: 1.5rem 2rem; border-top: 1px solid #333; }
-        .sidebar-logout a { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; background: rgba(231,76,60,0.15); color: #e74c3c; border-radius: 12px; font-weight: 600; }
-        .sidebar-logout a:hover { background: #e74c3c; color: white !important; }
+        .sidebar-header {
+            padding: 0.35rem 0.75rem 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .sidebar-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.08);
+            padding: 5px;
+            object-fit: contain;
+        }
+        .sidebar-header h2 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .sidebar-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: rgba(255,255,255,0.45);
+            margin-top: 2px;
+        }
+        .sidebar-group-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.38);
+            padding: 0.9rem 0.75rem 0.45rem;
+        }
+        .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            border-radius: var(--radius-sm);
+            color: rgba(255,255,255,0.68);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+            position: relative;
+        }
+        .sidebar-nav a i { width: 18px; text-align: center; font-size: 0.92rem; opacity: 0.85; }
+        .sidebar-nav a:hover { background: var(--sidebar-hover); color: #ffffff; }
+        .sidebar-nav a.active { background: var(--sidebar-active); color: #ffffff; font-weight: 600; }
+        .sidebar-nav a.active::before {
+            content: '';
+            position: absolute;
+            left: -0.9rem;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #ffffff;
+        }
 
-        #hamburger, #sidebar-overlay { display: none; }
-        @media (max-width: 992px) { #top-bar { left: 0; } #hamburger, #sidebar-overlay { display: block; } }
+        .sidebar-logout {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .sidebar-logout a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            background: rgba(220, 38, 38, 0.12);
+            color: #f87171 !important;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .sidebar-logout a:hover { background: var(--danger); color: white !important; }
 
-        #pricing-content { margin-left: 280px; padding: 6rem 3rem 4rem; max-width: 1200px; transition: margin-left 0.4s; }
-        @media (max-width: 992px) { #pricing-content { margin-left: 0; padding-top: 9rem; } }
+        #hamburger {
+            display: none;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+        #sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 998;
+        }
+        #sidebar-overlay.open { opacity: 1; pointer-events: all; }
 
-        h1 { font-family: 'Playfair Display', serif; font-size: 3.4rem; margin-bottom: 0.5rem; }
-        .subtitle { color: #555; margin-bottom: 3rem; font-size: 1.3rem; }
+        /* Main Content */
+        #pricing-content {
+            margin-left: var(--sidebar-w);
+            padding: calc(var(--topbar-h) + 2rem) 2.25rem 4rem;
+            max-width: calc(var(--sidebar-w) + 1120px);
+        }
+        @media (min-width: 993px) {
+            #admin-sidebar { transition: none; }
+        }
+        html.embed-mode #admin-sidebar,
+        html.embed-mode #top-bar,
+        html.embed-mode #sidebar-overlay { display: none !important; }
+        html.embed-mode #pricing-content {
+            margin-left: 0 !important;
+            padding: 2rem 2.25rem 4rem !important;
+            max-width: 1120px;
+        }
 
-        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
-        .pricing-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: all 0.4s; }
-        .pricing-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
-        .pricing-card.featured { border: 3px solid var(--accent); position: relative; }
-        .pricing-card.featured::after { content: "MOST POPULAR"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        .page-head-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 0.25rem;
+        }
+        .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
 
-        input, textarea { width: 100%; padding: 0.8rem; margin: 0.8rem 0; border: 2px solid #ddd; border-radius: 12px; font-size: 1rem; }
-        input:focus, textarea:focus { border-color: var(--accent); outline: none; }
-        textarea { min-height: 120px; resize: vertical; }
+        .count-pill {
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .btn-primary-admin {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.15rem;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: var(--shadow-xs);
+        }
+        .btn-primary-admin:hover { background: #262930; transform: translateY(-1px); }
+        .btn-primary-admin:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-        .save-btn { background: var(--accent); color: white; padding: 1rem 2rem; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; margin-top: 1rem; transition: 0.3s; }
-        .save-btn:hover { background: #222; transform: translateY(-2px); }
+        .btn-secondary-admin {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            padding: 0.6rem 1.05rem;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary-admin:hover { border-color: var(--text); background: var(--surface-subtle); }
 
-        .success-msg { background: #d4edda; color: var(--success); padding: 1rem; border-radius: 12px; margin: 2rem 0; text-align: center; font-weight: 600; display: none; }
+        .status-banner {
+            padding: 0.85rem 1.1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+            font-size: 0.88rem;
+            display: none;
+            border: 1px solid transparent;
+        }
+        .status-banner.success {
+            display: block;
+            background: var(--success-bg);
+            color: var(--success);
+            border-color: rgba(5, 150, 105, 0.2);
+        }
+        .status-banner.error {
+            display: block;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: rgba(220, 38, 38, 0.2);
+        }
+
+        /* Form Card */
+        .pkg-form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.75rem;
+        }
+        .pkg-form-card[hidden] { display: none; }
+        .pkg-form-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .pkg-form-top h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .pkg-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15rem;
+        }
+        .pkg-form-full { grid-column: 1 / -1; }
+        .pkg-field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.82rem;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+        .pkg-field input[type="text"],
+        .pkg-field input[type="number"],
+        .pkg-field select,
+        .pkg-field textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--surface);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .pkg-field input:focus,
+        .pkg-field select:focus,
+        .pkg-field textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(17, 19, 23, 0.08);
+            outline: none;
+        }
+        .pkg-field textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+        .pkg-toggles {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .pkg-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pkg-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .pkg-check label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
+        .icon-select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .icon-preview-box {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .pkg-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Packages List */
+        .packages-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xs);
+            overflow: hidden;
+        }
+        .package-row {
+            padding: 1.1rem 1.35rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+            transition: background 0.15s;
+        }
+        .package-row:last-child { border-bottom: none; }
+        .package-row:hover { background: var(--surface-subtle); }
+
+        .pkg-row-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--text);
+            flex-shrink: 0;
+        }
+        .pkg-row-info { flex: 1; min-width: 220px; }
+        .pkg-row-title {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .pkg-row-sub {
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 0.86rem;
+        }
+        .pkg-row-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+        .price-pill {
+            font-weight: 700;
+            color: var(--text);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            padding: 0.14rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+        }
+        .badge-popular {
+            background: var(--accent);
+            color: white;
+            padding: 0.14rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .pkg-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.16rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .pkg-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .pkg-badge.published { background: var(--success-bg); color: var(--success); }
+        .pkg-badge.draft { background: #f3f4f6; color: var(--muted); }
+
+        .pkg-row-actions {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+        }
+        .pkg-row-btn {
+            padding: 0.48rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: all 0.15s;
+        }
+        .pkg-row-btn.edit { background: var(--accent); color: white; border-color: var(--accent); }
+        .pkg-row-btn.edit:hover { background: #262930; }
+        .pkg-row-btn.delete { color: var(--danger); border-color: rgba(220,38,38,0.22); }
+        .pkg-row-btn.delete:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+        .empty-packages {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: var(--muted);
+        }
+        .empty-packages p { margin-bottom: 1rem; }
+
+        @media (max-width: 992px) {
+            #top-bar { left: 0; padding: 0 1.15rem; }
+            #hamburger { display: inline-flex; }
+            #pricing-content {
+                margin-left: 0;
+                padding: calc(var(--topbar-h) + 1.5rem) 1.15rem 3rem;
+            }
+            .topbar-site-link span { display: none; }
+        }
+        @media (max-width: 768px) {
+            .pkg-form-grid { grid-template-columns: 1fr; }
+            .pkg-toggles { padding-top: 0.4rem; }
+            .topbar-crumb { display: none; }
+        }
     </style>
 </head>
 <body>
 
-    <div id="top-bar">
-        <div id="live-clock">
-            <i class="fas fa-clock"></i> <span id="clock-time">00:00:00</span>
-        </div>
-    </div>
-
     <div id="admin-sidebar">
-        <div class="sidebar-header"><h2>Meevbrandz</h2></div>
+        <div class="sidebar-header">
+            <img src="assets/images/logo.avif" alt="Meevbrandz" class="sidebar-logo">
+            <div>
+                <h2>Meevbrandz</h2>
+                <div class="sidebar-tag">Studio Portal</div>
+            </div>
+        </div>
+
+        <div class="sidebar-group-label">Workspace</div>
         <nav class="sidebar-nav">
-            <a href="admin.html"><i class="fas fa-images"></i> Media</a>
-            <a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a>
-            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
-            <a href="pricing-editor.html" class="active"><i class="fas fa-dollar-sign"></i> Pricing Editor</a>
+            <a href="admin.html#media"><i class="fas fa-images"></i> Media Library</a>
+            <a href="admin.html#projects"><i class="fas fa-briefcase"></i> Projects</a>
+
+            <div class="sidebar-group-label">Insights &amp; Config</div>
+            <a href="admin.html#analytics"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="admin.html#settings"><i class="fas fa-cog"></i> Settings</a>
+            <a href="admin.html#pricing" class="active"><i class="fas fa-dollar-sign"></i> Pricing Editor</a>
         </nav>
+
         <div class="sidebar-logout">
-            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Sign Out</span></a>
         </div>
     </div>
 
     <div id="sidebar-overlay"></div>
-    <button id="hamburger"><i class="fas fa-bars"></i></button>
 
-    <div id="pricing-content">
-        <h1>Pricing Editor</h1>
-        <p class="subtitle">Update your pricing packages — changes appear instantly on your live site!</p>
-
-        <div class="pricing-grid">
-            <div class="pricing-card">
-                <h3>Starter Plan</h3>
-                <input type="text" id="starter-name" placeholder="Plan name">
-                <input type="text" id="starter-price" placeholder="Price">
-                <textarea id="starter-features" placeholder="Features (one per line)"></textarea>
-                <button class="save-btn" onclick="savePlan('starter')">Save Starter Plan</button>
-            </div>
-
-            <div class="pricing-card featured">
-                <h3>Professional Plan</h3>
-                <input type="text" id="pro-name" placeholder="Plan name">
-                <input type="text" id="pro-price" placeholder="Price">
-                <textarea id="pro-features" placeholder="Features (one per line)"></textarea>
-                <button class="save-btn" onclick="savePlan('pro')">Save Pro Plan</button>
-            </div>
-
-            <div class="pricing-card">
-                <h3>Enterprise Plan</h3>
-                <input type="text" id="enterprise-name" placeholder="Plan name">
-                <input type="text" id="enterprise-price" placeholder="Price">
-                <textarea id="enterprise-features" placeholder="Features (one per line)"></textarea>
-                <button class="save-btn" onclick="savePlan('enterprise')">Save Enterprise Plan</button>
+    <header id="top-bar">
+        <div class="topbar-left">
+            <button id="hamburger" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+            <div class="topbar-crumb">
+                <span>Meevbrandz</span>
+                <span>/</span>
+                <strong>Pricing Editor</strong>
             </div>
         </div>
+        <div class="topbar-right">
+            <a href="/pricing.html" target="_blank" rel="noopener" class="topbar-site-link">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+                <span>View Live Pricing</span>
+            </a>
+            <div id="live-clock">
+                <span class="status-dot"></span>
+                <i class="fas fa-clock"></i>
+                <span id="clock-time">00:00:00</span>
+            </div>
+        </div>
+    </header>
 
-        <div class="success-msg" id="successMsg">Pricing updated successfully!</div>
+    <div id="pricing-content">
+        <div class="page-head">
+            <div>
+                <div class="page-head-left">
+                    <h1>Pricing Editor</h1>
+                    <span class="count-pill" id="packages-count-pill">0 packages</span>
+                </div>
+                <p class="subtitle">Manage packages, rates, and featured tiers displayed on your live pricing page</p>
+            </div>
+            <button type="button" class="btn-primary-admin" id="new-pkg-btn">
+                <i class="fas fa-plus"></i> New Package
+            </button>
+        </div>
+
+        <div id="pkg-status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="pkg-form-card" id="pkg-form-card" hidden>
+            <div class="pkg-form-top">
+                <h2 id="pkg-form-title">Create Package</h2>
+                <button type="button" class="btn-secondary-admin" id="pkg-cancel-btn">Cancel</button>
+            </div>
+
+            <form id="pkg-form">
+                <div class="pkg-form-grid">
+                    <div class="pkg-field">
+                        <label for="pkg-name">Package Name *</label>
+                        <input type="text" id="pkg-name" placeholder="e.g. Logo Brand Development" required>
+                    </div>
+
+                    <div class="pkg-field">
+                        <label for="pkg-subtitle">Tier / Subtitle</label>
+                        <input type="text" id="pkg-subtitle" placeholder="e.g. Nano, Premium, &amp; Strategy">
+                    </div>
+
+                    <div class="pkg-field">
+                        <label for="pkg-price">Price *</label>
+                        <input type="text" id="pkg-price" placeholder="e.g. ₦150k or From ₦45k" required>
+                    </div>
+
+                    <div class="pkg-field">
+                        <label for="pkg-suffix">Price Suffix</label>
+                        <input type="text" id="pkg-suffix" placeholder="e.g. /month (optional)">
+                    </div>
+
+                    <div class="pkg-field">
+                        <label for="pkg-icon">Icon</label>
+                        <div class="icon-select-wrap">
+                            <div class="icon-preview-box"><i id="pkg-icon-preview" class="fas fa-star"></i></div>
+                            <select id="pkg-icon">
+                                <option value="fas fa-pen-fancy">Pen / Logo Design</option>
+                                <option value="fas fa-crown">Crown / Premium</option>
+                                <option value="fab fa-instagram">Instagram / Social Media</option>
+                                <option value="fas fa-images">Images / Flyers</option>
+                                <option value="fas fa-star">Star / Event Branding</option>
+                                <option value="fas fa-layer-group">Layers / Brand System</option>
+                                <option value="fas fa-bolt">Bolt / Fast Turnaround</option>
+                                <option value="fas fa-gem">Gem / Retainer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pkg-field" style="display:grid; grid-template-columns: 110px 1fr; gap: 1rem; align-items: start;">
+                        <div>
+                            <label for="pkg-sort-order">Sort Order</label>
+                            <input type="number" id="pkg-sort-order" value="0" step="1">
+                        </div>
+                        <div class="pkg-toggles">
+                            <div class="pkg-check">
+                                <input type="checkbox" id="pkg-featured">
+                                <label for="pkg-featured">Most Popular</label>
+                            </div>
+                            <div class="pkg-check">
+                                <input type="checkbox" id="pkg-published" checked>
+                                <label for="pkg-published">Published</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pkg-field">
+                        <label for="pkg-cta-text">Button Label</label>
+                        <input type="text" id="pkg-cta-text" value="Get Started" placeholder="Get Started">
+                    </div>
+
+                    <div class="pkg-field">
+                        <label for="pkg-cta-url">Button Link</label>
+                        <input type="text" id="pkg-cta-url" value="/contact.html" placeholder="/contact.html">
+                    </div>
+
+                    <div class="pkg-field pkg-form-full">
+                        <label for="pkg-features">Features (one item per line)</label>
+                        <textarea id="pkg-features" placeholder="3 logo variations relating to brand&#10;Logo wireframes&#10;Brand Guideline"></textarea>
+                    </div>
+                </div>
+
+                <div class="pkg-form-actions">
+                    <button type="submit" class="btn-primary-admin" id="pkg-save-btn">
+                        <i class="fas fa-save"></i> Save Package
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="packages-card">
+            <div id="packages-list">
+                <p style="color:var(--muted); padding:2rem; text-align:center;">Loading pricing packages...</p>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const supabase = window.supabase.createClient(
+        const sb = window.supabase.createClient(
             'https://dcwmqnonfruqgrzaqbas.supabase.co',
             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjd21xbm9uZnJ1cWdyemFxYmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ1ODc0NjAsImV4cCI6MjA4MDE2MzQ2MH0.vxHW-xZpbVuhjjaK66b5sOQkIHLamEB7KDE8j5eVFN8'
         );
 
-        // Live Clock
+        const DEFAULT_PACKAGES = [
+            {
+                name: 'Logo Brand Development',
+                subtitle: 'Nano',
+                price: '₦50k',
+                price_suffix: '',
+                icon_class: 'fas fa-pen-fancy',
+                features: [
+                    '2 logo variations relating to brand',
+                    'Logo wireframes',
+                    'PNG, JPEG, SVG',
+                    'Relevant mockups',
+                    'Soft copy of Business card & Letterhead design',
+                    'Premium link to invoice maker',
+                    '2 Revisions',
+                    '1 Free E-Flyer Design'
+                ],
+                featured: false,
+                cta_text: 'Get Started',
+                cta_url: '/contact.html',
+                sort_order: 1,
+                published: true
+            },
+            {
+                name: 'Logo Brand Development',
+                subtitle: 'Premium',
+                price: '₦150k',
+                price_suffix: '',
+                icon_class: 'fas fa-crown',
+                features: [
+                    '3 logo variations relating to brand',
+                    'Logo wireframes',
+                    'PNG, JPEG, SVG + Source File (PSD)',
+                    'Relevant mockups',
+                    'Soft copy of Business card & Letterhead design',
+                    'Premium link to invoice maker',
+                    '3 Revisions',
+                    '1 Free E-Flyer Design',
+                    'Brand Guideline',
+                    'Motion Graphics'
+                ],
+                featured: true,
+                cta_text: 'Get Started',
+                cta_url: '/contact.html',
+                sort_order: 2,
+                published: true
+            },
+            {
+                name: 'Social Media Management',
+                subtitle: '& Strategy',
+                price: '₦500k',
+                price_suffix: '/month',
+                icon_class: 'fab fa-instagram',
+                features: [
+                    'Content Strategy & Ideation',
+                    'Business Development Model',
+                    'Content Calendar',
+                    'Daily Posting',
+                    'Page Revamp + Analytics',
+                    'Sponsored Ads Management',
+                    'Video Editing & Reels',
+                    'Community Growth & Engagement',
+                    'Monthly Page Audit',
+                    'Leads Generation & Sales Funnel',
+                    'Instagram, Facebook & TikTok'
+                ],
+                featured: true,
+                cta_text: 'Get Started',
+                cta_url: '/contact.html',
+                sort_order: 3,
+                published: true
+            },
+            {
+                name: 'Flyer Design Packages',
+                subtitle: '',
+                price: 'From ₦45k',
+                price_suffix: '',
+                icon_class: 'fas fa-images',
+                features: [
+                    '5 Designs → ₦45,000',
+                    '10 Designs → ₦80,000',
+                    '20 Designs → ₦100,000',
+                    '30 Designs → ₦150,000',
+                    'Motion Graphics Add-on → +₦40,000'
+                ],
+                featured: false,
+                cta_text: 'Get Started',
+                cta_url: '/contact.html',
+                sort_order: 4,
+                published: true
+            },
+            {
+                name: 'Full Event Branding',
+                subtitle: '',
+                price: '₦400k',
+                price_suffix: '',
+                icon_class: 'fas fa-star',
+                features: [
+                    'Complete event visual identity',
+                    'Banners, backdrops, flyers, tickets',
+                    'Social media kit for the event',
+                    'Stage & venue branding assets',
+                    'Print-ready + digital files',
+                    'Fast turnaround available'
+                ],
+                featured: false,
+                cta_text: 'Get Started',
+                cta_url: '/contact.html',
+                sort_order: 5,
+                published: true
+            }
+        ];
+
+        const statusBanner = document.getElementById('pkg-status-banner');
+        const formCard = document.getElementById('pkg-form-card');
+        const formTitle = document.getElementById('pkg-form-title');
+        const pkgForm = document.getElementById('pkg-form');
+        const pkgListEl = document.getElementById('packages-list');
+        const pkgCountPill = document.getElementById('packages-count-pill');
+
+        const nameInput = document.getElementById('pkg-name');
+        const subtitleInput = document.getElementById('pkg-subtitle');
+        const priceInput = document.getElementById('pkg-price');
+        const suffixInput = document.getElementById('pkg-suffix');
+        const iconSelect = document.getElementById('pkg-icon');
+        const iconPreview = document.getElementById('pkg-icon-preview');
+        const sortOrderInput = document.getElementById('pkg-sort-order');
+        const featuredInput = document.getElementById('pkg-featured');
+        const publishedInput = document.getElementById('pkg-published');
+        const ctaTextInput = document.getElementById('pkg-cta-text');
+        const ctaUrlInput = document.getElementById('pkg-cta-url');
+        const featuresInput = document.getElementById('pkg-features');
+        const saveBtn = document.getElementById('pkg-save-btn');
+
+        let editingId = null;
+
         function updateClock() {
             const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
             document.getElementById('clock-time').textContent = time;
@@ -129,92 +921,303 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // Auth check
-        async function init() {
-            const { data: { session } } = await supabase.auth.getSession();
-            if (!session) return window.location.href = 'admin.html';
-            document.body.classList.add('logged-in');
-            await loadPricing();
+        function sanitizeIconClass(cls) {
+            const val = String(cls || '').trim();
+            return /^fa[bsrl]?\s+fa-[a-z0-9-]+$/i.test(val) ? val : 'fas fa-star';
         }
 
-        // Load the single pricing row (id = 1)
-        async function loadPricing() {
-            const { data, error } = await supabase
-                .from('pricing')
-                .select('*')
-                .eq('id', 1)
-                .single();
+        function showStatus(msg, type) {
+            statusBanner.textContent = msg;
+            statusBanner.className = `status-banner ${type}`;
+            statusBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
 
-            if (error && error.code !== 'PGRST116') { // PGRST116 = no rows
-                console.error('Load error:', error);
+        function clearStatus() {
+            statusBanner.textContent = '';
+            statusBanner.className = 'status-banner';
+        }
+
+        iconSelect.addEventListener('change', () => {
+            iconPreview.className = sanitizeIconClass(iconSelect.value);
+        });
+
+        function resetForm(keepOpen = false) {
+            editingId = null;
+            pkgForm.reset();
+            sortOrderInput.value = '0';
+            publishedInput.checked = true;
+            featuredInput.checked = false;
+            ctaTextInput.value = 'Get Started';
+            ctaUrlInput.value = '/contact.html';
+            iconSelect.value = 'fas fa-star';
+            iconPreview.className = 'fas fa-star';
+            formTitle.textContent = 'Create Package';
+            formCard.hidden = !keepOpen;
+        }
+
+        function startEdit(pkg) {
+            clearStatus();
+            editingId = pkg.id;
+            nameInput.value = pkg.name || '';
+            subtitleInput.value = pkg.subtitle || '';
+            priceInput.value = pkg.price || '';
+            suffixInput.value = pkg.price_suffix || '';
+
+            const safeIcon = sanitizeIconClass(pkg.icon_class);
+            if (!Array.from(iconSelect.options).some(o => o.value === safeIcon)) {
+                const opt = document.createElement('option');
+                opt.value = safeIcon;
+                opt.textContent = safeIcon;
+                iconSelect.appendChild(opt);
+            }
+            iconSelect.value = safeIcon;
+            iconPreview.className = safeIcon;
+
+            sortOrderInput.value = String(pkg.sort_order ?? 0);
+            featuredInput.checked = Boolean(pkg.featured);
+            publishedInput.checked = pkg.published !== false;
+            ctaTextInput.value = pkg.cta_text || 'Get Started';
+            ctaUrlInput.value = pkg.cta_url || '/contact.html';
+            featuresInput.value = Array.isArray(pkg.features) ? pkg.features.join('\n') : '';
+
+            formTitle.textContent = `Edit Package: ${pkg.name || ''}`;
+            formCard.hidden = false;
+            formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        document.getElementById('new-pkg-btn').addEventListener('click', () => {
+            clearStatus();
+            resetForm(true);
+            formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            nameInput.focus();
+        });
+
+        document.getElementById('pkg-cancel-btn').addEventListener('click', () => {
+            clearStatus();
+            resetForm(false);
+        });
+
+        async function seedDefaults() {
+            clearStatus();
+            const { error } = await sb.from('pricing_packages').insert(DEFAULT_PACKAGES);
+            if (error) {
+                showStatus(`Could not seed default packages: ${error.message}`, 'error');
+                return;
+            }
+            await loadPackages();
+            showStatus('Seeded default 5 pricing packages!', 'success');
+        }
+
+        async function deletePackage(pkg) {
+            if (!confirm(`Delete "${pkg.name}${pkg.subtitle ? ' (' + pkg.subtitle + ')' : ''}"?`)) return;
+            clearStatus();
+            const { error } = await sb.from('pricing_packages').delete().eq('id', pkg.id);
+            if (error) {
+                showStatus(`Failed to delete package: ${error.message}`, 'error');
+                return;
+            }
+            if (editingId === pkg.id) resetForm(false);
+            await loadPackages();
+            showStatus('Package deleted.', 'success');
+        }
+
+        function renderPackages(packages) {
+            pkgListEl.textContent = '';
+            const count = packages ? packages.length : 0;
+            pkgCountPill.textContent = `${count} ${count === 1 ? 'package' : 'packages'}`;
+
+            if (!packages || packages.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-packages';
+                const p = document.createElement('p');
+                p.textContent = 'No pricing packages in Supabase yet.';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-primary-admin';
+                btn.innerHTML = '<i class="fas fa-magic"></i> Seed Default 5 Packages';
+                btn.addEventListener('click', seedDefaults);
+                empty.appendChild(p);
+                empty.appendChild(btn);
+                pkgListEl.appendChild(empty);
                 return;
             }
 
-            if (data) {
-                document.getElementById('starter-name').value = data.starter_name || 'Starter';
-                document.getElementById('starter-price').value = data.starter_price || '$900';
-                document.getElementById('starter-features').value = data.starter_features || '';
+            packages.forEach(pkg => {
+                const row = document.createElement('div');
+                row.className = 'package-row';
 
-                document.getElementById('pro-name').value = data.pro_name || 'Professional';
-                document.getElementById('pro-price').value = data.pro_price || '$2,500';
-                document.getElementById('pro-features').value = data.pro_features || '';
+                const iconWrap = document.createElement('div');
+                iconWrap.className = 'pkg-row-icon';
+                const icon = document.createElement('i');
+                icon.className = sanitizeIconClass(pkg.icon_class);
+                iconWrap.appendChild(icon);
 
-                document.getElementById('enterprise-name').value = data.enterprise_name || 'Enterprise';
-                document.getElementById('enterprise-price').value = data.enterprise_price || '$5k+';
-                document.getElementById('enterprise-features').value = data.enterprise_features || '';
-            }
+                const info = document.createElement('div');
+                info.className = 'pkg-row-info';
+
+                const titleEl = document.createElement('div');
+                titleEl.className = 'pkg-row-title';
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = pkg.name || 'Untitled Package';
+                titleEl.appendChild(nameSpan);
+
+                if (pkg.subtitle) {
+                    const subSpan = document.createElement('span');
+                    subSpan.className = 'pkg-row-sub';
+                    subSpan.textContent = `— ${pkg.subtitle}`;
+                    titleEl.appendChild(subSpan);
+                }
+
+                if (pkg.featured) {
+                    const pop = document.createElement('span');
+                    pop.className = 'badge-popular';
+                    pop.textContent = 'Most Popular';
+                    titleEl.appendChild(pop);
+                }
+
+                const meta = document.createElement('div');
+                meta.className = 'pkg-row-meta';
+
+                const pricePill = document.createElement('span');
+                pricePill.className = 'price-pill';
+                pricePill.textContent = `${pkg.price || ''}${pkg.price_suffix || ''}`;
+
+                const badge = document.createElement('span');
+                const isPub = pkg.published !== false;
+                badge.className = `pkg-badge ${isPub ? 'published' : 'draft'}`;
+                badge.textContent = isPub ? 'Published' : 'Draft';
+
+                const featCount = Array.isArray(pkg.features) ? pkg.features.length : 0;
+                const featSpan = document.createElement('span');
+                featSpan.textContent = `${featCount} ${featCount === 1 ? 'feature' : 'features'}`;
+
+                const orderSpan = document.createElement('span');
+                orderSpan.textContent = `Order: ${pkg.sort_order ?? 0}`;
+
+                meta.appendChild(pricePill);
+                meta.appendChild(badge);
+                meta.appendChild(featSpan);
+                meta.appendChild(orderSpan);
+
+                info.appendChild(titleEl);
+                info.appendChild(meta);
+
+                const actions = document.createElement('div');
+                actions.className = 'pkg-row-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'pkg-row-btn edit';
+                editBtn.innerHTML = '<i class="fas fa-edit"></i> Edit';
+                editBtn.addEventListener('click', () => startEdit(pkg));
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'pkg-row-btn delete';
+                delBtn.innerHTML = '<i class="fas fa-trash-alt"></i> Delete';
+                delBtn.addEventListener('click', () => deletePackage(pkg));
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+
+                row.appendChild(iconWrap);
+                row.appendChild(info);
+                row.appendChild(actions);
+                pkgListEl.appendChild(row);
+            });
         }
 
-        // FIXED savePlan – always upserts the single row with id = 1
-        async function savePlan(plan) {
-            const updates = {
-                id: 1  // This forces upsert to target the single row
+        async function loadPackages() {
+            const { data, error } = await sb
+                .from('pricing_packages')
+                .select('*')
+                .order('sort_order', { ascending: true })
+                .order('created_at', { ascending: true });
+
+            if (error) {
+                pkgListEl.textContent = '';
+                const errEl = document.createElement('p');
+                errEl.style.cssText = 'color:var(--danger); padding:1.5rem;';
+                errEl.textContent = `Could not load pricing packages: ${error.message}`;
+                pkgListEl.appendChild(errEl);
+                return;
+            }
+            renderPackages(data || []);
+        }
+
+        pkgForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            clearStatus();
+
+            const name = nameInput.value.trim();
+            const price = priceInput.value.trim();
+            if (!name || !price) {
+                showStatus('Package name and price are required.', 'error');
+                return;
+            }
+
+            const features = featuresInput.value
+                .split(/\r?\n/)
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const payload = {
+                name,
+                subtitle: subtitleInput.value.trim(),
+                price,
+                price_suffix: suffixInput.value.trim(),
+                icon_class: sanitizeIconClass(iconSelect.value),
+                features,
+                featured: featuredInput.checked,
+                cta_text: ctaTextInput.value.trim() || 'Get Started',
+                cta_url: ctaUrlInput.value.trim() || '/contact.html',
+                sort_order: Number.parseInt(sortOrderInput.value, 10) || 0,
+                published: publishedInput.checked
             };
 
-            if (plan === 'starter') {
-                updates.starter_name = document.getElementById('starter-name').value.trim();
-                updates.starter_price = document.getElementById('starter-price').value.trim();
-                updates.starter_features = document.getElementById('starter-features').value.trim();
-            } else if (plan === 'pro') {
-                updates.pro_name = document.getElementById('pro-name').value.trim();
-                updates.pro_price = document.getElementById('pro-price').value.trim();
-                updates.pro_features = document.getElementById('pro-features').value.trim();
-            } else if (plan === 'enterprise') {
-                updates.enterprise_name = document.getElementById('enterprise-name').value.trim();
-                updates.enterprise_price = document.getElementById('enterprise-price').value.trim();
-                updates.enterprise_features = document.getElementById('enterprise-features').value.trim();
+            saveBtn.disabled = true;
+            try {
+                let res;
+                if (editingId) {
+                    res = await sb.from('pricing_packages').update(payload).eq('id', editingId).select().single();
+                } else {
+                    res = await sb.from('pricing_packages').insert([payload]).select().single();
+                }
+                if (res.error) throw new Error(res.error.message || 'Save failed');
+
+                const wasEdit = Boolean(editingId);
+                resetForm(false);
+                await loadPackages();
+                showStatus(wasEdit ? 'Package updated on live site!' : 'Package created and published!', 'success');
+            } catch (err) {
+                showStatus(err.message, 'error');
+            } finally {
+                saveBtn.disabled = false;
             }
+        });
 
-            const { error } = await supabase
-                .from('pricing')
-                .upsert(updates, { onConflict: 'id' }); // Critical!
-
-            const msg = document.getElementById('successMsg');
-
-            if (!error) {
-                msg.style.display = 'block';
-                setTimeout(() => msg.style.display = 'none', 3000);
-            } else {
-                alert('Save failed: ' + error.message);
-                console.error(error);
+        async function init() {
+            const { data: { session } } = await sb.auth.getSession();
+            if (!session) {
+                window.top.location.href = 'admin.html';
+                return;
             }
+            document.body.classList.add('logged-in');
+            await loadPackages();
         }
 
-        // Mobile menu
-        document.getElementById('hamburger')?.addEventListener('click', () => {
+        document.getElementById('hamburger').addEventListener('click', () => {
             document.getElementById('admin-sidebar').classList.toggle('open');
             document.getElementById('sidebar-overlay').classList.toggle('open');
         });
-        document.getElementById('sidebar-overlay')?.addEventListener('click', () => {
+        document.getElementById('sidebar-overlay').addEventListener('click', () => {
             document.getElementById('admin-sidebar').classList.remove('open');
             document.getElementById('sidebar-overlay').classList.remove('open');
         });
-
-        // Logout
-        document.getElementById('logout-btn').addEventListener('click', (e) => {
+        document.getElementById('logout-btn').addEventListener('click', e => {
             e.preventDefault();
             if (confirm('Logout?')) {
-                supabase.auth.signOut().then(() => location.href = 'admin.html');
+                sb.auth.signOut().then(() => window.top.location.href = 'admin.html');
             }
         });
 

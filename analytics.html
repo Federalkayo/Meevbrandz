@@ -7,268 +7,730 @@
     <title>Analytics | Meevbrandz Admin</title>
     <link rel="apple-touch-icon" href="assets/images/logo.avif">
     <link rel="icon" href="assets/images/logo.avif" type="image/avif">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
+            document.documentElement.classList.add('embed-mode');
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --bg: #f8f9fc;
-            --sidebar: #111;
-            --text: #1a1a1a;
-            --accent: #000;
-            --danger: #e74c3c;
-            --success: #27ae60;
-            --primary: #6c5ce7;
+            --bg: #f6f7f9;
+            --surface: #ffffff;
+            --surface-subtle: #f9fafb;
+            --sidebar: #0b0c0e;
+            --sidebar-hover: rgba(255, 255, 255, 0.06);
+            --sidebar-active: rgba(255, 255, 255, 0.11);
+            --text: #111317;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --border-strong: #d1d5db;
+            --accent: #111317;
+            --danger: #dc2626;
+            --success: #059669;
+            --shadow-xs: 0 1px 2px rgba(17, 19, 23, 0.04);
+            --shadow-sm: 0 2px 8px rgba(17, 19, 23, 0.04), 0 1px 2px rgba(17, 19, 23, 0.04);
+            --shadow-md: 0 12px 32px rgba(17, 19, 23, 0.07), 0 2px 6px rgba(17, 19, 23, 0.04);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --sidebar-w: 264px;
+            --topbar-h: 68px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* Top Bar */
         #top-bar {
             position: fixed;
-            top: 0; left: 280px; right: 0; height: 70px;
-            background: white;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            top: 0;
+            left: var(--sidebar-w);
+            right: 0;
+            height: var(--topbar-h);
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            justify-content: flex-end;
-            padding: 0 2rem;
-            z-index: 998;
-            transition: left 0.4s;
+            justify-content: space-between;
+            padding: 0 2.25rem;
+            z-index: 990;
         }
-        #live-clock {
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 0.6rem 1.2rem;
-            border-radius: 12px;
-            font-weight: 600;
-            backdrop-filter: blur(10px);
+        .topbar-left { display: flex; align-items: center; gap: 0.85rem; }
+        .topbar-crumb {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
+        .topbar-crumb strong { color: var(--text); font-weight: 600; }
+        .topbar-right { display: flex; align-items: center; gap: 0.85rem; }
+        .topbar-site-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .topbar-site-link:hover { border-color: var(--text); background: var(--surface-subtle); }
+
+        #live-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        #live-clock i { color: var(--muted); font-size: 0.8rem; }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            display: inline-block;
+        }
 
         /* Sidebar */
         #admin-sidebar {
-            position: fixed; left: 0; top: 0; bottom: 0; width: 280px;
-            background: var(--sidebar); color: white; padding: 2rem 0;
-            z-index: 999; box-shadow: 4px 0 20px rgba(0,0,0,0.1);
-            transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-w);
+            background: var(--sidebar);
+            color: white;
+            padding: 1.5rem 0.9rem;
+            z-index: 999;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             transform: translateX(-100%);
-            display: flex; flex-direction: column;
+            display: flex;
+            flex-direction: column;
         }
         body.logged-in #admin-sidebar { transform: translateX(0); }
         #admin-sidebar.open { transform: translateX(0); }
 
-        .sidebar-header { padding: 0 2rem 2rem; border-bottom: 1px solid #333; }
-        .sidebar-header h2 { margin: 0; font-family: 'Playfair Display', serif; font-size: 2rem; }
-        .sidebar-nav a {
-            display: flex; align-items: center; gap: 1rem; padding: 1rem 2rem;
-            color: #ccc; text-decoration: none; transition: 0.3s;
+        .sidebar-header {
+            padding: 0.35rem 0.75rem 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
-        .sidebar-nav a:hover, .sidebar-nav a.active { background: #222; color: white; }
+        .sidebar-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.08);
+            padding: 5px;
+            object-fit: contain;
+        }
+        .sidebar-header h2 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .sidebar-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: rgba(255,255,255,0.45);
+            margin-top: 2px;
+        }
+        .sidebar-group-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.38);
+            padding: 0.9rem 0.75rem 0.45rem;
+        }
+        .sidebar-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            border-radius: var(--radius-sm);
+            color: rgba(255,255,255,0.68);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+            position: relative;
+        }
+        .sidebar-nav a i { width: 18px; text-align: center; font-size: 0.92rem; opacity: 0.85; }
+        .sidebar-nav a:hover { background: var(--sidebar-hover); color: #ffffff; }
+        .sidebar-nav a.active { background: var(--sidebar-active); color: #ffffff; font-weight: 600; }
+        .sidebar-nav a.active::before {
+            content: '';
+            position: absolute;
+            left: -0.9rem;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: #ffffff;
+        }
+
         .sidebar-logout {
-            margin-top: auto; padding: 1.5rem 2rem; border-top: 1px solid #333;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
         }
         .sidebar-logout a {
-            display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem;
-            background: rgba(231,76,60,0.15); color: #e74c3c !important;
-            border-radius: 12px; font-weight: 600; text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            background: rgba(220, 38, 38, 0.12);
+            color: #f87171 !important;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
         }
-        .sidebar-logout a:hover { background: #e74c3c; color: white !important; }
+        .sidebar-logout a:hover { background: var(--danger); color: white !important; }
 
-        #hamburger, #sidebar-overlay { display: none; }
-        @media (max-width: 992px) {
-            #top-bar { left: 0; }
-            #hamburger, #sidebar-overlay { display: block; }
+        #hamburger {
+            display: none;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
         }
+        #sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 998;
+        }
+        #sidebar-overlay.open { opacity: 1; pointer-events: all; }
 
+        /* Main Content */
         #analytics-content {
-            margin-left: 280px;
-            padding: 6rem 3rem 4rem;
-            max-width: 1400px;
-            transition: margin-left 0.4s;
+            margin-left: var(--sidebar-w);
+            padding: calc(var(--topbar-h) + 2rem) 2.25rem 4rem;
+            max-width: calc(var(--sidebar-w) + 1280px);
         }
-        @media (max-width: 992px) { #analytics-content { margin-left: 0; padding-top: 9rem; } }
+        @media (min-width: 993px) {
+            #admin-sidebar { transition: none; }
+        }
+        html.embed-mode #admin-sidebar,
+        html.embed-mode #top-bar,
+        html.embed-mode #sidebar-overlay { display: none !important; }
+        html.embed-mode #analytics-content {
+            margin-left: 0 !important;
+            padding: 2rem 2.25rem 4rem !important;
+            max-width: 1280px;
+        }
 
-        h1 { font-family: 'Playfair Display', serif; font-size: 3.4rem; margin-bottom: 0.5rem; }
-        .subtitle { color: #555; margin-bottom: 3rem; font-size: 1.3rem; }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
         }
-        .stat-card {
-            background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-            text-align: center;
-            transition: all 0.4s;
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 0.25rem;
         }
-        .stat-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
-        .stat-card i { font-size: 3rem; margin-bottom: 1rem; }
-        .stat-number { font-size: 2.8rem; font-weight: 700; color: var(--accent); }
-        .stat-label { color: #666; font-size: 1.1rem; margin-top: 0.5rem; }
+        .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
 
         .search-bar {
-            margin-bottom: 2rem;
             position: relative;
+            min-width: 240px;
+            width: 100%;
+            max-width: 340px;
         }
         .search-bar input {
             width: 100%;
-            padding: 1rem 1rem 1rem 3rem;
-            border: 2px solid #ddd;
-            border-radius: 16px;
-            font-size: 1.1rem;
+            padding: 0.68rem 0.95rem 0.68rem 2.45rem;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-bar input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(17, 19, 23, 0.08);
+            outline: none;
         }
         .search-bar i {
-            position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #999;
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 0.85rem;
         }
 
+        /* KPI Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        @media (max-width: 1240px) {
+            .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 680px) {
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.35rem 1.4rem;
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--border-strong);
+        }
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .stat-number {
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-top: 0.35rem;
+        }
+
+        /* Charts */
         .charts-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            margin-bottom: 4rem;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
         }
         .chart-container {
-            background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-xs);
+        }
+        .chart-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
         }
         .chart-title {
-            font-size: 1.5rem;
+            font-size: 0.98rem;
             font-weight: 600;
-            margin-bottom: 1.5rem;
-            text-align: center;
+            color: var(--text);
+        }
+        .chart-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+        }
+        .range-pills {
+            display: inline-flex;
+            gap: 0.2rem;
+            padding: 0.2rem;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+        }
+        .range-pill {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.32rem 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .range-pill:hover { color: var(--text); }
+        .range-pill.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+        .chart-canvas-wrap {
+            position: relative;
+            height: 250px;
         }
 
+        /* Activity Panels */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.25rem;
+        }
         .recent-uploads, .login-history {
-            background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-            margin-bottom: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-xs);
+        }
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.9rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
         }
         .recent-uploads h3, .login-history h3 {
-            font-size: 1.6rem;
-            margin-bottom: 1.5rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin: 0;
         }
         .upload-item, .login-item {
             display: flex;
             align-items: center;
-            padding: 1rem 0;
-            border-bottom: 1px solid #eee;
+            gap: 0.9rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
         }
         .upload-item:last-child, .login-item:last-child { border-bottom: none; }
         .upload-thumb {
-            width: 60px; height: 60px; border-radius: 10px; object-fit: cover; margin-right: 1rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            flex-shrink: 0;
         }
-        .upload-info, .login-info { flex: 1; }
-        .upload-name, .login-time { font-weight: 600; }
-        .upload-date, .login-device { color: #888; font-size: 0.9rem; }
+        .upload-info, .login-info { flex: 1; min-width: 0; }
+        .upload-name, .login-time {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .upload-date, .login-device {
+            color: var(--muted);
+            font-size: 0.78rem;
+            margin-top: 0.15rem;
+        }
 
+        /* Pagination Bar */
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        .pagination-bar[hidden] { display: none; }
+        .pagination-info {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 0.6rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        .page-btn:hover:not(:disabled):not(.active) {
+            border-color: var(--border-strong);
+            background: var(--surface-subtle);
+        }
+        .page-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        .page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .page-ellipsis {
+            padding: 0 0.25rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            user-select: none;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-grid, .activity-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 992px) {
-            .charts-grid { grid-template-columns: 1fr; }
+            #top-bar { left: 0; padding: 0 1.15rem; }
+            #hamburger { display: inline-flex; }
+            #analytics-content {
+                margin-left: 0;
+                padding: calc(var(--topbar-h) + 1.5rem) 1.15rem 3rem;
+            }
+            .topbar-site-link span { display: none; }
+        }
+        @media (max-width: 768px) {
+            .topbar-crumb { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <div id="top-bar">
-        <div id="live-clock">
-            <i class="fas fa-clock"></i>
-            <span id="clock-time">00:00:00</span>
-        </div>
-    </div>
-
     <!-- Sidebar -->
     <div id="admin-sidebar">
-        <div class="sidebar-header"><h2>Meevbrandz</h2></div>
+        <div class="sidebar-header">
+            <img src="assets/images/logo.avif" alt="Meevbrandz" class="sidebar-logo">
+            <div>
+                <h2>Meevbrandz</h2>
+                <div class="sidebar-tag">Studio Portal</div>
+            </div>
+        </div>
+
+        <div class="sidebar-group-label">Workspace</div>
         <nav class="sidebar-nav">
-            <a href="admin.html"><i class="fas fa-images"></i> Media</a>
-            <a href="analytics.html" class="active"><i class="fas fa-chart-line"></i> Analytics</a>
-            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
-            <a href="pricing-editor.html"><i class="fas fa-dollar-sign"></i> Pricing Editor</a>
+            <a href="admin.html#media"><i class="fas fa-images"></i> Media Library</a>
+            <a href="admin.html#projects"><i class="fas fa-briefcase"></i> Projects</a>
+
+            <div class="sidebar-group-label">Insights &amp; Config</div>
+            <a href="admin.html#analytics" class="active"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="admin.html#settings"><i class="fas fa-cog"></i> Settings</a>
+            <a href="admin.html#pricing"><i class="fas fa-dollar-sign"></i> Pricing Editor</a>
         </nav>
+
         <div class="sidebar-logout">
-            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Sign Out</span></a>
         </div>
     </div>
 
     <div id="sidebar-overlay"></div>
-    <button id="hamburger"><i class="fas fa-bars"></i></button>
+
+    <header id="top-bar">
+        <div class="topbar-left">
+            <button id="hamburger" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+            <div class="topbar-crumb">
+                <span>Meevbrandz</span>
+                <span>/</span>
+                <strong>Analytics</strong>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <a href="/work" target="_blank" rel="noopener" class="topbar-site-link">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+                <span>View Live Work</span>
+            </a>
+            <div id="live-clock">
+                <span class="status-dot"></span>
+                <i class="fas fa-clock"></i>
+                <span id="clock-time">00:00:00</span>
+            </div>
+        </div>
+    </header>
 
     <!-- Analytics Content -->
     <div id="analytics-content">
-        <h1>Analytics Dashboard</h1>
-        <p class="subtitle">Real-time insights about your media and account activity</p>
-
-        <!-- Search Files -->
-        <div class="search-bar">
-            <i class="fas fa-search"></i>
-            <input type="text" id="fileSearch" placeholder="Search your uploaded files..." autocomplete="off">
+        <div class="page-head">
+            <div>
+                <h1>Analytics Dashboard</h1>
+                <p class="subtitle">Real-time insights across portfolio media, case studies, and studio activity</p>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="fileSearch" placeholder="Filter recent uploads..." autocomplete="off">
+            </div>
         </div>
 
         <!-- Stats Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <i class="fas fa-images" style="color:#6c5ce7"></i>
-                <div class="stat-number" id="totalImages">0</div>
-                <div class="stat-label">Total Images</div>
+                <div>
+                    <div class="stat-number" id="totalProjects">0</div>
+                    <div class="stat-label">Published Projects</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
             </div>
             <div class="stat-card">
-                <i class="fas fa-video" style="color:#e84393"></i>
-                <div class="stat-number" id="totalVideos">0</div>
-                <div class="stat-label">Total Videos</div>
+                <div>
+                    <div class="stat-number" id="totalImages">0</div>
+                    <div class="stat-label">Total Images</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-images"></i></div>
             </div>
             <div class="stat-card">
-                <i class="fas fa-hdd" style="color:#00b894"></i>
-                <div class="stat-number" id="totalSize">0 MB</div>
-                <div class="stat-label">Storage Used</div>
+                <div>
+                    <div class="stat-number" id="totalVideos">0</div>
+                    <div class="stat-label">Total Videos</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-video"></i></div>
             </div>
             <div class="stat-card">
-                <i class="fas fa-calendar-check" style="color:#fdcb6e"></i>
-                <div class="stat-number" id="uploadsToday">0</div>
-                <div class="stat-label">Uploaded Today</div>
+                <div>
+                    <div class="stat-number" id="totalSize">0 MB</div>
+                    <div class="stat-label">Storage Used</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-hdd"></i></div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-number" id="uploadsToday">0</div>
+                    <div class="stat-label">Uploaded Today</div>
+                </div>
+                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
             </div>
         </div>
 
         <!-- Charts -->
         <div class="charts-grid">
             <div class="chart-container">
-                <h3 class="chart-title">Uploads This Week</h3>
-                <canvas id="weeklyChart"></canvas>
+                <div class="chart-head">
+                    <h3 class="chart-title" id="uploads-chart-title">Upload Activity</h3>
+                    <div class="range-pills" id="upload-range-tabs" role="group" aria-label="Upload chart range">
+                        <button type="button" class="range-pill active" data-range="7d">7 Days</button>
+                        <button type="button" class="range-pill" data-range="4w">4 Weeks</button>
+                        <button type="button" class="range-pill" data-range="6m">Months</button>
+                    </div>
+                </div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
             </div>
             <div class="chart-container">
-                <h3 class="chart-title">File Type Distribution</h3>
-                <canvas id="typeChart"></canvas>
+                <div class="chart-head">
+                    <h3 class="chart-title">File Type Distribution</h3>
+                    <span class="chart-badge">Storage</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="typeChart"></canvas>
+                </div>
             </div>
         </div>
 
-        <!-- Recent Uploads + Search Results -->
-        <div class="recent-uploads">
-            <h3>Recent Uploads</h3>
-            <div id="recent-list">
-                <p style="text-align:center;color:#999;padding:2rem;">Loading recent files...</p>
+        <!-- Recent Uploads + Login History -->
+        <div class="activity-grid">
+            <div class="recent-uploads">
+                <div class="panel-head">
+                    <h3>Recent Uploads</h3>
+                    <span class="chart-badge" id="recent-count-badge">0 files</span>
+                </div>
+                <div id="recent-list">
+                    <p style="text-align:center;color:var(--muted);padding:2rem;">Loading recent files...</p>
+                </div>
+                <div class="pagination-bar" id="recent-pagination" hidden>
+                    <span class="pagination-info" id="recent-page-info"></span>
+                    <div class="pagination-controls" id="recent-page-controls"></div>
+                </div>
             </div>
-        </div>
 
-        <!-- Login History -->
-        <div class="login-history">
-            <h3>Your Login History</h3>
-            <div id="login-history-list">
-                <p style="text-align:center;color:#999;padding:2rem;">Loading login history...</p>
+            <div class="login-history">
+                <div class="panel-head">
+                    <h3>Session Activity</h3>
+                    <span class="chart-badge">Active</span>
+                </div>
+                <div id="login-history-list">
+                    <p style="text-align:center;color:var(--muted);padding:2rem;">Loading login history...</p>
+                </div>
             </div>
         </div>
     </div>
@@ -281,6 +743,11 @@
         );
 
         let allFiles = [];
+        let sortedFiles = [];
+        let recentPage = 1;
+        let searchTerm = '';
+        let uploadRange = '7d';
+        const RECENT_PAGE_SIZE = 5;
 
         // Live Clock
         function updateClock() {
@@ -293,19 +760,24 @@
         async function initPage() {
             const { data: { session } } = await sb.auth.getSession();
             if (!session) {
-                window.location.href = 'admin.html';
+                window.top.location.href = 'admin.html';
                 return;
             }
             document.body.classList.add('logged-in');
             loadAnalytics();
-            loadLoginHistory();
+            loadLoginHistory(session.user);
             setInterval(loadAnalytics, 30000);
         }
 
         async function loadAnalytics() {
-            const { data: files } = await sb.storage
-                .from('portfolio_media')
-                .list('public', { limit: 1000 });
+            const [{ data: files }, { count: projectCount }] = await Promise.all([
+                sb.storage.from('portfolio_media').list('public', { limit: 1000 }),
+                sb.from('projects').select('id', { count: 'exact', head: true }).eq('published', true)
+            ]);
+
+            if (typeof projectCount === 'number') {
+                document.getElementById('totalProjects').textContent = projectCount;
+            }
 
             if (!files) return;
             allFiles = files.filter(f => !f.name.startsWith('.') && f.name !== 'emptyFolderPlaceholder');
@@ -323,54 +795,9 @@
             const todayUploads = allFiles.filter(f => f.created_at?.startsWith(today));
             document.getElementById('uploadsToday').textContent = todayUploads.length;
 
-            // Recent Uploads
-            const recent = allFiles
-                .sort((a,b) => new Date(b.created_at) - new Date(a.created_at))
-                .slice(0, 10);
-
-            const recentList = document.getElementById('recent-list');
-            recentList.innerHTML = '';
-            recent.forEach(file => {
-                const isVideo = /\.(mp4|webm|mov|avi|mkv|mpg|mpeg|ogg)$/i.test(file.name);
-                const url = sb.storage.from('portfolio_media').getPublicUrl(`public/${file.name}`).data.publicUrl;
-                const item = document.createElement('div');
-                item.className = 'upload-item';
-                item.innerHTML = `
-                    <img src="${isVideo ? 'assets/video-thumb.jpg' : url}" class="upload-thumb" onerror="this.src='https://via.placeholder.com/60/333/fff?text=FILE'">
-                    <div class="upload-info">
-                        <div class="upload-name">${file.name}</div>
-                        <div class="upload-date">${new Date(file.created_at).toLocaleString()}</div>
-                    </div>
-                `;
-                recentList.appendChild(item);
-            });
-
-            // Charts
-            const weekData = [0,0,0,0,0,0,0];
-            const now = new Date();
-            allFiles.forEach(f => {
-                const date = new Date(f.created_at);
-                const dayDiff = Math.floor((now - date) / (1000*60*60*24));
-                if (dayDiff >= 0 && dayDiff < 7) weekData[6 - dayDiff]++;
-            });
-
-            const ctx1 = document.getElementById('weeklyChart').getContext('2d');
-            if (window.weeklyChartInstance) window.weeklyChartInstance.destroy();
-            window.weeklyChartInstance = new Chart(ctx1, {
-                type: 'line',
-                data: {
-                    labels: ['6d ago', '5d ago', '4d ago', '3d ago', '2d ago', 'Yesterday', 'Today'],
-                    datasets: [{
-                        label: 'Uploads',
-                        data: weekData,
-                        borderColor: '#6c5ce7',
-                        backgroundColor: 'rgba(108,92,231,0.1)',
-                        tension: 0.4,
-                        fill: true
-                    }]
-                },
-                options: { responsive: true, plugins: { legend: { display: false } } }
-            });
+            sortedFiles = [...allFiles].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            renderRecentUploads();
+            renderUploadsChart();
 
             const ctx2 = document.getElementById('typeChart').getContext('2d');
             if (window.typeChartInstance) window.typeChartInstance.destroy();
@@ -380,34 +807,293 @@
                     labels: ['Images', 'Videos'],
                     datasets: [{
                         data: [images.length, videos.length],
-                        backgroundColor: ['#6c5ce7', '#e84393']
+                        backgroundColor: ['#111317', '#9ca3af'],
+                        borderWidth: 0
                     }]
                 },
-                options: { responsive: true }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#111317', boxWidth: 12, padding: 16, font: { size: 12, weight: '600' } }
+                        }
+                    }
+                }
             });
+        }
+
+        function buildUploadsSeries(range) {
+            const now = new Date();
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+            if (range === '4w') {
+                const counts = [0, 0, 0, 0];
+                allFiles.forEach(f => {
+                    if (!f.created_at) return;
+                    const d = new Date(f.created_at);
+                    const fileDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                    const dayDiff = Math.floor((startOfToday - fileDay) / 86400000);
+                    if (dayDiff >= 0 && dayDiff < 28) {
+                        const weekIdx = Math.floor(dayDiff / 7); // 0 = this week
+                        counts[3 - weekIdx]++;
+                    }
+                });
+                return {
+                    title: 'Uploads — Last 4 Weeks',
+                    labels: ['3w ago', '2w ago', 'Last week', 'This week'],
+                    data: counts
+                };
+            }
+
+            if (range === '6m') {
+                const labels = [];
+                const counts = [];
+                const monthKeys = [];
+                for (let i = 5; i >= 0; i--) {
+                    const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                    monthKeys.push(`${dt.getFullYear()}-${dt.getMonth()}`);
+                    labels.push(dt.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }));
+                    counts.push(0);
+                }
+                allFiles.forEach(f => {
+                    if (!f.created_at) return;
+                    const d = new Date(f.created_at);
+                    const key = `${d.getFullYear()}-${d.getMonth()}`;
+                    const idx = monthKeys.indexOf(key);
+                    if (idx !== -1) counts[idx]++;
+                });
+                return {
+                    title: 'Uploads — Last 6 Months',
+                    labels,
+                    data: counts
+                };
+            }
+
+            const counts = [0, 0, 0, 0, 0, 0, 0];
+            allFiles.forEach(f => {
+                if (!f.created_at) return;
+                const d = new Date(f.created_at);
+                const fileDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                const dayDiff = Math.floor((startOfToday - fileDay) / 86400000);
+                if (dayDiff >= 0 && dayDiff < 7) counts[6 - dayDiff]++;
+            });
+            return {
+                title: 'Uploads — Last 7 Days',
+                labels: ['6d ago', '5d ago', '4d ago', '3d ago', '2d ago', 'Yesterday', 'Today'],
+                data: counts
+            };
+        }
+
+        function renderUploadsChart() {
+            const series = buildUploadsSeries(uploadRange);
+            document.getElementById('uploads-chart-title').textContent = series.title;
+
+            const ctx1 = document.getElementById('weeklyChart').getContext('2d');
+            if (window.weeklyChartInstance) window.weeklyChartInstance.destroy();
+            window.weeklyChartInstance = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: series.labels,
+                    datasets: [{
+                        label: 'Uploads',
+                        data: series.data,
+                        borderColor: '#111317',
+                        backgroundColor: 'rgba(17, 19, 23, 0.08)',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#111317',
+                        pointRadius: 3.5,
+                        tension: 0.35,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#6b7280', font: { size: 11 } } },
+                        y: { beginAtZero: true, ticks: { precision: 0, color: '#6b7280', font: { size: 11 } }, grid: { color: 'rgba(17,19,23,0.06)' } }
+                    }
+                }
+            });
+        }
+
+        document.querySelectorAll('#upload-range-tabs .range-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                uploadRange = btn.dataset.range;
+                document.querySelectorAll('#upload-range-tabs .range-pill').forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                });
+                renderUploadsChart();
+            });
+        });
+
+        function getPageNumbers(current, total) {
+            if (total <= 5) return Array.from({ length: total }, (_, i) => i + 1);
+            const pages = [1];
+            const start = Math.max(2, current - 1);
+            const end = Math.min(total - 1, current + 1);
+            if (start > 2) pages.push('...');
+            for (let p = start; p <= end; p++) pages.push(p);
+            if (end < total - 1) pages.push('...');
+            pages.push(total);
+            return pages;
+        }
+
+        function renderRecentUploads() {
+            const filtered = searchTerm
+                ? sortedFiles.filter(f => f.name.toLowerCase().includes(searchTerm))
+                : sortedFiles;
+
+            const badge = document.getElementById('recent-count-badge');
+            badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'file' : 'files'}`;
+
+            const recentList = document.getElementById('recent-list');
+            const paginationBar = document.getElementById('recent-pagination');
+            const pageInfo = document.getElementById('recent-page-info');
+            const pageControls = document.getElementById('recent-page-controls');
+
+            recentList.textContent = '';
+
+            if (filtered.length === 0) {
+                const empty = document.createElement('p');
+                empty.style.cssText = 'text-align:center;color:var(--muted);padding:2rem;';
+                empty.textContent = searchTerm ? 'No files match your search.' : 'No uploaded files yet.';
+                recentList.appendChild(empty);
+                paginationBar.hidden = true;
+                return;
+            }
+
+            const totalPages = Math.max(1, Math.ceil(filtered.length / RECENT_PAGE_SIZE));
+            if (recentPage > totalPages) recentPage = totalPages;
+            if (recentPage < 1) recentPage = 1;
+
+            const startIdx = (recentPage - 1) * RECENT_PAGE_SIZE;
+            const pageItems = filtered.slice(startIdx, startIdx + RECENT_PAGE_SIZE);
+
+            pageItems.forEach(file => {
+                const isVideo = /\.(mp4|webm|mov|avi|mkv|mpg|mpeg|ogg)$/i.test(file.name);
+                const url = sb.storage.from('portfolio_media').getPublicUrl(`public/${file.name}`).data.publicUrl;
+
+                const item = document.createElement('div');
+                item.className = 'upload-item';
+
+                const img = document.createElement('img');
+                img.className = 'upload-thumb';
+                img.src = isVideo ? 'assets/images/logo.avif' : url;
+                img.loading = 'lazy';
+                img.alt = file.name;
+                img.onerror = () => { img.src = 'assets/images/logo.avif'; };
+
+                const info = document.createElement('div');
+                info.className = 'upload-info';
+
+                const nameEl = document.createElement('div');
+                nameEl.className = 'upload-name';
+                nameEl.textContent = file.name;
+
+                const dateEl = document.createElement('div');
+                dateEl.className = 'upload-date';
+                dateEl.textContent = file.created_at ? new Date(file.created_at).toLocaleString() : 'Unknown date';
+
+                info.appendChild(nameEl);
+                info.appendChild(dateEl);
+                item.appendChild(img);
+                item.appendChild(info);
+                recentList.appendChild(item);
+            });
+
+            if (totalPages <= 1) {
+                paginationBar.hidden = true;
+                return;
+            }
+
+            paginationBar.hidden = false;
+            const endIdx = Math.min(startIdx + pageItems.length, filtered.length);
+            pageInfo.textContent = `Showing ${startIdx + 1}–${endIdx} of ${filtered.length}`;
+            pageControls.textContent = '';
+
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'page-btn';
+            prevBtn.setAttribute('aria-label', 'Previous page');
+            prevBtn.disabled = recentPage === 1;
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevBtn.addEventListener('click', () => {
+                if (recentPage > 1) {
+                    recentPage--;
+                    renderRecentUploads();
+                }
+            });
+            pageControls.appendChild(prevBtn);
+
+            getPageNumbers(recentPage, totalPages).forEach(token => {
+                if (token === '...') {
+                    const dots = document.createElement('span');
+                    dots.className = 'page-ellipsis';
+                    dots.textContent = '…';
+                    pageControls.appendChild(dots);
+                    return;
+                }
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'page-btn' + (token === recentPage ? ' active' : '');
+                btn.textContent = String(token);
+                btn.addEventListener('click', () => {
+                    recentPage = token;
+                    renderRecentUploads();
+                });
+                pageControls.appendChild(btn);
+            });
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'page-btn';
+            nextBtn.setAttribute('aria-label', 'Next page');
+            nextBtn.disabled = recentPage === totalPages;
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextBtn.addEventListener('click', () => {
+                if (recentPage < totalPages) {
+                    recentPage++;
+                    renderRecentUploads();
+                }
+            });
+            pageControls.appendChild(nextBtn);
         }
 
         // Search Files
         document.getElementById('fileSearch').addEventListener('input', function() {
-            const term = this.value.toLowerCase();
-            const items = document.querySelectorAll('#recent-list .upload-item');
-            items.forEach(item => {
-                const name = item.querySelector('.upload-name').textContent.toLowerCase();
-                item.style.display = name.includes(term) ? 'flex' : 'none';
-            });
+            searchTerm = this.value.trim().toLowerCase();
+            recentPage = 1;
+            renderRecentUploads();
         });
 
         // Login History
-        async function loadLoginHistory() {
+        async function loadLoginHistory(user) {
             const list = document.getElementById('login-history-list');
-            list.innerHTML = `
-                <div class="login-item">
-                    <div class="login-info">
-                        <div class="login-time">Just now</div>
-                        <div class="login-device">Current session • ${navigator.userAgent.includes('Mobile') ? 'Mobile' : 'Desktop'}</div>
-                    </div>
-                </div>
-            `;
+            list.textContent = '';
+
+            const item = document.createElement('div');
+            item.className = 'login-item';
+
+            const info = document.createElement('div');
+            info.className = 'login-info';
+
+            const timeEl = document.createElement('div');
+            timeEl.className = 'login-time';
+            timeEl.textContent = user?.email ? `Signed in as ${user.email}` : 'Active Session';
+
+            const deviceEl = document.createElement('div');
+            deviceEl.className = 'login-device';
+            deviceEl.textContent = `Current session • ${navigator.userAgent.includes('Mobile') ? 'Mobile' : 'Desktop'}`;
+
+            info.appendChild(timeEl);
+            info.appendChild(deviceEl);
+            item.appendChild(info);
+            list.appendChild(item);
         }
 
         // Mobile menu & logout
@@ -419,9 +1105,10 @@
             document.getElementById('admin-sidebar').classList.remove('open');
             document.getElementById('sidebar-overlay').classList.remove('open');
         };
-        document.getElementById('logout-btn').onclick = () => {
+        document.getElementById('logout-btn').onclick = (e) => {
+            e.preventDefault();
             if (confirm('Logout?')) {
-                sb.auth.signOut().then(() => window.location.href = 'admin.html');
+                sb.auth.signOut().then(() => window.top.location.href = 'admin.html');
             }
         };
 
