@@ -23,26 +23,26 @@
     ]
   },
   {
-    "slug": "growth-social-media-marketing",
+    "slug": "web-development",
     "number": "02",
-    "title": "Growth / Social Media Marketing",
+    "title": "Web Development",
     "comingSoon": true,
-    "heroImage": "/assets/images/social-media.jpeg",
-    "tagline": "Consistent content, active communities, and measurable audience growth.",
-    "summary": "Strategic content planning, daily page management, and community engagement built to grow your brand's presence online.",
-    "intro": "Building an engaged audience takes more than occasional posts. At our Lagos studio, we combine clear social media strategy with consistent content creation and active community management to turn attention into loyal followers and customers.",
+    "heroImage": "/assets/images/web-development.jpg",
+    "tagline": "Responsive, polished websites built to bring your brand online.",
+    "summary": "Custom website design and development for businesses that need a clear, responsive, and effective online presence.",
+    "intro": "We design and build responsive websites that help businesses present their brand clearly, reach customers on any device, and turn visits into meaningful inquiries.",
     "tags": [
-      "Strategy",
-      "Content Creation",
-      "Page Management",
-      "Growth"
+      "Custom Websites",
+      "Responsive Design",
+      "Landing Pages",
+      "Website Updates"
     ],
     "includes": [
-      "Social media strategy",
-      "Content planning and creation",
-      "Page management",
-      "Community management",
-      "Social media growth"
+      "Custom website design and development",
+      "Mobile-friendly responsive layouts",
+      "Landing pages and business websites",
+      "Contact forms and inquiry paths",
+      "Website updates and support"
     ]
   },
   {
@@ -50,7 +50,7 @@
     "number": "03",
     "title": "Digital Marketing",
     "comingSoon": true,
-    "heroImage": "/assets/images/digital-marketing.jpeg",
+    "heroImage": "/assets/images/digital-marketing.png",
     "tagline": "Targeted campaigns designed to reach buyers and generate qualified leads.",
     "summary": "Performance-driven digital advertising, paid campaigns, and marketing strategy focused on brand visibility and lead generation.",
     "intro": "We help businesses across Lagos and beyond reach the right audience at the right moment. From structured paid ad campaigns to conversion-focused marketing strategy, every campaign is built to expand your reach and drive real inquiries.",

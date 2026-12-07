@@ -116,7 +116,7 @@ function buildServicePage(service, allServices) {
     <link rel="icon" href="/assets/images/logo.avif" type="image/avif">
     <link rel="alternate icon" href="/assets/images/logo.avif" type="image/avif">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
@@ -154,8 +154,6 @@ ${escapeJsonLd(jsonLd)}
                 <a href="/about.html">About</a>
                 <a href="/work">Work</a>
                 <a href="/gallery.html">Gallery</a>
-                <a href="/testimonials.html">Testimonials</a>
-                <a href="/videos.html">Videos</a>
                 <a href="/services.html" class="active">Services</a>
                 <a href="/contact.html">Contact</a>
             </div>
@@ -188,7 +186,6 @@ ${includesHtml}
             </ul>
             <div class="service-cta-row reveal-up delay-2">
                 <a href="/contact.html" class="btn">Start a project</a>
-                <a href="/pricing.html" class="btn btn-outline">View pricing</a>
             </div>
         </section>
 

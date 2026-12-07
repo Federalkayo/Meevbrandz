@@ -11,7 +11,7 @@
     <link rel="alternate icon" href="assets/images/logo.avif" type="image/avif">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         .gallery-grid {
             display: grid;
@@ -53,6 +53,34 @@
             margin: 0;
             font-size: 1.35rem;
             font-weight: 600;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 2rem auto 1rem;
+        }
+        .gallery-tabs a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 130px;
+            padding: 0.8rem 1.4rem;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 999px;
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .gallery-tabs a:hover,
+        .gallery-tabs a[aria-current="page"] {
+            color: #111 !important;
+            background: #fff;
+            border-color: #fff;
+        }
+        @media (max-width: 480px) {
+            .gallery-tabs a { min-width: 0; flex: 1; }
         }
 
         #lightbox {
@@ -117,9 +145,7 @@
                 <a href="/">Home</a>
                 <a href="/about.html">About</a>
                 <a href="/work">Work</a>
-                <a href="/gallery.html" class="active">Gallery</a>
-                <a href="/testimonials.html">Testimonials</a>
-                <a href="/videos.html">Videos</a>
+                <a href="/gallery.html">Gallery</a>
                 <a href="/services.html">Services</a>
                 <a href="/contact.html">Contact</a>
             </div>
@@ -131,6 +157,11 @@
             <h1 class="reveal-up">Gallery.</h1>
             <p class="reveal-up delay-1">Logos, brand visuals and design explorations.</p>
         </div>
+
+        <nav class="gallery-tabs" aria-label="Gallery categories">
+            <a href="/gallery" aria-current="page">Pictures</a>
+            <a href="/videos">Videos</a>
+        </nav>
 
         <div class="gallery-grid" id="gallery-grid">
             <p style="grid-column: 1/-1; text-align:center; padding:6rem; color:#999; font-size:1.4rem;">

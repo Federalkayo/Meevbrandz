@@ -54,7 +54,7 @@
           crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
     <style>
@@ -241,6 +241,37 @@
             .clients-marquee-track--left {
                 animation: none;
             }
+            .testimonials-marquee-track { animation: none !important; }
+        }
+        .testimonials-marquee { overflow: hidden; width: 100%; }
+        .testimonials-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: testimonials-scroll-left 36s linear infinite;
+        }
+        .testimonials-marquee:hover .testimonials-marquee-track,
+        .testimonials-marquee:focus-within .testimonials-marquee-track { animation-play-state: paused; }
+        .testimonials-marquee-group {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-right: var(--spacing-lg);
+        }
+        .testimonials-marquee-group .testimonial-card {
+            flex: 0 0 clamp(280px, 25vw, 340px);
+            border-radius: 20px;
+            padding: 2rem 1.75rem !important;
+        }
+        .testimonials-marquee-group .testimonial-quote {
+            font-size: 1.1rem !important;
+            line-height: 1.45;
+            margin-bottom: 1.25rem;
+        }
+        @keyframes testimonials-scroll-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @media (max-width: 600px) {
+            .testimonials-marquee-group .testimonial-card { flex-basis: 82vw; }
         }
         /* ========================================================= */
 
@@ -356,9 +387,7 @@
                 <a href="/" class="active">Home</a>
                 <a href="about.html">About</a>
                 <a href="/work">Work</a>
-                <a href="gallery.html">Gallery</a>
-                <a href="testimonials.html">Testimonials</a>
-                <a href="videos.html">Videos</a>
+                <a href="/gallery.html">Gallery</a>
                 <a href="services.html">Services</a>
                 <a href="contact.html">Contact</a>
             </div>
@@ -367,7 +396,7 @@
 
     <section class="hero">
         <div class="video-bg">
-            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-bg-poster.jpg" aria-hidden="true">
                 <source src="assets/videos/hero-bg.mp4" type="video/mp4">
                 Your browser does not support HTML5 video.
             </video>
@@ -390,8 +419,8 @@
 
     <div class="marquee-container">
         <div class="marquee-content">
-            <span class="marquee-item">Brand Design &amp; Printing • Growth / Social Media Marketing • Digital Marketing • Drone Photography &amp; Videography • </span>
-            <span class="marquee-item">Brand Design &amp; Printing • Growth / Social Media Marketing • Digital Marketing • Drone Photography &amp; Videography • </span>
+            <span class="marquee-item">Brand Design &amp; Printing • Web Development • Digital Marketing • Drone Photography &amp; Videography • </span>
+            <span class="marquee-item">Brand Design &amp; Printing • Web Development • Digital Marketing • Drone Photography &amp; Videography • </span>
         </div>
     </div>
 
@@ -513,6 +542,65 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section class="section container" aria-labelledby="home-testimonials-title">
+        <div style="text-align:center;margin-bottom:var(--spacing-lg);">
+            <h2 class="reveal-up" id="home-testimonials-title">Client Testimonials</h2>
+            <p class="reveal-up delay-1">What clients say about our services.</p>
+        </div>
+        <div class="testimonials-marquee">
+          <div class="testimonials-marquee-track">
+            <div class="testimonials-marquee-group">
+            <article class="testimonial-card">
+                <div>
+                    <p class="purpose-kicker">Brand Design &amp; Printing</p>
+                    <div class="testimonial-quote">“Meevbrandz completely transformed our visual identity. Their minimalist approach was exactly what we needed to stand out in a crowded market.”</div>
+                </div>
+                <div class="testimonial-meta"><div aria-hidden="true">SA</div><div><div>Sarah Adeyemi</div></div></div>
+            </article>
+            <article class="testimonial-card">
+                <div>
+                    <p class="purpose-kicker">Web Development</p>
+                    <div class="testimonial-quote">“The attention to detail is unmatched. Every pixel feels intentional. They didn't just make it look good, they made it work.”</div>
+                </div>
+                <div class="testimonial-meta"><div aria-hidden="true">JA</div><div><div>Joseph Adebayo</div></div></div>
+            </article>
+            <article class="testimonial-card">
+                <div>
+                    <p class="purpose-kicker">Digital Marketing</p>
+                    <div class="testimonial-quote">“A masterclass in simplicity. Our rebranding campaign saw a 40% increase in engagement thanks to their work.”</div>
+                </div>
+                <div class="testimonial-meta"><div aria-hidden="true">CE</div><div><div>Chidi Emmanuel</div></div></div>
+            </article>
+            <article class="testimonial-card">
+                <div>
+                    <p class="purpose-kicker">Drone Photography &amp; Videography</p>
+                    <div class="testimonial-quote">“Professional, timely, and incredibly talented. The best design experience we've had in years. They truly understand the essence of luxury.”</div>
+                </div>
+                <div class="testimonial-meta"><div aria-hidden="true">MA</div><div><div>Mark Akindayo</div></div></div>
+            </article>
+            </div>
+            <div class="testimonials-marquee-group" aria-hidden="true">
+            <article class="testimonial-card">
+                <div><p class="purpose-kicker">Brand Design &amp; Printing</p><div class="testimonial-quote">“Meevbrandz completely transformed our visual identity. Their minimalist approach was exactly what we needed to stand out in a crowded market.”</div></div>
+                <div class="testimonial-meta"><div>SA</div><div><div>Sarah Adeyemi</div></div></div>
+            </article>
+            <article class="testimonial-card">
+                <div><p class="purpose-kicker">Web Development</p><div class="testimonial-quote">“The attention to detail is unmatched. Every pixel feels intentional. They didn't just make it look good, they made it work.”</div></div>
+                <div class="testimonial-meta"><div>JA</div><div><div>Joseph Adebayo</div></div></div>
+            </article>
+            <article class="testimonial-card">
+                <div><p class="purpose-kicker">Digital Marketing</p><div class="testimonial-quote">“A masterclass in simplicity. Our rebranding campaign saw a 40% increase in engagement thanks to their work.”</div></div>
+                <div class="testimonial-meta"><div>CE</div><div><div>Chidi Emmanuel</div></div></div>
+            </article>
+            <article class="testimonial-card">
+                <div><p class="purpose-kicker">Drone Photography &amp; Videography</p><div class="testimonial-quote">“Professional, timely, and incredibly talented. The best design experience we've had in years. They truly understand the essence of luxury.”</div></div>
+                <div class="testimonial-meta"><div>MA</div><div><div>Mark Akindayo</div></div></div>
+            </article>
+            </div>
+          </div>
         </div>
     </section>
 
