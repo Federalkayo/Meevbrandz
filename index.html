@@ -54,18 +54,20 @@
           crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 
     <style>
         /* Hero text styles */
         .hero h1 {
-            line-height: 1.2;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1;
             margin: 0;
             font-size: clamp(3rem, 8vw, 6rem);
         }
         .hero h1 .highlight {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--accent, #000);
         }
         @media (max-width: 640px) {
@@ -101,7 +103,7 @@
         .video-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0,0,0,0.45);
+            background: rgba(0, 0, 0, 0.876);
             z-index: -1;
         }
         @media (max-width: 640px) {
@@ -241,6 +243,100 @@
             }
         }
         /* ========================================================= */
+
+        /* ==================== HOME WORK GRID ==================== */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-lg) var(--spacing-md);
+            max-width: var(--container-width);
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .work-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+        }
+        .work-card {
+            display: block;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+        .work-card-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background-color: var(--gray-light);
+        }
+        .work-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+        .work-card:hover .work-card-media img {
+            transform: scale(1.04);
+        }
+        .work-card-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-main);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-color);
+            opacity: 0.45;
+        }
+        .work-card-body {
+            padding-top: var(--spacing-sm);
+        }
+        .work-card-cats {
+            font-family: var(--font-main);
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-color);
+            opacity: 0.6;
+            margin-bottom: var(--spacing-xs);
+        }
+        .work-card-title {
+            font-family: var(--font-main);
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: var(--text-color);
+            margin-bottom: var(--spacing-xs);
+        }
+        .work-card-desc {
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-color);
+            opacity: 0.72;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin: 0;
+        }
+        .work-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-sm);
+            font-family: var(--font-main);
+            font-size: 1.15rem;
+            color: var(--text-color);
+            opacity: 0.65;
+        }
     </style>
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
@@ -280,10 +376,10 @@
 
         <div class="container hero-content">
             <h1 class="reveal-up">
-                Visual Identity &amp; <span class="highlight">Branding</span>
+                Beyond  <span class="highlight">Creative</span>
             </h1>
             <p class="reveal-up delay-1">
-                We craft timeless brands through simplicity, precision, and clarity that drive visibility and growth.
+                We bring brands to life through strategic creativity, compelling visuals, and digital solutions that drive visibility, connection, and growth.
             </p>
             <div class="reveal-up delay-2">
                 <a href="/work" class="btn">Completed Projects</a>
@@ -294,8 +390,8 @@
 
     <div class="marquee-container">
         <div class="marquee-content">
-            <span class="marquee-item">Branding • Digital Design • Art Direction • Motion • UI/UX • Strategy • </span>
-            <span class="marquee-item">Branding • Digital Design • Art Direction • Motion • UI/UX • Strategy • </span>
+            <span class="marquee-item">Brand Design &amp; Printing • Growth / Social Media Marketing • Digital Marketing • Drone Photography &amp; Videography • </span>
+            <span class="marquee-item">Brand Design &amp; Printing • Growth / Social Media Marketing • Digital Marketing • Drone Photography &amp; Videography • </span>
         </div>
     </div>
 
@@ -303,7 +399,7 @@
         <div class="grid grid-2">
             <div class="reveal-up">
                 <div class="gallery-item" style="height:600px;overflow:hidden;">
-                    <img src="assets/images/meev-opt.avif" alt="Meevbrandz creative studio workspace" loading="lazy" decoding="async" 
+                    <img src="assets/images/meev-opt.jpeg" alt="Meevbrandz creative studio workspace" loading="lazy" decoding="async" 
                          width="1400" height="933" style="width:100%;height:100%;object-fit:cover;">
                 </div>
             </div>
@@ -319,26 +415,45 @@
         </div>
     </section>
 
+    <section class="section purpose-section">
+        <div class="container">
+            <div class="purpose-intro grid grid-2">
+                <article class="purpose-statement reveal-up">
+                    <p class="purpose-kicker">01 — Our Mission</p>
+                    <h2>Our Mission</h2>
+                    <p>To empower businesses, brands, and individuals through innovative creative solutions, strategic digital marketing, compelling visual communication, and media production that strengthen brand presence, inspire connection, and drive measurable growth.</p>
+                </article>
+                <article class="purpose-statement reveal-up delay-1">
+                    <p class="purpose-kicker">02 — Our Vision</p>
+                    <h2>Our Vision</h2>
+                    <p>To become a leading creative and digital solutions company, recognised for transforming ideas into impactful experiences, helping brands reach wider audiences, and shaping how businesses connect, communicate, and grow.</p>
+                </article>
+            </div>
+
+            <div class="purpose-values-heading reveal-up">
+                <p class="purpose-kicker">03 — Our Core Values</p>
+                <h2>What We Stand For</h2>
+            </div>
+            <div class="purpose-values">
+                <article class="purpose-value reveal-up"><h3>Creativity</h3><p>We embrace fresh ideas and innovative thinking to deliver solutions that make brands stand out.</p></article>
+                <article class="purpose-value reveal-up"><h3>Excellence</h3><p>We are committed to quality, precision, and attention to detail in everything we create.</p></article>
+                <article class="purpose-value reveal-up"><h3>Integrity</h3><p>We build trust through transparency, professionalism, and a commitment to delivering on our promises.</p></article>
+                <article class="purpose-value reveal-up"><h3>Collaboration</h3><p>We believe the best results come from understanding our clients, sharing ideas, and working together.</p></article>
+                <article class="purpose-value reveal-up"><h3>Innovation</h3><p>We continuously explore new tools, technologies, and creative approaches to deliver relevant and forward-thinking solutions.</p></article>
+                <article class="purpose-value reveal-up"><h3>Impact</h3><p>We measure our success by the value we create and the growth we help our clients achieve.</p></article>
+            </div>
+        </div>
+    </section>
+
     <section class="section" style="background:var(--gray-light);">
         <div class="container">
             <h2 class="reveal-up" style="text-align:center;margin-bottom:var(--spacing-lg);">Completed Projects</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item reveal-up delay-1">
-                    <img src="assets/images/smile.avif" alt="Smile In brand identity project by Meevbrandz" loading="lazy" width="800" height="1000">
-                    <div class="gallery-overlay"><h3>smile In Project</h3></div>
-                </div>
-                <div class="gallery-item reveal-up delay-1">
-                    <img src="assets/images/fitin.avif" alt="Fit In branding project by Meevbrandz" loading="lazy" width="800" height="1000">
-                    <div class="gallery-overlay"><h3>Fit In Project</h3></div>
-                </div>
-                <div class="gallery-item reveal-up delay-2">
-                    <img src="assets/images/design.avif" alt="October graphic design project by Meevbrandz" loading="lazy" width="800" height="1000">
-                    <div class="gallery-overlay"><h3>October Project</h3></div>
-                </div>
+            <div class="work-grid" id="home-work-grid">
+                <p class="work-state">Loading projects...</p>
             </div>
 
             <div style="text-align:center;margin-top:var(--spacing-md);margin-bottom:4rem;" class="reveal-up">
-                <a href="gallery.html" class="btn">View Full Gallery</a>
+                <a href="/work" class="btn">View All Work</a>
             </div>
         </div>
     </section>
@@ -426,6 +541,102 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        (async function loadHomeWork() {
+            const grid = document.getElementById('home-work-grid');
+            if (!grid || !window.supabase) {
+                if (grid) grid.innerHTML = '<p class="work-state">Unable to load projects right now.</p>';
+                return;
+            }
+
+            const sb = window.supabase.createClient(
+                'https://dcwmqnonfruqgrzaqbas.supabase.co',
+                'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjd21xbm9uZnJ1cWdyemFxYmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ1ODc0NjAsImV4cCI6MjA4MDE2MzQ2MH0.vxHW-xZpbVuhjjaK66b5sOQkIHLamEB7KDE8j5eVFN8'
+            );
+
+            function setState(msg) {
+                grid.textContent = '';
+                const p = document.createElement('p');
+                p.className = 'work-state';
+                p.textContent = msg;
+                grid.appendChild(p);
+            }
+
+            try {
+                const { data: projects, error } = await sb
+                    .from('projects')
+                    .select('id, slug, title, categories, description, cover_image, sort_order, created_at')
+                    .eq('published', true)
+                    .order('sort_order', { ascending: true })
+                    .order('created_at', { ascending: true })
+                    .limit(4);
+
+                if (error) {
+                    setState('Unable to load projects right now.');
+                    return;
+                }
+                if (!projects || projects.length === 0) {
+                    setState('No projects yet.');
+                    return;
+                }
+
+                grid.textContent = '';
+                projects.forEach(project => {
+                    const card = document.createElement('a');
+                    card.className = 'work-card';
+                    card.href = '/work/' + encodeURIComponent(project.slug);
+
+                    const media = document.createElement('div');
+                    media.className = 'work-card-media';
+                    if (project.cover_image) {
+                        const img = document.createElement('img');
+                        img.src = sb.storage.from('portfolio_media').getPublicUrl(project.cover_image).data.publicUrl;
+                        img.loading = 'lazy';
+                        img.alt = (project.title || 'Project') + ' — Meevbrandz';
+                        media.appendChild(img);
+                    } else {
+                        const ph = document.createElement('div');
+                        ph.className = 'work-card-placeholder';
+                        ph.textContent = 'No Cover Image';
+                        media.appendChild(ph);
+                    }
+
+                    const body = document.createElement('div');
+                    body.className = 'work-card-body';
+
+                    const cats = Array.isArray(project.categories)
+                        ? project.categories.map(c => String(c || '').trim()).filter(Boolean)
+                        : [];
+                    if (cats.length > 0) {
+                        const catsEl = document.createElement('div');
+                        catsEl.className = 'work-card-cats';
+                        catsEl.textContent = cats.join(' · ');
+                        body.appendChild(catsEl);
+                    }
+
+                    const titleEl = document.createElement('h3');
+                    titleEl.className = 'work-card-title';
+                    titleEl.textContent = project.title || 'Untitled Project';
+                    body.appendChild(titleEl);
+
+                    if (project.description && project.description.trim()) {
+                        const descEl = document.createElement('p');
+                        descEl.className = 'work-card-desc';
+                        descEl.textContent = project.description.trim();
+                        body.appendChild(descEl);
+                    }
+
+                    card.appendChild(media);
+                    card.appendChild(body);
+                    grid.appendChild(card);
+                });
+            } catch (_) {
+                setState('Unable to load projects right now.');
+            }
+        })();
+    </script>
     <script defer src="js/main.js"></script>
+    <script src="/js/services-menu.js" defer></script>
 </body>
 </html>

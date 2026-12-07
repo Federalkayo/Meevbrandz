@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "brand-design-printing",
+    "number": "01",
+    "title": "Brand Design & Printing",
+    "comingSoon": true,
+    "heroImage": "/assets/images/brand-design.jpeg",
+    "tagline": "Cohesive brand identities paired with crisp, press-ready print production.",
+    "summary": "End-to-end brand identity design alongside flyers, business cards, banners, and corporate print materials.",
+    "intro": "From initial brand identity systems to finished print collateral in your hands, we handle both design and production with precision. Whether you need everyday business cards, promotional flyers, or large-format banners, every piece stays visually unified.",
+    "tags": [
+      "Brand Identity",
+      "Flyers & Brochures",
+      "Large-Format Print",
+      "Corporate Print"
+    ],
+    "includes": [
+      "Brand identity and design",
+      "Flyers and promotional materials",
+      "Business cards and brochures",
+      "Banners and large-format printing",
+      "Marketing and corporate print materials"
+    ]
+  },
+  {
+    "slug": "growth-social-media-marketing",
+    "number": "02",
+    "title": "Growth / Social Media Marketing",
+    "comingSoon": true,
+    "heroImage": "/assets/images/social-media.jpeg",
+    "tagline": "Consistent content, active communities, and measurable audience growth.",
+    "summary": "Strategic content planning, daily page management, and community engagement built to grow your brand's presence online.",
+    "intro": "Building an engaged audience takes more than occasional posts. At our Lagos studio, we combine clear social media strategy with consistent content creation and active community management to turn attention into loyal followers and customers.",
+    "tags": [
+      "Strategy",
+      "Content Creation",
+      "Page Management",
+      "Growth"
+    ],
+    "includes": [
+      "Social media strategy",
+      "Content planning and creation",
+      "Page management",
+      "Community management",
+      "Social media growth"
+    ]
+  },
+  {
+    "slug": "digital-marketing",
+    "number": "03",
+    "title": "Digital Marketing",
+    "comingSoon": true,
+    "heroImage": "/assets/images/digital-marketing.jpeg",
+    "tagline": "Targeted campaigns designed to reach buyers and generate qualified leads.",
+    "summary": "Performance-driven digital advertising, paid campaigns, and marketing strategy focused on brand visibility and lead generation.",
+    "intro": "We help businesses across Lagos and beyond reach the right audience at the right moment. From structured paid ad campaigns to conversion-focused marketing strategy, every campaign is built to expand your reach and drive real inquiries.",
+    "tags": [
+      "Paid Ads",
+      "Brand Promotion",
+      "Strategy",
+      "Lead Generation"
+    ],
+    "includes": [
+      "Digital advertising",
+      "Paid ad campaigns",
+      "Brand promotion",
+      "Marketing strategy",
+      "Lead generation"
+    ]
+  },
+  {
+    "slug": "drone-photography-videography",
+    "number": "04",
+    "title": "Drone Photography & Videography",
+    "comingSoon": true,
+    "heroImage": "/assets/images/drone.jpeg",
+    "tagline": "Cinematic aerial photography and video that showcase every angle.",
+    "summary": "High-impact aerial coverage for weddings, corporate events, real estate, construction sites, and brand storytelling.",
+    "intro": "Elevate how your space, event, or project is seen with smooth, high-resolution drone photography and videography. We capture sweeping panoramic views and dynamic aerial footage tailored for property showcases, live events, and brand content.",
+    "tags": [
+      "Events & Weddings",
+      "Real Estate",
+      "Aerial Views",
+      "Brand Content"
+    ],
+    "includes": [
+      "Weddings and corporate events",
+      "Real estate and property aerials",
+      "Outdoor events and venue showcases",
+      "Construction progress coverage",
+      "Brand and social media content",
+      "Panoramic aerial views"
+    ]
+  }
+]
