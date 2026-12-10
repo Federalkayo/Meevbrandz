@@ -3,47 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/styles.css">
-    <link rel="apple-touch-icon" href="assets/images/logo.avif">
-    <link rel="icon" type="image/avif" sizes="32x32" href="assets/images/logo.avif">
-    <link rel="icon" type="image/avif" sizes="16x16" href="assets/images/logo.avif">
-    <link rel="icon" href="assets/images/logo.avif" type="image/avif">
-    <link rel="alternate icon" href="assets/images/logo.avif" type="image/avif">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <title>About Meevbrandz | Branding Studio in Lagos</title>
-    <meta name="description" content="Meet the team behind Meevbrandz, a Lagos design studio building clear, timeless brands for growing businesses.">
+    <meta name="description" content="Meevbrandz is a Lagos branding studio. We design identities, websites, campaigns and aerial content that help growing businesses get seen and remembered.">
+    <meta name="author" content="Meevbrandz">
     <link rel="canonical" href="https://meevbrandz.com/about.html">
     <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#000000">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Meevbrandz">
+    <meta property="og:locale" content="en_NG">
     <meta property="og:title" content="About Meevbrandz | Branding Studio in Lagos">
-    <meta property="og:description" content="Meet the team behind Meevbrandz, a Lagos design studio building clear, timeless brands for growing businesses.">
+    <meta property="og:description" content="A Lagos branding studio building clear, timeless brands for growing businesses.">
     <meta property="og:url" content="https://meevbrandz.com/about.html">
     <meta property="og:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="About Meevbrandz | Branding Studio in Lagos">
-    <meta name="twitter:description" content="Meet the team behind Meevbrandz, a Lagos design studio building clear, timeless brands for growing businesses.">
+    <meta name="twitter:description" content="A Lagos branding studio building clear, timeless brands for growing businesses.">
     <meta name="twitter:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
-    <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
-    <link rel="apple-touch-icon" href="assets/images/favicon-192.png">
-    
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About Meevbrandz",
+      "url": "https://meevbrandz.com/about.html",
+      "mainEntity": {
+        "@type": "ProfessionalService",
+        "name": "Meevbrandz",
+        "url": "https://meevbrandz.com/",
+        "areaServed": "NG",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" }
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
+
+    <style>
+        /* Black and white only: neutralise the gold accent from styles.css for this page */
+        .about-page { --about-accent: #ffffff; }
+
+        /* Marquee: same small size and black band as the home page */
+        .about-page .marquee-container {
+            background: #000;
+            padding: 14px 0;
+        }
+        .about-page .marquee-content {
+            animation: marquee 18s linear infinite;
+        }
+        .about-page .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        .about-page .marquee-item {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 0 3rem 0 0;
+            opacity: 0.9;
+            color: #fff !important;
+        }
+        @media (max-width: 640px) {
+            .about-page .marquee-container { padding: 10px 0; }
+            .about-page .marquee-item { font-size: 0.95rem; margin-right: 2rem; }
+        }
+
+        .about-page .about-kicker { color: rgba(255, 255, 255, 0.75) !important; }
+
+        /* Hero label: full white, larger, with a line before it so it reads over the video */
+        .about-page .about-hero .about-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: #ffffff !important;
+            text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+        }
+        .about-page .about-hero .about-kicker::before {
+            content: "";
+            width: 2.5rem;
+            height: 2px;
+            background: #ffffff;
+        }
+
+        /* Selected text was white on white in dark mode */
+        .about-page ::selection { background: #ffffff; color: #000000; }
+        .about-page .about-hero-title span { color: rgba(255, 255, 255, 0.55) !important; }
+        .about-page .about-timeline-year { color: rgba(255, 255, 255, 0.6) !important; }
+        .about-page .about-discipline-meta span { color: rgba(255, 255, 255, 0.65); }
+
+        .about-hero-overlay {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 42%, rgba(0, 0, 0, 0.9) 100%);
+        }
+        .about-text-link { border-bottom-color: rgba(255, 255, 255, 0.55); }
+        .about-text-link:hover,
+        .about-text-link:focus-visible { border-bottom-color: #ffffff; }
+
+        .about-expertise { background: #080808; }
+        .about-skill-icon { border-color: rgba(255, 255, 255, 0.3); }
+        .about-skill-card:hover,
+        .about-skill-card:focus-within {
+            background: #171717;
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+        .about-why-card:hover { background: #151515; }
+
+        .about-cta {
+            background: #000;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .about-discipline:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+        .about-discipline-meta h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+    </style>
 </head>
-<body>
+<body class="about-page">
+    <a href="#main" class="skip-link">Skip to content</a>
     <div class="noise-overlay"></div>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="container nav-container">
             <a href="/" class="logo">
-                <img src="assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
+                <img src="/assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
                 <span class="logo-text">Meevbrandz</span>
             </a>
-            <div class="mobile-menu-btn">☰</div>
+            <div class="mobile-menu-btn" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false">☰</div>
             <div class="nav-links">
                 <a href="/">Home</a>
-                <a href="/about.html" class="active">About</a>
+                <a href="/about.html" class="active" aria-current="page">About</a>
                 <a href="/work">Work</a>
                 <a href="/gallery.html">Gallery</a>
                 <a href="/services.html">Services</a>
@@ -52,69 +157,229 @@
         </div>
     </nav>
 
-    <section class="section container" style="padding-top: 150px;">
-        <div class="grid grid-2">
-            <div class="reveal-up">
-                <img src="/assets/images/meev-opt.jpeg" alt="Meevbrandz designer portrait" loading="lazy" style="width: 100%; max-height: 700px; object-fit: cover;" width="1400" height="1400">
+    <main id="main">
+
+        <!-- HERO -->
+        <header class="about-hero">
+            <div class="about-hero-media">
+                <video autoplay muted loop playsinline preload="metadata" poster="/assets/images/hero-bg-poster.jpg" aria-hidden="true">
+                    <source src="/assets/videos/hero-bg.mp4" type="video/mp4">
+                </video>
             </div>
-            <div style="display: flex; flex-direction: column; justify-content: center; padding-left: var(--spacing-md);">
-                <h1 class="reveal-up delay-1">The Designer.</h1>
-                <p class="bio reveal-up delay-2" style="font-size: 1.3rem; margin-bottom: var(--spacing-md);">
-                    I’m Ibekwe Chike M, the Creative Director at Meevbrandz Initiatives — a brand builder with a passion for transforming businesses into high–impact, highly visible market leaders.
-                    I help both new and existing brands establish a powerful online presence through strategic digital marketing, compelling storytelling, and data-driven growth systems tailored to each company’s goals and vision.
-
-                    With expertise spanning branding, graphic design, and video content creation, I craft visuals and digital experiences that not only attract attention but also convert interest into loyal customers. My work focuses on driving massive sales turnaround, increasing brand influence, and positioning businesses to reach the right audience and dominate their target market.
-
-                    I don’t just build brands — I create digital identities that stand out, stay memorable, and scale.
+            <div class="about-hero-overlay"></div>
+            <div class="container about-hero-inner">
+                <p class="about-kicker reveal-up">About Meevbrandz</p>
+                <h1 class="about-hero-title reveal-up delay-1">Brands built<br>to <span>last.</span></h1>
+                <p class="about-hero-lede reveal-up delay-2">
+                    We are a Lagos branding studio. We design the identity, the website and the content that make growing businesses easy to find, easy to trust and hard to forget.
                 </p>
-                
-                <div class="reveal-up delay-3">
-                    <h3 style="margin-top: 2rem;">Skills</h3>
-                    <ul style="margin-bottom: var(--spacing-md); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <li>Creative Graphic Design</li>
-                        <li>Content Creation</li>
-                        <li>Branding (Online and Physical)</li>
-                        <li>Social Media Management/Strategist</li>
-                        <li>SEO (Search Engine Optimisation)</li>
-                        <li>Motion Graphics</li>
-                        <li>Video Editing</li>
-                        <li>Brand Visibility and Marketing</li>
-                        <li>Digital Marketing</li>
-                        <li>Web Development</li>
-                        <li>Page Growth Analyst</li>
-                        <li>Sponsored ADS</li>
-                        <li>Training</li>
-                    </ul>
+                <div class="about-hero-actions reveal-up delay-3">
+                    <a href="/contact.html" class="btn">Start a project</a>
+                    <a href="/work" class="about-text-link">See our work</a>
+                </div>
+            </div>
+        </header>
 
-                    <h3 style="margin-top: 2rem;">Experience</h3>
-                    <div class="experience-list" style="display: grid; gap: 1.2rem; margin-top: 1rem;">
-                        <div class="service-item">
-                            <strong>Social Media Manager</strong> @ RKY careers uk<br>
-                            <span style="color: var(--gray-dark);">2023 - present</span>
-                        </div>
-                        <div class="service-item">
-                            <strong>Creative Designer</strong> EDC (Ecobank)<br>
-                            <span style="color: var(--gray-dark);">2025</span>
-                        </div>
-                        <div class="service-item">
-                            <strong>Social Media Strategist</strong> Xpertdomain<br>
-                            <span style="color: var(--gray-dark);">2021 - present</span>
-                        </div>
-                        <div class="service-item">
-                            <strong>Creative Media Expert</strong> Ads in naija<br>
-                            <span style="color: var(--gray-dark);">2025</span>
-                        </div>
-                        <div class="service-item">
-                            <strong>Brand Specialist</strong> Afloat<br>
-                            <span style="color: var(--gray-dark);">2025</span>
-                        </div>
+        <!-- MARQUEE -->
+        <div class="marquee-container" aria-hidden="true">
+            <div class="marquee-content">
+                <span class="marquee-item">Brand Design &amp; Printing • Web Development • Digital Marketing • Drone Photography &amp; Videography • </span>
+                <span class="marquee-item">Brand Design &amp; Printing • Web Development • Digital Marketing • Drone Photography &amp; Videography • </span>
+            </div>
+        </div>
+
+        <!-- STORY -->
+        <section class="section container" aria-labelledby="story-title">
+            <div class="about-story-grid">
+                <figure class="about-story-media reveal-up">
+                    <img src="/assets/images/meev-opt.jpeg" alt="Inside the Meevbrandz studio in Lagos" loading="lazy" decoding="async" width="1400" height="933">
+                </figure>
+                <div class="about-story-copy">
+                    <p class="about-kicker reveal-up">Our story</p>
+                    <h2 id="story-title" class="reveal-up delay-1">Less is more.</h2>
+                    <p class="about-story-lead reveal-up delay-2">
+                        Meevbrandz exists to give Nigerian businesses brands that look as serious as the work behind them.
+                    </p>
+                    <p class="reveal-up delay-2">
+                        We believe in the power of subtraction. Cutting what is unnecessary is how the essential idea of a business becomes clear to the people you want to reach.
+                    </p>
+                    <p class="reveal-up delay-3">
+                        So we keep our work simple, precise and consistent, from the logo on a business card to the page a customer lands on at midnight. Every piece is built to do a job: bring visibility, build trust and support growth.
+                    </p>
+                    <p class="about-story-close reveal-up delay-3">We don't just make brands. We build identities that stand out, stay memorable and scale.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT WE DO -->
+        <section class="section container about-disciplines" aria-labelledby="disciplines-title">
+            <div class="about-section-head">
+                <p class="about-kicker reveal-up">What we do</p>
+                <h2 id="disciplines-title" class="reveal-up delay-1">One studio. Every touchpoint.</h2>
+            </div>
+            <div class="about-discipline-grid">
+                <a href="/service/brand-design-printing.html" class="about-discipline reveal-up">
+                    <img src="/assets/images/brand-design.jpeg" alt="" loading="lazy" decoding="async">
+                    <div class="about-discipline-meta">
+                        <span>Identity &amp; print</span>
+                        <h3>Brand Design &amp; Printing</h3>
+                        <p>End-to-end brand identity design alongside flyers, business cards, banners and corporate print materials.</p>
+                    </div>
+                </a>
+                <a href="/service/web-development.html" class="about-discipline reveal-up delay-1">
+                    <img src="/assets/images/web-development.jpeg" alt="" loading="lazy" decoding="async">
+                    <div class="about-discipline-meta">
+                        <span>Online presence</span>
+                        <h3>Web Development</h3>
+                        <p>Custom website design and development for a clear, responsive and effective online presence.</p>
+                    </div>
+                </a>
+                <a href="/service/digital-marketing.html" class="about-discipline reveal-up delay-2">
+                    <img src="/assets/images/digital-marketing.png" alt="" loading="lazy" decoding="async">
+                    <div class="about-discipline-meta">
+                        <span>Growth</span>
+                        <h3>Digital Marketing</h3>
+                        <p>Performance-driven digital advertising, paid campaigns and marketing strategy focused on visibility and lead generation.</p>
+                    </div>
+                </a>
+                <a href="/service/drone-photography-videography.html" class="about-discipline reveal-up delay-3">
+                    <img src="/assets/images/drone.jpeg" alt="" loading="lazy" decoding="async">
+                    <div class="about-discipline-meta">
+                        <span>Aerial content</span>
+                        <h3>Drone Photography &amp; Videography</h3>
+                        <p>High-impact aerial coverage for weddings, corporate events, real estate, construction sites and brand storytelling.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- EXPERTISE -->
+        <section class="section about-expertise" aria-labelledby="expertise-title">
+            <div class="container">
+                <div class="about-section-head">
+                    <p class="about-kicker reveal-up">Expertise</p>
+                    <h2 id="expertise-title" class="reveal-up delay-1">The skills behind the work.</h2>
+                </div>
+
+                <div class="about-skill-group reveal-up">
+                    <h3 class="about-skill-group-title">Brand and visual</h3>
+                    <ul class="about-skill-grid">
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-pen-nib"></i></span>Logo and brand identity</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-print"></i></span>Print and large-format design</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>Motion graphics</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-film"></i></span>Video editing</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-camera"></i></span>Content creation</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-helicopter"></i></span>Drone photography and videography</li>
+                    </ul>
+                </div>
+
+                <div class="about-skill-group reveal-up">
+                    <h3 class="about-skill-group-title">Digital and growth</h3>
+                    <ul class="about-skill-grid">
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>Websites and landing pages</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>Search engine optimisation</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-share-nodes"></i></span>Social media strategy and management</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>Sponsored ads and paid campaigns</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>Page growth analysis</li>
+                        <li class="about-skill-card"><span class="about-skill-icon" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></span>Brand and marketing training</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY MEEVBRANDZ -->
+        <section class="section container" aria-labelledby="why-title">
+            <div class="about-section-head">
+                <p class="about-kicker reveal-up">Why Meevbrandz</p>
+                <h2 id="why-title" class="reveal-up delay-1">What you can expect from us.</h2>
+                <p class="about-why-intro reveal-up delay-2">Three commitments that shape every project, whatever the size.</p>
+            </div>
+            <div class="about-why-grid reveal-up">
+                <article class="about-why-card">
+                    <h3>Clarity first</h3>
+                    <p>A brand should be understood in seconds. We strip each project down to the idea that matters and design around it.</p>
+                </article>
+                <article class="about-why-card">
+                    <h3>Precision in detail</h3>
+                    <p>Spacing, type, colour and file preparation are all considered, so your brand looks consistent on a phone screen and on a billboard.</p>
+                </article>
+                <article class="about-why-card">
+                    <h3>Built to grow</h3>
+                    <p>We design for visibility and results, not just good looks. Your identity should work for you as your business scales.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- LEADERSHIP + PROCESS -->
+        <section class="section about-leadership" aria-labelledby="leadership-title">
+            <div class="container about-leadership-grid">
+                <div class="about-leadership-copy">
+                    <p class="about-kicker reveal-up">Leadership</p>
+                    <h2 id="leadership-title" class="reveal-up delay-1">Creative direction you can rely on.</h2>
+                    <p class="about-bio-lead reveal-up delay-2">
+                        Meevbrandz is led by Ibekwe Chike M, Creative Director at Meevbrandz Initiatives.
+                    </p>
+                    <p class="reveal-up delay-2">
+                        A brand builder with a passion for turning businesses into high-impact, highly visible market leaders, Chike directs every project with the same standard: strategy first, then craft.
+                    </p>
+                    <p class="reveal-up delay-3">
+                        New and established brands work with us to build a strong online presence through branding, storytelling and data-driven growth, tailored to each company's goals.
+                    </p>
+                </div>
+
+                <div class="reveal-up delay-1">
+                    <ol class="about-timeline" aria-label="How we work">
+                        <li class="about-timeline-item">
+                            <span class="about-timeline-year">Step 1</span>
+                            <div class="about-timeline-body">
+                                <h3>Discover</h3>
+                                <p>We learn your business, your customers and your market before we draw anything.</p>
+                            </div>
+                        </li>
+                        <li class="about-timeline-item">
+                            <span class="about-timeline-year">Step 2</span>
+                            <div class="about-timeline-body">
+                                <h3>Define</h3>
+                                <p>We agree on your positioning, voice and visual direction, so every choice has a reason.</p>
+                            </div>
+                        </li>
+                        <li class="about-timeline-item">
+                            <span class="about-timeline-year">Step 3</span>
+                            <div class="about-timeline-body">
+                                <h3>Design</h3>
+                                <p>We create your identity, print, web and motion work, refining it with your feedback.</p>
+                            </div>
+                        </li>
+                        <li class="about-timeline-item">
+                            <span class="about-timeline-year">Step 4</span>
+                            <div class="about-timeline-body">
+                                <h3>Deliver</h3>
+                                <p>You receive ready-to-use files and support to launch, so your brand works from day one.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="about-cta" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="about-cta-inner">
+                    <p class="about-kicker reveal-up">Work with us</p>
+                    <h2 id="cta-title" class="reveal-up delay-1">Ready to build a brand people remember?</h2>
+                    <p class="about-cta-copy reveal-up delay-2">Tell us about your business and what you want to achieve. We will reply with a clear plan and next steps.</p>
+                    <div class="about-hero-actions reveal-up delay-3">
+                        <a href="/contact.html" class="btn">Get in touch</a>
+                        <a href="/pricing.html" class="about-text-link">View pricing</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
- <footer style="background:#1a1a1a;padding:60px 0 40px;">
+    </main>
+
+    <footer style="background:#1a1a1a;padding:60px 0 40px;">
         <div class="container" style="max-width:1200px;margin:0 auto;padding:0 20px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:3rem;">
                 <a href="/" class="logo" style="color:white;font-size:1.8rem;font-weight:600;text-decoration:none;">Meevbrandz</a>
@@ -134,7 +399,7 @@
                 </div>
             </div>
             <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
-                © 2025 Meevbrandz. All Rights Reserved.
+                © 2026 Meevbrandz. All Rights Reserved.
             </p>
         </div>
     </footer>

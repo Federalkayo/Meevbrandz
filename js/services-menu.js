@@ -242,7 +242,9 @@
 
         const galleryLink = Array.from(navLinks.querySelectorAll('a[href]')).find((link) => {
             try {
-                return new URL(link.getAttribute('href'), window.location.href).pathname.replace(/\/$/, '') === '/gallery.html';
+                const path = normalizePath(new URL(link.getAttribute('href'), window.location.href).pathname)
+                    .replace(/\.html$/, '');
+                return path === '/gallery';
             } catch (_) {
                 return false;
             }
