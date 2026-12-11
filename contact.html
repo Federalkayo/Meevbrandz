@@ -3,118 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="apple-touch-icon" href="assets/images/logo.avif">
-<link rel="icon" type="image/avif" sizes="32x32" href="assets/images/logo.avif">
-<link rel="icon" type="image/avif" sizes="16x16" href="assets/images/logo.avif">
-<link rel="icon" href="assets/images/logo.avif" type="image/avif">
-<link rel="alternate icon" href="assets/images/logo.avif" type="image/avif">
-    <link rel="stylesheet" href="/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <title>Contact Meevbrandz | Start Your Brand Project</title>
-    <meta name="description" content="Get in touch with Meevbrandz to discuss your logo, branding or design project.">
+    <meta name="description" content="Tell Meevbrandz about your logo, branding, website, marketing or drone project. Message us by email or WhatsApp from our Lagos studio.">
     <link rel="canonical" href="https://meevbrandz.com/contact.html">
     <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#000000">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Meevbrandz">
+    <meta property="og:locale" content="en_NG">
     <meta property="og:title" content="Contact Meevbrandz | Start Your Brand Project">
-    <meta property="og:description" content="Get in touch with Meevbrandz to discuss your logo, branding or design project.">
+    <meta property="og:description" content="Tell us about your project. Message the Meevbrandz studio in Lagos by email or WhatsApp.">
     <meta property="og:url" content="https://meevbrandz.com/contact.html">
     <meta property="og:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contact Meevbrandz | Start Your Brand Project">
-    <meta name="twitter:description" content="Get in touch with Meevbrandz to discuss your logo, branding or design project.">
+    <meta name="twitter:description" content="Tell us about your project. Message the Meevbrandz studio in Lagos by email or WhatsApp.">
     <meta name="twitter:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
-    <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
-    <link rel="apple-touch-icon" href="assets/images/favicon-192.png">
-    
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contact Meevbrandz",
+      "url": "https://meevbrandz.com/contact.html",
+      "mainEntity": {
+        "@type": "ProfessionalService",
+        "name": "Meevbrandz",
+        "url": "https://meevbrandz.com/",
+        "email": "Mevibrandz@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "8 Unity Avenue",
+          "addressLocality": "Lagos",
+          "addressCountry": "NG"
+        }
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
+
+    <style>
+        .contact-page ::selection { background: #ffffff; color: #000000; }
+
+        .contact-wrap { padding-top: 150px; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: clamp(2rem, 6vw, 6rem);
+            align-items: start;
+        }
+        @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+        /* Left column */
+        .contact-info { position: sticky; top: 130px; }
+        @media (max-width: 900px) { .contact-info { position: static; } }
+        .contact-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin: 0 0 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75) !important;
+        }
+        .contact-kicker::before { content: ""; width: 2.5rem; height: 2px; background: #fff; }
+        .contact-info h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.02; margin-bottom: 1.5rem; }
+        .contact-lede { font-size: 1.2rem; font-weight: 300; line-height: 1.7; max-width: 30rem; margin-bottom: 3rem; color: rgba(255, 255, 255, 0.78) !important; }
+
+        .contact-method { padding: 1.35rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+        .contact-method:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+        .contact-method-label { display: block; margin-bottom: 0.35rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+        .contact-method a, .contact-method p { font-size: 1.2rem; line-height: 1.5; margin: 0; }
+        .contact-method a { border-bottom: 1px solid rgba(255, 255, 255, 0.4); transition: border-color 0.25s ease; }
+        .contact-method a:hover, .contact-method a:focus-visible { border-bottom-color: #fff; }
+        .contact-socials { display: flex; gap: 1.5rem; margin-top: 2rem; }
+        .contact-socials a { font-size: 1.4rem; opacity: 0.8; transition: opacity 0.25s ease, transform 0.25s ease; }
+        .contact-socials a:hover, .contact-socials a:focus-visible { opacity: 1; transform: translateY(-2px); }
+
+        /* Form card */
+        .contact-card { padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); }
+        .contact-card h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+        .contact-card-sub { margin-bottom: 2.25rem; font-size: 0.98rem; color: rgba(255, 255, 255, 0.65) !important; }
+
+        .contact-form .contact-form-group { margin-bottom: 2.25rem; }
+        .contact-form .contact-input { font-size: 1.25rem; }
+        .contact-form .contact-label { font-size: 1.1rem; }
+        /* Float the label only when focused or filled (optional fields stay put when empty) */
+        .contact-form .contact-input:valid:placeholder-shown:not(:focus) ~ .contact-label { top: 1rem; font-size: 1.1rem; opacity: 1; }
+        .contact-form .contact-input:focus ~ .contact-label,
+        .contact-form .contact-input:not(:placeholder-shown) ~ .contact-label { top: -1.5rem; font-size: 0.85rem; opacity: 0.7; }
+        .contact-form .contact-input:focus-visible { outline: none; border-bottom-color: #fff; }
+        .contact-form .contact-input:-webkit-autofill {
+            -webkit-text-fill-color: #fff;
+            caret-color: #fff;
+            transition: background-color 9999s ease-in-out 0s;
+        }
+
+        .service-picker { border: 0; margin: 0 0 2.5rem; padding: 0; min-width: 0; }
+        .service-picker legend { margin-bottom: 1rem; padding: 0; font-size: 0.85rem; opacity: 0.7; }
+        .service-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .chip { position: relative; display: inline-flex; cursor: pointer; }
+        .chip input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+        .chip span {
+            padding: 0.65rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            font-size: 0.88rem;
+            line-height: 1.2;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        .chip:hover span { border-color: #fff; }
+        .chip input:checked + span { background: #fff; color: #000; border-color: #fff; }
+        .chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+
+        .contact-submit { width: 100%; }
+        .contact-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        .contact-note { margin-top: 1rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.55) !important; }
+
+        .form-status { display: none; margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid rgba(255, 255, 255, 0.35); font-size: 0.95rem; line-height: 1.6; }
+        .form-status.show { display: block; }
+        .form-status.error { border-color: #ff6b6b; }
+        .form-status a { text-decoration: underline; }
+
+        @media (prefers-reduced-motion: reduce) { .contact-socials a { transition: none; transform: none; } }
+    </style>
 </head>
-<body>
+<body class="contact-page">
     <div class="noise-overlay"></div>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="container nav-container">
             <a href="/" class="logo">
-    <img src="assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
-    <span class="logo-text">Meevbrandz</span>
-</a>
-            <div class="mobile-menu-btn">☰</div>
+                <img src="/assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
+                <span class="logo-text">Meevbrandz</span>
+            </a>
+            <div class="mobile-menu-btn" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false">☰</div>
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="/about.html">About</a>
                 <a href="/work">Work</a>
                 <a href="/gallery.html">Gallery</a>
                 <a href="/services.html">Services</a>
-                <a href="/contact.html" class="active">Contact</a>
+                <a href="/contact.html" class="active" aria-current="page">Contact</a>
             </div>
         </div>
     </nav>
 
-    <section class="section container" style="padding-top: 150px;">
-        <div class="grid grid-2">
-            <!-- Left Column: Info -->
-            <div class="reveal-up">
-                <h1>Let's start a<br>conversation.</h1>
-                <p style="font-size: 1.3rem; color: var(--gray-dark); margin-bottom: 4rem;">
-                    Interested in working together? <br>
-                    Fill out the form or drop us an email.
-                </p>
-                
-                <div style="margin-bottom: 3rem;">
-                    <h3 style="font-size: 1rem; text-transform: uppercase; color: var(--gray-dark); margin-bottom: 0.5rem;">Email</h3>
-                    <a href="mailto:Mevibrandz@gmail.com" style="font-size: 1.5rem; text-decoration: underline;">Mevibrandz@gmail.com</a>
-                </div>
+    <main>
+        <section class="section container contact-wrap">
+            <div class="contact-grid">
 
-                <div style="margin-bottom: 3rem;">
-                    <h3 style="font-size: 1rem; text-transform: uppercase; color: var(--gray-dark); margin-bottom: 0.5rem;">Address-</h3>
-                    <p style="font-size: 1.2rem;">
-                         8 unity avenue,<br>
-                         lagos Nigeria.
+                <!-- Left: contact details -->
+                <div class="contact-info">
+                    <p class="contact-kicker reveal-up">Contact</p>
+                    <h1 class="reveal-up delay-1">Let's start a conversation.</h1>
+                    <p class="contact-lede reveal-up delay-2">
+                        Tell us about your business and what you want to build. Use the form, send an email, or message us on WhatsApp.
                     </p>
-                </div>
-            </div>
-            
-            <!-- Right Column: Form -->
-            <div class="reveal-up delay-1" style="padding-left: 2rem;">
-                <form id="contact-form" style="margin-top: 1rem;">
-                    <div class="contact-form-group">
-                        <input type="text" id="name" class="contact-input" required placeholder=" ">
-                        <label for="name" class="contact-label">Your Name</label>
-                    </div>
-                    
-                    <div class="contact-form-group">
-                        <input type="email" id="email" class="contact-input" required placeholder=" ">
-                        <label for="email" class="contact-label">Email Address</label>
-                    </div>
-                    
-                    <div class="contact-form-group">
-                        <input type="text" id="project" class="contact-input" required placeholder=" ">
-                        <label for="project" class="contact-label">Project Type (e.g., Branding)</label>
-                    </div>
-                    
-                    <div class="contact-form-group">
-                        <input type="text" id="budget" class="contact-input" placeholder=" ">
-                        <label for="budget" class="contact-label">Approx. Budget</label>
-                    </div>
-                    
-                    <div class="contact-form-group">
-                        <textarea id="message" class="contact-input" rows="1" required placeholder=" " style="resize: none; min-height: 100px;"></textarea>
-                        <label for="message" class="contact-label">Tell us about your project</label>
-                    </div>
-                    
-                    <button type="submit" class="btn" style="width: 100%; margin-top: 2rem;">Send Inquiry</button>
-                    
-                    <div id="form-success" style="display: none; margin-top: 2rem; padding: 1rem; background: #f0f9eb; color: #2e7d32; border: 1px solid #c8e6c9;">
-                        Thank you! We'll be in touch shortly.
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
 
-<footer style="background:#1a1a1a;padding:60px 0 40px;">
+                    <div class="reveal-up delay-2">
+                        <div class="contact-method">
+                            <span class="contact-method-label">Email</span>
+                            <a href="mailto:Mevibrandz@gmail.com">Mevibrandz@gmail.com</a>
+                        </div>
+                        <div class="contact-method">
+                            <span class="contact-method-label">WhatsApp</span>
+                            <a href="https://wa.me/2347063363052" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+                        </div>
+                        <div class="contact-method">
+                            <span class="contact-method-label">Studio</span>
+                            <p>8 Unity Avenue,<br>Lagos, Nigeria</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-socials reveal-up delay-3">
+                        <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right: form -->
+                <div class="contact-card reveal-up delay-1">
+                    <h2>Send an inquiry</h2>
+                    <p class="contact-card-sub">Fields marked with * are required.</p>
+
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="contact-form-group">
+                            <input type="text" id="name" class="contact-input" required placeholder=" " autocomplete="name">
+                            <label for="name" class="contact-label">Your name *</label>
+                        </div>
+
+                        <div class="contact-form-group">
+                            <input type="email" id="email" class="contact-input" required placeholder=" " autocomplete="email" inputmode="email">
+                            <label for="email" class="contact-label">Email address *</label>
+                        </div>
+
+                        <fieldset class="service-picker">
+                            <legend>What do you need? * (choose one or more)</legend>
+                            <div class="service-chips">
+                                <label class="chip"><input type="checkbox" name="service" value="Brand Design &amp; Printing"><span>Brand Design &amp; Printing</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Web Development"><span>Web Development</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Digital Marketing"><span>Digital Marketing</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Drone Photography &amp; Videography"><span>Drone Photography &amp; Videography</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Something else"><span>Something else</span></label>
+                            </div>
+                        </fieldset>
+
+                        <div class="contact-form-group">
+                            <input type="text" id="budget" class="contact-input" placeholder=" " autocomplete="off">
+                            <label for="budget" class="contact-label">Approximate budget (optional)</label>
+                        </div>
+
+                        <div class="contact-form-group">
+                            <textarea id="message" class="contact-input" rows="1" required placeholder=" " style="resize:none;min-height:100px;"></textarea>
+                            <label for="message" class="contact-label">Tell us about your project *</label>
+                        </div>
+
+                        <button type="submit" class="btn contact-submit" id="submit-btn">Send inquiry</button>
+                        <p class="contact-note">Sending opens WhatsApp with your message ready. Tap send there to finish.</p>
+
+                        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer style="background:#1a1a1a;padding:60px 0 40px;">
         <div class="container" style="max-width:1200px;margin:0 auto;padding:0 20px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:3rem;">
                 <a href="/" class="logo" style="color:white;font-size:1.8rem;font-weight:600;text-decoration:none;">Meevbrandz</a>
@@ -134,56 +266,84 @@
                 </div>
             </div>
             <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
-                © 2025 Meevbrandz. All Rights Reserved.
+                © 2026 Meevbrandz. All Rights Reserved.
             </p>
         </div>
     </footer>
-
 
     <script src="/js/supabase-placeholders.js"></script>
     <script src="/js/main.js"></script>
     <script>
         // Auto-resize textarea
-        const tx = document.getElementsByTagName("textarea");
-        for (let i = 0; i < tx.length; i++) {
-            tx[i].setAttribute("style", "height:" + (tx[i].scrollHeight) + "px;overflow-y:hidden;");
-            tx[i].addEventListener("input", OnInput, false);
-        }
-        function OnInput() {
-            this.style.height = 0;
-            this.style.height = (this.scrollHeight) + "px";
-        }
+        document.querySelectorAll('textarea').forEach(tx => {
+            const fit = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; tx.style.overflowY = 'hidden'; };
+            tx.addEventListener('input', fit);
+            fit();
+        });
 
-        // Form Handling
+        const WHATSAPP_NUMBER = '2347063363052'; // digits only, no "+"
         const form = document.getElementById('contact-form');
-        form.addEventListener('submit', async (e) => {
+        const submitBtn = document.getElementById('submit-btn');
+        const statusEl = document.getElementById('form-status');
+
+        function showStatus(message, isError, link) {
+            statusEl.textContent = message;
+            if (link) {
+                statusEl.appendChild(document.createTextNode(' '));
+                const a = document.createElement('a');
+                a.href = link;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.textContent = 'Open WhatsApp';
+                statusEl.appendChild(a);
+                statusEl.appendChild(document.createTextNode('.'));
+            }
+            statusEl.className = 'form-status show' + (isError ? ' error' : '');
+        }
+
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = form.querySelector('button');
-            const originalText = btn.textContent;
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
 
-            // Collect form data
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const project = document.getElementById('project').value;
-            const budget = document.getElementById('budget').value;
-            const message = document.getElementById('message').value;
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const budget = document.getElementById('budget').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const services = Array.from(form.querySelectorAll('input[name="service"]:checked')).map(i => i.value);
 
-            // Construct WhatsApp Message
-            const whatsappNumber = "+2347063363052";
-            const text = `*New Inquiry from Website*%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Project:* ${project}%0A*Budget:* ${budget}%0A*Message:* ${message}`;
-            
-            // Open WhatsApp
-            window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+            if (!name) { showStatus('Please enter your name.', true); document.getElementById('name').focus(); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showStatus('Please enter a valid email address.', true); document.getElementById('email').focus(); return; }
+            if (services.length === 0) { showStatus('Please choose at least one service.', true); return; }
+            if (!message) { showStatus('Please tell us a little about your project.', true); document.getElementById('message').focus(); return; }
 
-            // Show success state
-            document.getElementById('form-success').style.display = 'block';
+            const lines = [
+                '*New inquiry from the website*',
+                '',
+                `*Name:* ${name}`,
+                `*Email:* ${email}`,
+                `*${services.length > 1 ? 'Services' : 'Service'}:* ${services.join(', ')}`
+            ];
+            if (budget) lines.push(`*Budget:* ${budget}`);
+            lines.push('', '*Message:*', message);
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Opening WhatsApp...';
+
+            const win = window.open(url, '_blank');
+            if (win) {
+                win.opener = null;
+                showStatus('WhatsApp is open with your message ready. Tap send there to finish.', false);
+            } else {
+                showStatus('Your browser blocked the WhatsApp window.', true, url);
+            }
+
             form.reset();
-            btn.textContent = 'Sent';
+            form.querySelectorAll('textarea').forEach(t => { t.style.height = 'auto'; });
+
             setTimeout(() => {
-                btn.textContent = originalText;
-                btn.disabled = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send inquiry';
             }, 3000);
         });
     </script>

@@ -133,6 +133,46 @@
             outline-offset: 3px;
         }
         .about-discipline-meta h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+        /* Core values */
+        .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        @media (max-width: 1024px) { .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .values-grid { grid-template-columns: 1fr; } }
+        .value-item { height: 100%; }
+        .value-card {
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+            padding: 2.25rem 1.9rem 2.5rem;
+            background: #0d0d0d;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.5s var(--ease-out-expo), background-color 0.35s ease, border-color 0.35s ease;
+        }
+        .value-card::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0;
+            width: 0; height: 2px;
+            background: #ffffff;
+            transition: width 0.6s var(--ease-out-expo);
+        }
+        .value-card:hover { transform: translateY(-4px); background: #131313; border-color: rgba(255, 255, 255, 0.4); }
+        .value-card:hover::before { width: 100%; }
+        .value-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px; height: 52px;
+            margin-bottom: 1.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 50%;
+            font-size: 1.1rem;
+            color: #ffffff;
+            transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+        }
+        .value-card:hover .value-icon { background: #ffffff; color: #000000; border-color: #ffffff; }
+        .value-card h3 { margin: 0 0 0.85rem; font-size: 1.45rem; }
+        .value-card p { margin: 0; font-size: 1rem; line-height: 1.75; color: rgba(255, 255, 255, 0.68) !important; }
+        @media (prefers-reduced-motion: reduce) { .value-card, .value-card::before, .value-icon { transition: none; } .value-card:hover { transform: none; } }
     </style>
 </head>
 <body class="about-page">
@@ -207,6 +247,86 @@
                         So we keep our work simple, precise and consistent, from the logo on a business card to the page a customer lands on at midnight. Every piece is built to do a job: bring visibility, build trust and support growth.
                     </p>
                     <p class="about-story-close reveal-up delay-3">We don't just make brands. We build identities that stand out, stay memorable and scale.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION & VISION -->
+        <section class="section purpose-section" aria-labelledby="purpose-title">
+            <div class="container">
+                <div class="purpose-head">
+                    <div>
+                        <p class="about-kicker reveal-up">Our purpose</p>
+                        <h2 id="purpose-title" class="reveal-up delay-1">What drives the work.</h2>
+                    </div>
+                </div>
+                <div class="purpose-rows">
+                    <article class="purpose-row reveal-up">
+                        <span class="purpose-index">01</span>
+                        <div class="purpose-row-copy">
+                            <h3>Our Mission</h3>
+                            <p>To empower businesses, brands, and individuals through innovative creative solutions, strategic digital marketing, compelling visual communication, and media production that strengthen brand presence, inspire connection, and drive measurable growth.</p>
+                        </div>
+                    </article>
+                    <article class="purpose-row reveal-up">
+                        <span class="purpose-index">02</span>
+                        <div class="purpose-row-copy">
+                            <h3>Our Vision</h3>
+                            <p>To become a leading creative and digital solutions company, recognised for transforming ideas into impactful experiences, helping brands reach wider audiences, and shaping how businesses connect, communicate, and grow.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE VALUES -->
+        <section class="section container" aria-labelledby="values-title">
+            <div class="about-section-head">
+                <p class="about-kicker reveal-up">03 &mdash; Our core values</p>
+                <h2 id="values-title" class="reveal-up delay-1">What we stand for.</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-item reveal-up">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
+                        <h3>Creativity</h3>
+                        <p>We embrace fresh ideas and innovative thinking to deliver solutions that make brands stand out.</p>
+                    </article>
+                </div>
+                <div class="value-item reveal-up delay-1">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
+                        <h3>Excellence</h3>
+                        <p>We are committed to quality, precision, and attention to detail in everything we create.</p>
+                    </article>
+                </div>
+                <div class="value-item reveal-up delay-2">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                        <h3>Integrity</h3>
+                        <p>We build trust through transparency, professionalism, and a commitment to delivering on our promises.</p>
+                    </article>
+                </div>
+                <div class="value-item reveal-up">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-handshake"></i></span>
+                        <h3>Collaboration</h3>
+                        <p>We believe the best results come from understanding our clients, sharing ideas, and working together.</p>
+                    </article>
+                </div>
+                <div class="value-item reveal-up delay-1">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>
+                        <h3>Innovation</h3>
+                        <p>We continuously explore new tools, technologies, and creative approaches to deliver relevant and forward-thinking solutions.</p>
+                    </article>
+                </div>
+                <div class="value-item reveal-up delay-2">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
+                        <h3>Impact</h3>
+                        <p>We measure our success by the value we create and the growth we help our clients achieve.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -287,29 +407,6 @@
             </div>
         </section>
 
-        <!-- WHY MEEVBRANDZ -->
-        <section class="section container" aria-labelledby="why-title">
-            <div class="about-section-head">
-                <p class="about-kicker reveal-up">Why Meevbrandz</p>
-                <h2 id="why-title" class="reveal-up delay-1">What you can expect from us.</h2>
-                <p class="about-why-intro reveal-up delay-2">Three commitments that shape every project, whatever the size.</p>
-            </div>
-            <div class="about-why-grid reveal-up">
-                <article class="about-why-card">
-                    <h3>Clarity first</h3>
-                    <p>A brand should be understood in seconds. We strip each project down to the idea that matters and design around it.</p>
-                </article>
-                <article class="about-why-card">
-                    <h3>Precision in detail</h3>
-                    <p>Spacing, type, colour and file preparation are all considered, so your brand looks consistent on a phone screen and on a billboard.</p>
-                </article>
-                <article class="about-why-card">
-                    <h3>Built to grow</h3>
-                    <p>We design for visibility and results, not just good looks. Your identity should work for you as your business scales.</p>
-                </article>
-            </div>
-        </section>
-
         <!-- LEADERSHIP + PROCESS -->
         <section class="section about-leadership" aria-labelledby="leadership-title">
             <div class="container about-leadership-grid">
@@ -371,7 +468,6 @@
                     <p class="about-cta-copy reveal-up delay-2">Tell us about your business and what you want to achieve. We will reply with a clear plan and next steps.</p>
                     <div class="about-hero-actions reveal-up delay-3">
                         <a href="/contact.html" class="btn">Get in touch</a>
-                        <a href="/pricing.html" class="about-text-link">View pricing</a>
                     </div>
                 </div>
             </div>
@@ -406,5 +502,6 @@
 
     <script src="/js/main.js"></script>
     <script src="/js/services-menu.js" defer></script>
+    <script src="/js/contact-badge.js" defer></script>
 </body>
 </html>
