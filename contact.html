@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Meevbrandz | Start Your Brand Project</title>
-    <meta name="description" content="Tell Meevbrandz about your logo, branding, website, marketing or drone project. Message us by email or WhatsApp from our Lagos studio.">
+    <title>Contact Meevbrandz | Start a Project or Book a Consultation</title>
+    <meta name="description" content="Tell Meevbrandz about your brand identity, printing, website, digital marketing, or drone project. Request a quote or book a consultation via WhatsApp, email, or phone.">
     <link rel="canonical" href="https://meevbrandz.com/contact.html">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#000000">
@@ -13,14 +13,14 @@
     <meta property="og:site_name" content="Meevbrandz">
     <meta property="og:locale" content="en_NG">
     <meta property="og:title" content="Contact Meevbrandz | Start Your Brand Project">
-    <meta property="og:description" content="Tell us about your project. Message the Meevbrandz studio in Lagos by email or WhatsApp.">
+    <meta property="og:description" content="Tell us about your project. Request a quote or book a consultation with the Meevbrandz studio in Lagos.">
     <meta property="og:url" content="https://meevbrandz.com/contact.html">
     <meta property="og:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contact Meevbrandz | Start Your Brand Project">
-    <meta name="twitter:description" content="Tell us about your project. Message the Meevbrandz studio in Lagos by email or WhatsApp.">
+    <meta name="twitter:description" content="Tell us about your project. Request a quote or book a consultation with the Meevbrandz studio in Lagos.">
     <meta name="twitter:image" content="https://meevbrandz.com/assets/images/og-image.jpg">
 
     <script type="application/ld+json">
@@ -34,6 +34,7 @@
         "name": "Meevbrandz",
         "url": "https://meevbrandz.com/",
         "email": "Mevibrandz@gmail.com",
+        "telephone": "+2347063363052",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "8 Unity Avenue",
@@ -57,92 +58,211 @@
     <style>
         .contact-page ::selection { background: #ffffff; color: #000000; }
 
-        .contact-wrap { padding-top: 150px; }
+        .contact-wrap { padding-top: 145px; padding-bottom: var(--spacing-xl); }
         .contact-grid {
             display: grid;
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-            gap: clamp(2rem, 6vw, 6rem);
+            grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+            gap: clamp(2rem, 5vw, 5.5rem);
             align-items: start;
         }
-        @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } }
 
         /* Left column */
-        .contact-info { position: sticky; top: 130px; }
-        @media (max-width: 900px) { .contact-info { position: static; } }
-        .contact-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.9rem;
-            margin: 0 0 1.25rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.75) !important;
-        }
-        .contact-kicker::before { content: ""; width: 2.5rem; height: 2px; background: #fff; }
-        .contact-info h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.02; margin-bottom: 1.5rem; }
-        .contact-lede { font-size: 1.2rem; font-weight: 300; line-height: 1.7; max-width: 30rem; margin-bottom: 3rem; color: rgba(255, 255, 255, 0.78) !important; }
+        .contact-info { position: sticky; top: 120px; }
+        @media (max-width: 960px) { .contact-info { position: static; } }
+        .contact-info h1 { font-size: clamp(2.6rem, 5.5vw, 4.6rem); line-height: 1.02; margin-bottom: 1.35rem; }
+        .contact-lede { font-size: 1.12rem; font-weight: 300; line-height: 1.7; max-width: 32rem; margin-bottom: 2.5rem; color: rgba(255, 255, 255, 0.78) !important; }
 
-        .contact-method { padding: 1.35rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+        .contact-method { padding: 1.2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
         .contact-method:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-        .contact-method-label { display: block; margin-bottom: 0.35rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
-        .contact-method a, .contact-method p { font-size: 1.2rem; line-height: 1.5; margin: 0; }
+        .contact-method-label { display: block; margin-bottom: 0.3rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+        .contact-method a, .contact-method p { font-size: 1.12rem; line-height: 1.5; margin: 0; }
         .contact-method a { border-bottom: 1px solid rgba(255, 255, 255, 0.4); transition: border-color 0.25s ease; }
         .contact-method a:hover, .contact-method a:focus-visible { border-bottom-color: #fff; }
-        .contact-socials { display: flex; gap: 1.5rem; margin-top: 2rem; }
-        .contact-socials a { font-size: 1.4rem; opacity: 0.8; transition: opacity 0.25s ease, transform 0.25s ease; }
+
+        .consultation-box {
+            margin-top: 2.25rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+        }
+        .consultation-box h2 { font-size: 1.15rem; margin-bottom: 0.75rem; font-weight: 600; }
+        .consultation-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+        .consultation-steps li { display: flex; gap: 0.75rem; font-size: 0.92rem; line-height: 1.55; color: rgba(255, 255, 255, 0.74); }
+        .consultation-step-num { font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); flex-shrink: 0; padding-top: 0.1rem; }
+
+        .contact-socials { display: flex; gap: 1.25rem; margin-top: 2rem; }
+        .contact-socials a { font-size: 1.35rem; opacity: 0.8; transition: opacity 0.25s ease, transform 0.25s ease; }
         .contact-socials a:hover, .contact-socials a:focus-visible { opacity: 1; transform: translateY(-2px); }
 
         /* Form card */
-        .contact-card { padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); }
-        .contact-card h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
-        .contact-card-sub { margin-bottom: 2.25rem; font-size: 0.98rem; color: rgba(255, 255, 255, 0.65) !important; }
+        .contact-card {
+            padding: clamp(1.5rem, 4vw, 3rem);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .contact-card h2 { font-size: 1.65rem; margin-bottom: 0.35rem; }
+        .contact-card-sub { margin-bottom: 2rem; font-size: 0.95rem; color: rgba(255, 255, 255, 0.65) !important; }
 
-        .contact-form .contact-form-group { margin-bottom: 2.25rem; }
-        .contact-form .contact-input { font-size: 1.25rem; }
-        .contact-form .contact-label { font-size: 1.1rem; }
-        /* Float the label only when focused or filled (optional fields stay put when empty) */
-        .contact-form .contact-input:valid:placeholder-shown:not(:focus) ~ .contact-label { top: 1rem; font-size: 1.1rem; opacity: 1; }
-        .contact-form .contact-input:focus ~ .contact-label,
-        .contact-form .contact-input:not(:placeholder-shown) ~ .contact-label { top: -1.5rem; font-size: 0.85rem; opacity: 0.7; }
-        .contact-form .contact-input:focus-visible { outline: none; border-bottom-color: #fff; }
-        .contact-form .contact-input:-webkit-autofill {
-            -webkit-text-fill-color: #fff;
-            caret-color: #fff;
+        .package-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.75rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 0.9rem;
+        }
+        .package-banner[hidden] { display: none; }
+        .package-banner button {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .package-banner button:hover { background: #ffffff; color: #000000; }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+        @media (max-width: 640px) { .form-row-2 { grid-template-columns: 1fr; gap: 0; } }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-field label,
+        .chip-fieldset legend {
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: rgba(255, 255, 255, 0.86);
+        }
+        .field-hint {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.56) !important;
+            margin: 0;
+        }
+        .form-control {
+            width: 100%;
+            min-height: 48px;
+            padding: 0.8rem 0.95rem;
+            font: inherit;
+            font-size: max(1rem, 1em);
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 8px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .form-control::placeholder { color: rgba(255, 255, 255, 0.35); }
+        .form-control:hover { border-color: rgba(255, 255, 255, 0.5); }
+        .form-control:focus { outline: none; border-color: #ffffff; background: rgba(255, 255, 255, 0.07); }
+        .form-control:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+        .form-control:-webkit-autofill {
+            -webkit-text-fill-color: #ffffff;
+            caret-color: #ffffff;
             transition: background-color 9999s ease-in-out 0s;
         }
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+            cursor: pointer;
+        }
+        select.form-control option { background: #121212; color: #ffffff; }
+        textarea.form-control { min-height: 124px; resize: vertical; line-height: 1.6; }
 
-        .service-picker { border: 0; margin: 0 0 2.5rem; padding: 0; min-width: 0; }
-        .service-picker legend { margin-bottom: 1rem; padding: 0; font-size: 0.85rem; opacity: 0.7; }
-        .service-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        /* Validation states: only after user interaction or submit */
+        .form-control:is(:user-invalid, .is-invalid) {
+            border-color: #ff7b7b;
+            background: rgba(255, 107, 107, 0.08);
+        }
+        .field-error {
+            display: none;
+            font-size: 0.84rem;
+            line-height: 1.45;
+            color: #ff9c9c !important;
+            margin: 0.15rem 0 0;
+        }
+        .form-control:is(:user-invalid, .is-invalid) ~ .field-error,
+        .field-error.visible { display: block; }
+
+        /* Chip Pickers (Intent, Services, Contact Method) */
+        .chip-fieldset { border: 0; margin: 0 0 1.65rem; padding: 0; min-width: 0; }
+        .chip-fieldset legend { margin-bottom: 0.75rem; padding: 0; }
+        .service-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
         .chip { position: relative; display: inline-flex; cursor: pointer; }
         .chip input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
         .chip span {
-            padding: 0.65rem 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0.55rem 1.05rem;
             border: 1px solid rgba(255, 255, 255, 0.28);
             border-radius: 999px;
             font-size: 0.88rem;
-            line-height: 1.2;
+            line-height: 1.25;
+            color: rgba(255, 255, 255, 0.9);
             transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
         .chip:hover span { border-color: #fff; }
-        .chip input:checked + span { background: #fff; color: #000; border-color: #fff; }
+        .chip input:checked + span { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
         .chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
 
-        .contact-submit { width: 100%; }
+        .contact-submit { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 52px; }
         .contact-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-        .contact-note { margin-top: 1rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.55) !important; }
+        .contact-note { margin-top: 0.9rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.58) !important; line-height: 1.55; }
 
-        .form-status { display: none; margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid rgba(255, 255, 255, 0.35); font-size: 0.95rem; line-height: 1.6; }
+        .form-status {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
         .form-status.show { display: block; }
-        .form-status.error { border-color: #ff6b6b; }
-        .form-status a { text-decoration: underline; }
+        .form-status.error { border-color: #ff7b7b; background: rgba(255, 107, 107, 0.08); }
+        .form-status-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+        .status-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: transparent;
+            color: #ffffff !important;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .status-action-btn:hover, .status-action-btn:focus-visible { background: #ffffff; color: #000000 !important; border-color: #ffffff; }
 
         @media (prefers-reduced-motion: reduce) { .contact-socials a { transition: none; transform: none; } }
     </style>
 </head>
 <body class="contact-page">
+    <a href="#main" class="skip-link">Skip to main content</a>
     <div class="noise-overlay"></div>
 
     <nav class="navbar" aria-label="Main">
@@ -151,7 +271,7 @@
                 <img src="/assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
                 <span class="logo-text">Meevbrandz</span>
             </a>
-            <div class="mobile-menu-btn" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false">☰</div>
+            <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="/about.html">About</a>
@@ -163,16 +283,16 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main">
         <section class="section container contact-wrap">
             <div class="contact-grid">
 
-                <!-- Left: contact details -->
+                <!-- Left: contact details + consultation flow -->
                 <div class="contact-info">
-                    <p class="contact-kicker reveal-up">Contact</p>
-                    <h1 class="reveal-up delay-1">Let's start a conversation.</h1>
+                    <p class="eyebrow-kicker reveal-up">Contact &amp; Consultations</p>
+                    <h1 class="reveal-up delay-1">Let&rsquo;s start a conversation.</h1>
                     <p class="contact-lede reveal-up delay-2">
-                        Tell us about your business and what you want to build. Use the form, send an email, or message us on WhatsApp.
+                        Tell us about your business, what you want to build, and how you prefer to connect. We respond promptly with clear next steps.
                     </p>
 
                     <div class="reveal-up delay-2">
@@ -181,13 +301,22 @@
                             <a href="mailto:Mevibrandz@gmail.com">Mevibrandz@gmail.com</a>
                         </div>
                         <div class="contact-method">
-                            <span class="contact-method-label">WhatsApp</span>
-                            <a href="https://wa.me/2347063363052" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+                            <span class="contact-method-label">WhatsApp &amp; Phone</span>
+                            <a href="https://wa.me/2347063363052" target="_blank" rel="noopener">+234 706 336 3052 (WhatsApp)</a>
                         </div>
                         <div class="contact-method">
                             <span class="contact-method-label">Studio</span>
                             <p>8 Unity Avenue,<br>Lagos, Nigeria</p>
                         </div>
+                    </div>
+
+                    <div class="consultation-box reveal-up delay-3">
+                        <h2>How Consultations Work</h2>
+                        <ol class="consultation-steps">
+                            <li><span class="consultation-step-num">01</span><span>Share your goals, service needs, and preferred contact method using the brief form.</span></li>
+                            <li><span class="consultation-step-num">02</span><span>We review your details and reply via WhatsApp, email, or phone to schedule a focused discovery conversation.</span></li>
+                            <li><span class="consultation-step-num">03</span><span>You receive a clear scope recommendation, timeline, and quotation tailored to your business.</span></li>
+                        </ol>
                     </div>
 
                     <div class="contact-socials reveal-up delay-3">
@@ -200,43 +329,98 @@
 
                 <!-- Right: form -->
                 <div class="contact-card reveal-up delay-1">
-                    <h2>Send an inquiry</h2>
+                    <h2 id="form-heading">Start a project enquiry</h2>
                     <p class="contact-card-sub">Fields marked with * are required.</p>
 
-                    <form id="contact-form" class="contact-form" novalidate>
-                        <div class="contact-form-group">
-                            <input type="text" id="name" class="contact-input" required placeholder=" " autocomplete="name">
-                            <label for="name" class="contact-label">Your name *</label>
-                        </div>
+                    <div id="package-banner" class="package-banner" hidden>
+                        <span>Selected package: <strong id="package-banner-name"></strong></span>
+                        <button type="button" id="clear-package-btn">Remove</button>
+                    </div>
 
-                        <div class="contact-form-group">
-                            <input type="email" id="email" class="contact-input" required placeholder=" " autocomplete="email" inputmode="email">
-                            <label for="email" class="contact-label">Email address *</label>
-                        </div>
-
-                        <fieldset class="service-picker">
-                            <legend>What do you need? * (choose one or more)</legend>
+                    <form id="contact-form" novalidate aria-labelledby="form-heading">
+                        <fieldset class="chip-fieldset">
+                            <legend>How can we help?</legend>
                             <div class="service-chips">
-                                <label class="chip"><input type="checkbox" name="service" value="Brand Design &amp; Printing"><span>Brand Design &amp; Printing</span></label>
-                                <label class="chip"><input type="checkbox" name="service" value="Web Development"><span>Web Development</span></label>
-                                <label class="chip"><input type="checkbox" name="service" value="Digital Marketing"><span>Digital Marketing</span></label>
-                                <label class="chip"><input type="checkbox" name="service" value="Drone Photography &amp; Videography"><span>Drone Photography &amp; Videography</span></label>
-                                <label class="chip"><input type="checkbox" name="service" value="Something else"><span>Something else</span></label>
+                                <label class="chip"><input type="radio" name="intent" value="Start a Project" checked><span>Start a Project</span></label>
+                                <label class="chip"><input type="radio" name="intent" value="Request a Quote"><span>Request a Quote</span></label>
+                                <label class="chip"><input type="radio" name="intent" value="Book a Consultation"><span>Book a Consultation</span></label>
                             </div>
                         </fieldset>
 
-                        <div class="contact-form-group">
-                            <input type="text" id="budget" class="contact-input" placeholder=" " autocomplete="off">
-                            <label for="budget" class="contact-label">Approximate budget (optional)</label>
+                        <div class="form-row-2">
+                            <div class="form-field">
+                                <label for="name">Full name <span aria-hidden="true">*</span></label>
+                                <input type="text" id="name" name="name" class="form-control" required autocomplete="name" placeholder="e.g. Chinedu Okafor" data-error="name-error">
+                                <p id="name-error" class="field-error">Error: Please enter your full name.</p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                                <input type="email" id="email" name="email" class="form-control" required autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@company.com" data-error="email-error">
+                                <p id="email-error" class="field-error">Error: Please enter a valid email address (e.g. name@company.com).</p>
+                            </div>
                         </div>
 
-                        <div class="contact-form-group">
-                            <textarea id="message" class="contact-input" rows="1" required placeholder=" " style="resize:none;min-height:100px;"></textarea>
-                            <label for="message" class="contact-label">Tell us about your project *</label>
+                        <div class="form-row-2">
+                            <div class="form-field">
+                                <label for="phone">Phone / WhatsApp number <span id="phone-required-mark" aria-hidden="true">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel" inputmode="tel" placeholder="+234 800 000 0000" data-error="phone-error">
+                                <p id="phone-error" class="field-error">Error: Please enter a valid phone number so we can reach you.</p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="company">Company / business name</label>
+                                <input type="text" id="company" name="company" class="form-control" autocomplete="organization" placeholder="Optional">
+                            </div>
                         </div>
 
-                        <button type="submit" class="btn contact-submit" id="submit-btn">Send inquiry</button>
-                        <p class="contact-note">Sending opens WhatsApp with your message ready. Tap send there to finish.</p>
+                        <fieldset class="chip-fieldset" id="services-fieldset" aria-describedby="service-error">
+                            <legend>Service required <span aria-hidden="true">*</span> (select one or more)</legend>
+                            <div class="service-chips">
+                                <label class="chip"><input type="checkbox" name="service" value="Brand Design & Printing"><span>Brand Design &amp; Printing</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Web Development"><span>Web Development</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Digital Marketing"><span>Digital Marketing</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Drone Photography & Videography"><span>Drone Photography &amp; Videography</span></label>
+                                <label class="chip"><input type="checkbox" name="service" value="Something else"><span>Something else</span></label>
+                            </div>
+                            <p id="service-error" class="field-error">Error: Please select at least one service.</p>
+                        </fieldset>
+
+                        <div class="form-row-2">
+                            <div class="form-field">
+                                <label for="budget">Project budget (optional)</label>
+                                <select id="budget" name="budget" class="form-control">
+                                    <option value="">Prefer to discuss</option>
+                                    <option value="Under ₦100,000">Under ₦100,000</option>
+                                    <option value="₦100,000 – ₦300,000">₦100,000 – ₦300,000</option>
+                                    <option value="₦300,000 – ₦750,000">₦300,000 – ₦750,000</option>
+                                    <option value="₦750,000+">₦750,000+</option>
+                                </select>
+                            </div>
+
+                            <fieldset class="chip-fieldset" style="margin-bottom: 1.5rem;">
+                                <legend>Preferred contact method <span aria-hidden="true">*</span></legend>
+                                <div class="service-chips">
+                                    <label class="chip"><input type="radio" name="contact_method" value="WhatsApp" checked><span>WhatsApp</span></label>
+                                    <label class="chip"><input type="radio" name="contact_method" value="Email"><span>Email</span></label>
+                                    <label class="chip"><input type="radio" name="contact_method" value="Phone Call"><span>Phone Call</span></label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="message">Project description <span aria-hidden="true">*</span></label>
+                            <p id="message-hint" class="field-hint">Share your goals, timeline, and anything else helpful for us to know.</p>
+                            <textarea id="message" name="message" class="form-control" rows="4" required aria-describedby="message-hint" data-error="message-error" placeholder="Tell us about your business and what you need..."></textarea>
+                            <p id="message-error" class="field-error">Error: Please tell us a little about your project.</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-solid contact-submit" id="submit-btn">
+                            <span id="submit-label">Send Enquiry via WhatsApp</span>
+                        </button>
+                        <p class="contact-note" id="contact-note">
+                            Submitting opens WhatsApp with your structured project brief ready to send directly to our studio.
+                        </p>
 
                         <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
                     </form>
@@ -246,106 +430,451 @@
         </section>
     </main>
 
-    <footer style="background:#1a1a1a;padding:60px 0 40px;">
-        <div class="container" style="max-width:1200px;margin:0 auto;padding:0 20px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:3rem;">
-                <a href="/" class="logo" style="color:white;font-size:1.8rem;font-weight:600;text-decoration:none;">Meevbrandz</a>
-                <div style="display:flex;gap:2rem;">
-                    <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" style="color:white;font-size:1.5rem;opacity:0.8;transition:opacity .2s;">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-pinterest-p"></i>
-                    </a>
-                    <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="logo" style="font-size:1.6rem;">Meevbrandz</a>
+                    <p class="footer-brand-desc">
+                        Beyond Creative. A Lagos creative agency building distinctive brands, digital experiences, campaigns, and visual production for growing businesses.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Agency</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about.html">About Meevbrandz</a></li>
+                        <li><a href="/work">Selected Work</a></li>
+                        <li><a href="/gallery.html">Visual Gallery</a></li>
+                        <li><a href="/videos.html">Motion &amp; Video</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="/service/brand-design-printing.html">Brand Design &amp; Printing</a></li>
+                        <li><a href="/service/web-development.html">Web Development</a></li>
+                        <li><a href="/service/digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="/service/drone-photography-videography.html">Drone Photography &amp; Video</a></li>
+                        <li><a href="/services.html">All Services</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Studio &amp; Enquiries</h3>
+                    <ul class="footer-links">
+                        <li class="footer-contact-item">8 Unity Avenue, Lagos, Nigeria</li>
+                        <li><a href="mailto:Mevibrandz@gmail.com">Mevibrandz@gmail.com</a></li>
+                        <li><a href="https://wa.me/2347063363052" target="_blank" rel="noopener">WhatsApp: +234 706 336 3052</a></li>
+                    </ul>
+                    <a href="/contact.html" class="footer-cta-link">Start a Project <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
-            <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
-                © 2026 Meevbrandz. All Rights Reserved.
-            </p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Meevbrandz Initiatives. All Rights Reserved.</p>
+                <p>Lagos, Nigeria</p>
+            </div>
         </div>
     </footer>
 
-    <script src="/js/supabase-placeholders.js"></script>
     <script src="/js/main.js"></script>
     <script>
-        // Auto-resize textarea
-        document.querySelectorAll('textarea').forEach(tx => {
-            const fit = () => { tx.style.height = 'auto'; tx.style.height = tx.scrollHeight + 'px'; tx.style.overflowY = 'hidden'; };
-            tx.addEventListener('input', fit);
-            fit();
-        });
+        (function () {
+            'use strict';
 
-        const WHATSAPP_NUMBER = '2347063363052'; // digits only, no "+"
-        const form = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const statusEl = document.getElementById('form-status');
+            const WHATSAPP_NUMBER = '2347063363052';
+            const STUDIO_EMAIL = 'Mevibrandz@gmail.com';
+            const STUDIO_PHONE = '+2347063363052';
 
-        function showStatus(message, isError, link) {
-            statusEl.textContent = message;
-            if (link) {
-                statusEl.appendChild(document.createTextNode(' '));
-                const a = document.createElement('a');
-                a.href = link;
-                a.target = '_blank';
-                a.rel = 'noopener';
-                a.textContent = 'Open WhatsApp';
-                statusEl.appendChild(a);
-                statusEl.appendChild(document.createTextNode('.'));
+            const form = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const companyInput = document.getElementById('company');
+            const budgetInput = document.getElementById('budget');
+            const messageInput = document.getElementById('message');
+            const submitBtn = document.getElementById('submit-btn');
+            const submitLabel = document.getElementById('submit-label');
+            const contactNote = document.getElementById('contact-note');
+            const statusEl = document.getElementById('form-status');
+            const serviceErrorEl = document.getElementById('service-error');
+            const phoneRequiredMark = document.getElementById('phone-required-mark');
+            const packageBanner = document.getElementById('package-banner');
+            const packageBannerName = document.getElementById('package-banner-name');
+            const clearPackageBtn = document.getElementById('clear-package-btn');
+
+            let selectedPackage = '';
+            let isSubmitting = false;
+            let lastSubmittedSignature = '';
+            let lastSubmittedAt = 0;
+
+            // Polite screen reader announcer
+            const announcer = document.createElement('div');
+            announcer.setAttribute('aria-live', 'polite');
+            announcer.className = 'visually-hidden';
+            document.body.appendChild(announcer);
+
+            // Auto-resize textarea cleanly
+            const fitTextarea = () => {
+                messageInput.style.height = 'auto';
+                messageInput.style.height = Math.max(124, messageInput.scrollHeight) + 'px';
+            };
+            messageInput.addEventListener('input', fitTextarea);
+
+            // URL Parameter Preselection (?service=, ?intent=, ?package=)
+            const SERVICE_ALIASES = {
+                'brand-design-printing': 'Brand Design & Printing',
+                'brand design & printing': 'Brand Design & Printing',
+                'branding': 'Brand Design & Printing',
+                'printing': 'Brand Design & Printing',
+                'web-development': 'Web Development',
+                'web development': 'Web Development',
+                'website': 'Web Development',
+                'digital-marketing': 'Digital Marketing',
+                'digital marketing': 'Digital Marketing',
+                'drone-photography-videography': 'Drone Photography & Videography',
+                'drone photography & videography': 'Drone Photography & Videography',
+                'drone': 'Drone Photography & Videography'
+            };
+
+            function applyQueryParams() {
+                const params = new URLSearchParams(window.location.search);
+
+                const intent = (params.get('intent') || '').trim().toLowerCase();
+                if (intent === 'quote') {
+                    const el = form.querySelector('input[name="intent"][value="Request a Quote"]');
+                    if (el) el.checked = true;
+                } else if (intent === 'consultation') {
+                    const el = form.querySelector('input[name="intent"][value="Book a Consultation"]');
+                    if (el) el.checked = true;
+                }
+
+                const rawService = (params.get('service') || '').trim();
+                if (rawService) {
+                    const canonical = SERVICE_ALIASES[rawService.toLowerCase()] || rawService;
+                    form.querySelectorAll('input[name="service"]').forEach(cb => {
+                        if (cb.value.toLowerCase() === canonical.toLowerCase()) {
+                            cb.checked = true;
+                        }
+                    });
+                }
+
+                const pkg = (params.get('package') || '').trim();
+                if (pkg) {
+                    selectedPackage = pkg;
+                    packageBannerName.textContent = pkg;
+                    packageBanner.hidden = false;
+                }
             }
-            statusEl.className = 'form-status show' + (isError ? ' error' : '');
-        }
 
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
+            clearPackageBtn.addEventListener('click', () => {
+                selectedPackage = '';
+                packageBanner.hidden = true;
+            });
 
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const budget = document.getElementById('budget').value.trim();
-            const message = document.getElementById('message').value.trim();
-            const services = Array.from(form.querySelectorAll('input[name="service"]:checked')).map(i => i.value);
-
-            if (!name) { showStatus('Please enter your name.', true); document.getElementById('name').focus(); return; }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showStatus('Please enter a valid email address.', true); document.getElementById('email').focus(); return; }
-            if (services.length === 0) { showStatus('Please choose at least one service.', true); return; }
-            if (!message) { showStatus('Please tell us a little about your project.', true); document.getElementById('message').focus(); return; }
-
-            const lines = [
-                '*New inquiry from the website*',
-                '',
-                `*Name:* ${name}`,
-                `*Email:* ${email}`,
-                `*${services.length > 1 ? 'Services' : 'Service'}:* ${services.join(', ')}`
-            ];
-            if (budget) lines.push(`*Budget:* ${budget}`);
-            lines.push('', '*Message:*', message);
-
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Opening WhatsApp...';
-
-            const win = window.open(url, '_blank');
-            if (win) {
-                win.opener = null;
-                showStatus('WhatsApp is open with your message ready. Tap send there to finish.', false);
-            } else {
-                showStatus('Your browser blocked the WhatsApp window.', true, url);
+            function getContactMethod() {
+                const checked = form.querySelector('input[name="contact_method"]:checked');
+                return checked ? checked.value : 'WhatsApp';
             }
 
-            form.reset();
-            form.querySelectorAll('textarea').forEach(t => { t.style.height = 'auto'; });
+            function getIntent() {
+                const checked = form.querySelector('input[name="intent"]:checked');
+                return checked ? checked.value : 'Start a Project';
+            }
 
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send inquiry';
-            }, 3000);
-        });
+            function updateChannelUi() {
+                const method = getContactMethod();
+                const phoneRequired = method === 'WhatsApp' || method === 'Phone Call';
+                phoneInput.required = phoneRequired;
+                phoneRequiredMark.style.display = phoneRequired ? 'inline' : 'none';
+
+                if (method === 'Email') {
+                    submitLabel.textContent = 'Send Enquiry via Email';
+                    contactNote.textContent = 'Submitting opens your email client with your project brief addressed to Mevibrandz@gmail.com.';
+                } else if (method === 'Phone Call') {
+                    submitLabel.textContent = 'Request Phone Callback via WhatsApp';
+                    contactNote.textContent = 'Submitting opens WhatsApp to confirm your phone callback, or you can call +234 706 336 3052 directly.';
+                } else {
+                    submitLabel.textContent = 'Send Enquiry via WhatsApp';
+                    contactNote.textContent = 'Submitting opens WhatsApp with your structured project brief ready to send directly to our studio.';
+                }
+            }
+
+            form.querySelectorAll('input[name="contact_method"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    updateChannelUi();
+                    if (!phoneInput.required) clearFieldError(phoneInput);
+                });
+            });
+
+            // Accessible field validation helpers
+            function linkError(el, show) {
+                const errorId = el.dataset.error;
+                if (!errorId) return;
+                const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== errorId);
+                if (show) ids.push(errorId);
+                if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+                else el.removeAttribute('aria-describedby');
+            }
+
+            function setFieldError(el, isInvalid) {
+                el.classList.toggle('is-invalid', isInvalid);
+                el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+                linkError(el, isInvalid);
+            }
+
+            function clearFieldError(el) {
+                setFieldError(el, false);
+            }
+
+            function validateField(el) {
+                const val = el.value.trim();
+                let invalid = false;
+
+                if (el === nameInput) {
+                    invalid = val.length < 2;
+                } else if (el === emailInput) {
+                    invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+                } else if (el === phoneInput) {
+                    const digits = val.replace(/\D/g, '');
+                    if (el.required) {
+                        invalid = digits.length < 7;
+                    } else if (val.length > 0) {
+                        invalid = digits.length < 7;
+                    }
+                } else if (el === messageInput) {
+                    invalid = val.length < 10;
+                }
+
+                setFieldError(el, invalid);
+                return !invalid;
+            }
+
+            [nameInput, emailInput, phoneInput, messageInput].forEach(el => {
+                el.setAttribute('aria-invalid', 'false');
+                el.addEventListener('blur', () => {
+                    if (el.value.trim() !== '' || el.classList.contains('is-invalid')) {
+                        validateField(el);
+                    }
+                });
+                el.addEventListener('input', () => {
+                    if (el.classList.contains('is-invalid')) {
+                        validateField(el);
+                    }
+                });
+            });
+
+            form.querySelectorAll('input[name="service"]').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const count = form.querySelectorAll('input[name="service"]:checked').length;
+                    if (count > 0) {
+                        serviceErrorEl.classList.remove('visible');
+                    }
+                });
+            });
+
+            function buildEnquiryPayload() {
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                const phone = phoneInput.value.trim();
+                const company = companyInput.value.trim();
+                const budget = budgetInput.value;
+                const message = messageInput.value.trim();
+                const intent = getIntent();
+                const method = getContactMethod();
+                const services = Array.from(form.querySelectorAll('input[name="service"]:checked')).map(i => i.value);
+
+                const waLines = [
+                    `*${intent} — Meevbrandz Website*`,
+                    '',
+                    `*Name:* ${name}`,
+                    `*Email:* ${email}`
+                ];
+                if (phone) waLines.push(`*Phone:* ${phone}`);
+                if (company) waLines.push(`*Company:* ${company}`);
+                waLines.push(`*${services.length > 1 ? 'Services' : 'Service'}:* ${services.join(', ')}`);
+                if (selectedPackage) waLines.push(`*Package:* ${selectedPackage}`);
+                if (budget) waLines.push(`*Budget:* ${budget}`);
+                waLines.push(`*Preferred Contact:* ${method}`);
+                waLines.push('', '*Project Details:*', message);
+
+                const plainLines = waLines.map(line => line.replace(/\*/g, ''));
+                const waText = waLines.join('\n');
+                const plainText = plainLines.join('\n');
+
+                const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+                const emailSubject = `${intent}: ${services.join(', ')} — ${name}`;
+                const mailtoUrl = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(plainText)}`;
+
+                return {
+                    signature: JSON.stringify({ name, email, phone, company, intent, services, selectedPackage, budget, method, message }),
+                    method,
+                    waUrl,
+                    mailtoUrl,
+                    plainText
+                };
+            }
+
+            function renderStatus(message, isError, links = []) {
+                statusEl.textContent = '';
+                const p = document.createElement('p');
+                p.style.margin = '0';
+                p.textContent = message;
+                statusEl.appendChild(p);
+
+                if (links.length > 0) {
+                    const actions = document.createElement('div');
+                    actions.className = 'form-status-actions';
+                    links.forEach(item => {
+                        if (item.type === 'copy') {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'status-action-btn';
+                            btn.textContent = item.label;
+                            btn.addEventListener('click', async () => {
+                                try {
+                                    await navigator.clipboard.writeText(item.text);
+                                    btn.textContent = 'Copied!';
+                                    setTimeout(() => { btn.textContent = item.label; }, 2500);
+                                } catch (_) {
+                                    btn.textContent = 'Copy unavailable';
+                                }
+                            });
+                            actions.appendChild(btn);
+                        } else {
+                            const a = document.createElement('a');
+                            a.href = item.href;
+                            a.className = 'status-action-btn';
+                            if (item.external) {
+                                a.target = '_blank';
+                                a.rel = 'noopener';
+                            }
+                            a.textContent = item.label;
+                            actions.appendChild(a);
+                        }
+                    });
+                    statusEl.appendChild(actions);
+                }
+
+                statusEl.className = 'form-status show' + (isError ? ' error' : '');
+                announcer.textContent = message;
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (isSubmitting) return;
+
+                const validName = validateField(nameInput);
+                const validEmail = validateField(emailInput);
+                const validPhone = validateField(phoneInput);
+                const selectedServices = form.querySelectorAll('input[name="service"]:checked');
+                const validServices = selectedServices.length > 0;
+                const validMessage = validateField(messageInput);
+
+                serviceErrorEl.classList.toggle('visible', !validServices);
+
+                if (!validName || !validEmail || !validPhone || !validServices || !validMessage) {
+                    renderStatus('Please check the highlighted fields before submitting your enquiry.', true);
+                    if (!validName) nameInput.focus();
+                    else if (!validEmail) emailInput.focus();
+                    else if (!validPhone) phoneInput.focus();
+                    else if (!validServices) form.querySelector('input[name="service"]').focus();
+                    else messageInput.focus();
+                    return;
+                }
+
+                const payload = buildEnquiryPayload();
+
+                // Duplicate submission prevention
+                const now = Date.now();
+                if (payload.signature === lastSubmittedSignature && (now - lastSubmittedAt) < 15000) {
+                    renderStatus(
+                        'This enquiry was just prepared. Use the direct links below if you need to reopen your message, or update your details to send a new request.',
+                        false,
+                        [
+                            { label: 'Open WhatsApp', href: payload.waUrl, external: true },
+                            { label: 'Send via Email', href: payload.mailtoUrl, external: false },
+                            { type: 'copy', label: 'Copy Summary', text: payload.plainText }
+                        ]
+                    );
+                    return;
+                }
+
+                isSubmitting = true;
+                submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-busy', 'true');
+                const prevLabel = submitLabel.textContent;
+                submitLabel.textContent = payload.method === 'Email' ? 'Opening Email Client...' : 'Preparing WhatsApp Message...';
+
+                setTimeout(() => {
+                    let launched = false;
+                    if (payload.method === 'Email') {
+                        window.location.href = payload.mailtoUrl;
+                        launched = true;
+                        renderStatus(
+                            'Your email draft has been opened with your complete project brief. Tap Send in your email app to deliver, or choose another option below.',
+                            false,
+                            [
+                                { label: 'Open Email Again', href: payload.mailtoUrl, external: false },
+                                { label: 'Send via WhatsApp Instead', href: payload.waUrl, external: true },
+                                { type: 'copy', label: 'Copy Summary', text: payload.plainText }
+                            ]
+                        );
+                    } else {
+                        const win = window.open(payload.waUrl, '_blank');
+                        if (win) {
+                            win.opener = null;
+                            launched = true;
+                            const msg = payload.method === 'Phone Call'
+                                ? 'WhatsApp has opened with your phone callback request. Tap Send there to finish, or call +234 706 336 3052 directly.'
+                                : 'WhatsApp has opened with your project brief ready. Tap Send in WhatsApp to finish delivering your enquiry.';
+                            const links = [
+                                { label: 'Send via Email Instead', href: payload.mailtoUrl, external: false },
+                                { type: 'copy', label: 'Copy Summary', text: payload.plainText }
+                            ];
+                            if (payload.method === 'Phone Call') {
+                                links.unshift({ label: 'Call Studio Now', href: `tel:${STUDIO_PHONE}`, external: false });
+                            }
+                            renderStatus(msg, false, links);
+                        } else {
+                            renderStatus(
+                                'Your browser blocked opening WhatsApp automatically. Tap Open WhatsApp below, or send by email instead.',
+                                true,
+                                [
+                                    { label: 'Open WhatsApp', href: payload.waUrl, external: true },
+                                    { label: 'Send via Email', href: payload.mailtoUrl, external: false },
+                                    { type: 'copy', label: 'Copy Summary', text: payload.plainText }
+                                ]
+                            );
+                        }
+                    }
+
+                    if (launched) {
+                        lastSubmittedSignature = payload.signature;
+                        lastSubmittedAt = Date.now();
+                    }
+
+                    setTimeout(() => {
+                        isSubmitting = false;
+                        submitBtn.disabled = false;
+                        submitBtn.removeAttribute('aria-busy');
+                        submitLabel.textContent = prevLabel;
+                    }, 2500);
+                }, 350);
+            });
+
+            applyQueryParams();
+            updateChannelUi();
+        })();
     </script>
     <script src="/js/services-menu.js" defer></script>
 </body>

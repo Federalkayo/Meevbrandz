@@ -22,14 +22,25 @@ function escapeJsonLd(data) {
     return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
 }
 
+function buildContactUrl(serviceName, intent) {
+    const params = new URLSearchParams();
+    if (serviceName) params.set('service', serviceName);
+    if (intent) params.set('intent', intent);
+    const qs = params.toString();
+    return qs ? `/contact.html?${qs}` : '/contact.html';
+}
+
 function buildServicePage(service, allServices) {
     const slug = service.slug;
     const isComingSoon = Boolean(service.comingSoon);
     const title = `${service.title} in Lagos | Meevbrandz`;
     const description = service.summary;
     const canonicalUrl = `${SITE_ORIGIN}/service/${slug}.html`;
-    const robotsContent = isComingSoon ? 'noindex, follow' : 'index, follow';
+    const robotsContent = isComingSoon ? 'noindex, follow' : 'index, follow, max-image-preview:large';
     const otherServices = allServices.filter((item) => item.slug !== slug);
+    const serviceParam = service.contactServiceValue || service.title;
+    const primaryContactUrl = buildContactUrl(serviceParam, service.secondaryCtaIntent === 'quote' && service.ctaButton === 'Request a Quote' ? 'quote' : '');
+    const secondaryContactUrl = buildContactUrl(serviceParam, service.secondaryCtaIntent || 'consultation');
 
     const comingSoonHtml = isComingSoon
         ? [
@@ -74,6 +85,39 @@ function buildServicePage(service, allServices) {
         })
         .join('\n');
 
+    const whoHtml = (service.whoItIsFor || [])
+        .map((item) => `                        <li><span aria-hidden="true">&mdash;</span> <span>${escapeHtml(item)}</span></li>`)
+        .join('\n');
+
+    const approachHtml = (service.approach || [])
+        .map((item, idx) => {
+            const num = String(idx + 1).padStart(2, '0');
+            return `                        <li><span class="service-step-num">${num}</span> <span>${escapeHtml(item)}</span></li>`;
+        })
+        .join('\n');
+
+    const contextSectionHtml = (whoHtml || approachHtml)
+        ? `
+        <section class="section container service-context-section" aria-label="Service fit and approach">
+            <div class="service-context-grid">
+                ${whoHtml ? `<div class="service-context-col reveal-up">
+                    <p class="eyebrow-kicker">Who It&rsquo;s For</p>
+                    <h2>Built for growing &amp; ambitious teams.</h2>
+                    <ul class="service-context-list">
+${whoHtml}
+                    </ul>
+                </div>` : ''}
+                ${approachHtml ? `<div class="service-context-col reveal-up delay-1">
+                    <p class="eyebrow-kicker">Our Approach</p>
+                    <h2>How we deliver clarity.</h2>
+                    <ol class="service-context-list service-context-steps">
+${approachHtml}
+                    </ol>
+                </div>` : ''}
+            </div>
+        </section>`
+        : '';
+
     const othersHtml = otherServices
         .map((other, idx) => {
             const delayClass = `delay-${(idx % 3) + 1}`;
@@ -104,18 +148,20 @@ function buildServicePage(service, allServices) {
         ? '            </div>\n'
         : '';
 
+    const ctaHeading = service.ctaHeading || `Ready to start your ${service.title} project?`;
+    const ctaBody = service.ctaBody || 'Tell us about your objectives and timeline. We will respond with clear next steps.';
+    const ctaButton = service.ctaButton || 'Start a Project';
+    const secondaryBtn = service.secondaryCtaButton || 'Book a Consultation';
+
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/styles.css">
-    <link rel="apple-touch-icon" href="/assets/images/logo.avif">
-    <link rel="icon" type="image/avif" sizes="32x32" href="/assets/images/logo.avif">
-    <link rel="icon" type="image/avif" sizes="16x16" href="/assets/images/logo.avif">
-    <link rel="icon" href="/assets/images/logo.avif" type="image/avif">
-    <link rel="alternate icon" href="/assets/images/logo.avif" type="image/avif">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}">
@@ -134,21 +180,34 @@ function buildServicePage(service, allServices) {
     <meta name="twitter:description" content="${escapeHtml(description)}">
     <meta name="twitter:image" content="${SITE_ORIGIN}/assets/images/og-image.jpg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
     <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
     <script type="application/ld+json">
 ${escapeJsonLd(jsonLd)}
     </script>
+    <style>
+        .service-context-section { border-top: 1px solid var(--gray-medium); }
+        .service-context-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); }
+        @media (max-width: 820px) { .service-context-grid { grid-template-columns: 1fr; } }
+        .service-context-col h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 1.5rem; }
+        .service-context-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+        .service-context-list li { display: flex; align-items: baseline; gap: 0.85rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 1rem; line-height: 1.65; color: rgba(255, 255, 255, 0.82); }
+        .service-step-num { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.5); flex-shrink: 0; }
+        .service-hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+        @media (max-width: 600px) { .service-hero-cta .btn { width: 100%; text-align: center; } }
+    </style>
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
     <div class="noise-overlay"></div>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="container nav-container">
             <a href="/" class="logo">
                 <img src="/assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
                 <span class="logo-text">Meevbrandz</span>
             </a>
-            <div class="mobile-menu-btn">☰</div>
+            <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="/about.html">About</a>
@@ -160,7 +219,7 @@ ${escapeJsonLd(jsonLd)}
         </div>
     </nav>
 
-    <main>
+    <main id="main">
         <section class="${heroSectionClass}">
 ${heroBgHtml ? heroBgHtml + '\n' : ''}${heroInnerOpen}            <nav class="service-breadcrumb reveal-up" aria-label="Breadcrumb">
                 <a href="/services.html">Services</a>
@@ -176,16 +235,33 @@ ${heroBgHtml ? heroBgHtml + '\n' : ''}${heroInnerOpen}            <nav class="se
 ${comingSoonHtml ? comingSoonHtml + '\n' : ''}                <div class="service-tags reveal-up delay-3">
 ${tagsHtml}
                 </div>
+                <div class="service-hero-cta reveal-up delay-3">
+                    <a href="${escapeHtml(primaryContactUrl)}" class="btn btn-solid">${escapeHtml(ctaButton)}</a>
+                    <a href="${escapeHtml(secondaryContactUrl)}" class="btn btn-outline">${escapeHtml(secondaryBtn)}</a>
+                </div>
             </div>
 ${heroInnerClose}        </section>
 
         <section class="section container service-includes-section">
+            <p class="eyebrow-kicker reveal-up">Deliverables &amp; Scope</p>
             <h2 class="reveal-up">What&rsquo;s included</h2>
             <ul class="service-includes-grid reveal-up delay-1">
 ${includesHtml}
             </ul>
-            <div class="service-cta-row reveal-up delay-2">
-                <a href="/contact.html" class="btn">Start a project</a>
+        </section>
+${contextSectionHtml}
+
+        <section class="cta-band" aria-labelledby="service-cta-title">
+            <div class="container cta-band-inner">
+                <div class="cta-band-copy">
+                    <p class="eyebrow-kicker reveal-up">${escapeHtml(service.title)}</p>
+                    <h2 id="service-cta-title" class="reveal-up delay-1">${escapeHtml(ctaHeading)}</h2>
+                    <p class="reveal-up delay-2">${escapeHtml(ctaBody)}</p>
+                </div>
+                <div class="cta-band-actions reveal-up delay-2">
+                    <a href="${escapeHtml(primaryContactUrl)}" class="btn btn-solid">${escapeHtml(ctaButton)}</a>
+                    <a href="${escapeHtml(secondaryContactUrl)}" class="btn btn-outline">${escapeHtml(secondaryBtn)}</a>
+                </div>
             </div>
         </section>
 
@@ -197,33 +273,65 @@ ${othersHtml}
         </section>
     </main>
 
-    <footer style="background:#1a1a1a;padding:60px 0 40px;">
-        <div class="container" style="max-width:1200px;margin:0 auto;padding:0 20px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:3rem;">
-                <a href="/" class="logo" style="color:white;font-size:1.8rem;font-weight:600;text-decoration:none;">Meevbrandz</a>
-                <div style="display:flex;gap:2rem;">
-                    <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" style="color:white;font-size:1.5rem;opacity:0.8;transition:opacity .2s;">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-pinterest-p"></i>
-                    </a>
-                    <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="logo" style="font-size:1.6rem;">Meevbrandz</a>
+                    <p class="footer-brand-desc">
+                        Beyond Creative. A Lagos creative agency building distinctive brands, digital experiences, campaigns, and visual production for growing businesses.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Agency</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about.html">About Meevbrandz</a></li>
+                        <li><a href="/work">Selected Work</a></li>
+                        <li><a href="/gallery.html">Visual Gallery</a></li>
+                        <li><a href="/videos.html">Motion &amp; Video</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="/service/brand-design-printing.html">Brand Design &amp; Printing</a></li>
+                        <li><a href="/service/web-development.html">Web Development</a></li>
+                        <li><a href="/service/digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="/service/drone-photography-videography.html">Drone Photography &amp; Video</a></li>
+                        <li><a href="/services.html">All Services</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Studio &amp; Enquiries</h3>
+                    <ul class="footer-links">
+                        <li class="footer-contact-item">8 Unity Avenue, Lagos, Nigeria</li>
+                        <li><a href="mailto:Mevibrandz@gmail.com">Mevibrandz@gmail.com</a></li>
+                        <li><a href="https://wa.me/2347063363052" target="_blank" rel="noopener">WhatsApp: +234 706 336 3052</a></li>
+                    </ul>
+                    <a href="/contact.html" class="footer-cta-link">Start a Project <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
-            <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
-                &copy; 2026 Meevbrandz. All Rights Reserved.
-            </p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Meevbrandz Initiatives. All Rights Reserved.</p>
+                <p>Lagos, Nigeria</p>
+            </div>
         </div>
     </footer>
 
     <script src="/js/main.js"></script>
     <script src="/js/services-menu.js" defer></script>
+    <script src="/js/contact-badge.js" defer></script>
 </body>
 </html>
 `;

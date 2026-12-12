@@ -101,6 +101,7 @@
     </style>
 </head>
 <body class="gallery-page">
+    <a href="#main" class="skip-link">Skip to main content</a>
     <div class="noise-overlay"></div>
     <nav class="navbar" aria-label="Main">
         <div class="container nav-container">
@@ -108,7 +109,7 @@
                 <img src="/assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
                 <span class="logo-text">Meevbrandz</span>
             </a>
-            <div class="mobile-menu-btn" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false">☰</div>
+            <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
             <div class="nav-links">
                 <a href="/">Home</a>
                 <a href="/about.html">About</a>
@@ -120,7 +121,7 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main">
         <section class="section container" style="padding-top: 150px;">
             <header class="gallery-head">
                 <p class="gallery-kicker reveal-up">Visual archive</p>
@@ -143,6 +144,20 @@
                 <div class="g-skel" style="aspect-ratio:3/4"></div>
             </div>
         </section>
+
+        <section class="cta-band" aria-labelledby="gallery-cta-title">
+            <div class="container cta-band-inner">
+                <div class="cta-band-copy">
+                    <p class="eyebrow-kicker reveal-up">Start a Project</p>
+                    <h2 id="gallery-cta-title" class="reveal-up delay-1">Ready to elevate your brand visuals?</h2>
+                    <p class="reveal-up delay-2">From logos and print collateral to websites and campaigns, let&rsquo;s build something memorable for your business.</p>
+                </div>
+                <div class="cta-band-actions reveal-up delay-2">
+                    <a href="/contact.html" class="btn btn-solid">Start a Project</a>
+                    <a href="/work" class="btn btn-outline">Explore Case Studies</a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -156,28 +171,59 @@
         <div class="lb-counter" id="lb-counter"></div>
     </div>
 
-    <footer style="background:#1a1a1a;padding:60px 0 40px;">
-        <div class="container" style="max-width:1200px;margin:0 auto;padding:0 20px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:3rem;">
-                <a href="/" class="logo" style="color:white;font-size:1.8rem;font-weight:600;text-decoration:none;">Meevbrandz</a>
-                <div style="display:flex;gap:2rem;">
-                    <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" style="color:white;font-size:1.5rem;opacity:0.8;transition:opacity .2s;">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-pinterest-p"></i>
-                    </a>
-                    <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="logo" style="font-size:1.6rem;">Meevbrandz</a>
+                    <p class="footer-brand-desc">
+                        Beyond Creative. A Lagos creative agency building distinctive brands, digital experiences, campaigns, and visual production for growing businesses.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Agency</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about.html">About Meevbrandz</a></li>
+                        <li><a href="/work">Selected Work</a></li>
+                        <li><a href="/gallery.html">Visual Gallery</a></li>
+                        <li><a href="/videos.html">Motion &amp; Video</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="/service/brand-design-printing.html">Brand Design &amp; Printing</a></li>
+                        <li><a href="/service/web-development.html">Web Development</a></li>
+                        <li><a href="/service/digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="/service/drone-photography-videography.html">Drone Photography &amp; Video</a></li>
+                        <li><a href="/services.html">All Services</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Studio &amp; Enquiries</h3>
+                    <ul class="footer-links">
+                        <li class="footer-contact-item">8 Unity Avenue, Lagos, Nigeria</li>
+                        <li><a href="mailto:Mevibrandz@gmail.com">Mevibrandz@gmail.com</a></li>
+                        <li><a href="https://wa.me/2347063363052" target="_blank" rel="noopener">WhatsApp: +234 706 336 3052</a></li>
+                    </ul>
+                    <a href="/contact.html" class="footer-cta-link">Start a Project <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
-            <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
-                © 2026 Meevbrandz. All Rights Reserved.
-            </p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Meevbrandz Initiatives. All Rights Reserved.</p>
+                <p>Lagos, Nigeria</p>
+            </div>
         </div>
     </footer>
 

@@ -3,11 +3,12 @@
     "slug": "brand-design-printing",
     "number": "01",
     "title": "Brand Design & Printing",
-    "comingSoon": true,
+    "contactServiceValue": "Brand Design & Printing",
+    "comingSoon": false,
     "heroImage": "/assets/images/brand-design.jpeg",
     "tagline": "Cohesive brand identities paired with crisp, press-ready print production.",
     "summary": "End-to-end brand identity design alongside flyers, business cards, banners, and corporate print materials.",
-    "intro": "From initial brand identity systems to finished print collateral in your hands, we handle both design and production with precision. Whether you need everyday business cards, promotional flyers, or large-format banners, every piece stays visually unified.",
+    "intro": "From initial brand identity systems to finished print collateral in your hands, we handle both design and production with precision. Whether you need a complete logo system, everyday business cards, promotional flyers, or large-format banners, every piece stays visually unified.",
     "tags": [
       "Brand Identity",
       "Flyers & Brochures",
@@ -15,22 +16,38 @@
       "Corporate Print"
     ],
     "includes": [
-      "Brand identity and design",
+      "Brand identity and logo systems",
       "Flyers and promotional materials",
-      "Business cards and brochures",
+      "Business cards, letterheads, and brochures",
       "Banners and large-format printing",
-      "Marketing and corporate print materials"
-    ]
+      "Marketing and corporate print production"
+    ],
+    "whoItIsFor": [
+      "New businesses establishing a distinctive identity from day one",
+      "Growing brands refreshing outdated visuals for serious market credibility",
+      "Corporate teams and event organisers requiring reliable print production"
+    ],
+    "approach": [
+      "Positioning & Discovery — Define how your brand should look, feel, and stand apart.",
+      "Identity System — Build logos, typography, colour rules, and versatile brand assets.",
+      "Print Specification & Production — Prepare press-ready artwork and oversee crisp physical output."
+    ],
+    "ctaHeading": "Ready to build a brand people remember? Let's talk.",
+    "ctaBody": "Have a brand identity to craft or a print project to produce? Request a quote or start a conversation with our studio.",
+    "ctaButton": "Start a Project",
+    "secondaryCtaButton": "Request a Quote",
+    "secondaryCtaIntent": "quote"
   },
   {
     "slug": "web-development",
     "number": "02",
     "title": "Web Development",
-    "comingSoon": true,
+    "contactServiceValue": "Web Development",
+    "comingSoon": false,
     "heroImage": "/assets/images/web-development.jpeg",
-    "tagline": "Responsive, polished websites built to bring your brand online.",
+    "tagline": "Responsive, polished websites built to turn attention into business enquiries.",
     "summary": "Custom website design and development for businesses that need a clear, responsive, and effective online presence.",
-    "intro": "We design and build responsive websites that help businesses present their brand clearly, reach customers on any device, and turn visits into meaningful inquiries.",
+    "intro": "We design and build responsive websites that help businesses present their brand clearly, earn confidence on every device, and turn visits into meaningful client inquiries.",
     "tags": [
       "Custom Websites",
       "Responsive Design",
@@ -41,17 +58,33 @@
       "Custom website design and development",
       "Mobile-friendly responsive layouts",
       "Landing pages and business websites",
-      "Contact forms and inquiry paths",
-      "Website updates and support"
-    ]
+      "Contact forms and enquiry pathways",
+      "Website updates and ongoing support"
+    ],
+    "whoItIsFor": [
+      "Businesses replacing generic templates with a credible digital flagship",
+      "Service providers who need clear messaging and direct enquiry flows",
+      "Brands launching focused campaigns or new product offerings"
+    ],
+    "approach": [
+      "Structure & Messaging — Organise pages around what buyers need to see to trust and enquire.",
+      "Responsive Design — Craft clean, intentional interfaces across desktop, tablet, and mobile.",
+      "Build & Launch — Deliver fast, accessible pages connected to reliable enquiry channels."
+    ],
+    "ctaHeading": "Let's build a digital experience for your business.",
+    "ctaBody": "Tell us about your website goals, pages, and timeline—we will recommend a clear path forward.",
+    "ctaButton": "Start a Project",
+    "secondaryCtaButton": "Book a Consultation",
+    "secondaryCtaIntent": "consultation"
   },
   {
     "slug": "digital-marketing",
     "number": "03",
     "title": "Digital Marketing",
-    "comingSoon": true,
+    "contactServiceValue": "Digital Marketing",
+    "comingSoon": false,
     "heroImage": "/assets/images/digital-marketing.png",
-    "tagline": "Targeted campaigns designed to reach buyers and generate qualified leads.",
+    "tagline": "Targeted campaigns designed to reach the right audience and generate qualified leads.",
     "summary": "Performance-driven digital advertising, paid campaigns, and marketing strategy focused on brand visibility and lead generation.",
     "intro": "We help businesses across Lagos and beyond reach the right audience at the right moment. From structured paid ad campaigns to conversion-focused marketing strategy, every campaign is built to expand your reach and drive real inquiries.",
     "tags": [
@@ -65,14 +98,30 @@
       "Paid ad campaigns",
       "Brand promotion",
       "Marketing strategy",
-      "Lead generation"
-    ]
+      "Lead generation funnels"
+    ],
+    "whoItIsFor": [
+      "Businesses ready to move beyond inconsistent posting to structured growth",
+      "Brands launching new services, events, or offers that need targeted visibility",
+      "Teams seeking clearer alignment between creative content and customer enquiries"
+    ],
+    "approach": [
+      "Audience & Offer Alignment — Clarify who you want to reach and what action they should take.",
+      "Creative & Campaign Setup — Pair compelling brand visuals with targeted ad placement.",
+      "Review & Refinement — Monitor audience response and sharpen campaign effectiveness."
+    ],
+    "ctaHeading": "Let's help your business reach the right audience.",
+    "ctaBody": "Share your growth objectives and target market so we can map out the right campaign approach.",
+    "ctaButton": "Start a Project",
+    "secondaryCtaButton": "Book a Consultation",
+    "secondaryCtaIntent": "consultation"
   },
   {
     "slug": "drone-photography-videography",
     "number": "04",
     "title": "Drone Photography & Videography",
-    "comingSoon": true,
+    "contactServiceValue": "Drone Photography & Videography",
+    "comingSoon": false,
     "heroImage": "/assets/images/drone.jpeg",
     "tagline": "Cinematic aerial photography and video that showcase every angle.",
     "summary": "High-impact aerial coverage for weddings, corporate events, real estate, construction sites, and brand storytelling.",
@@ -90,6 +139,21 @@
       "Construction progress coverage",
       "Brand and social media content",
       "Panoramic aerial views"
-    ]
+    ],
+    "whoItIsFor": [
+      "Real estate developers and property marketers showcasing scale and surroundings",
+      "Corporate teams and event organisers capturing memorable outdoor moments",
+      "Brands and construction teams needing high-impact visual documentation"
+    ],
+    "approach": [
+      "Shoot Planning — Confirm location, key angles, lighting windows, and visual objectives.",
+      "Aerial Capture — Film crisp, stabilised aerial stills and video sequences.",
+      "Edit & Delivery — Colour-grade and deliver ready-to-publish formats for web and social."
+    ],
+    "ctaHeading": "Let's capture your next project from a different perspective.",
+    "ctaBody": "Share your location, date, and shoot requirements to request a quote or schedule coverage.",
+    "ctaButton": "Request a Quote",
+    "secondaryCtaButton": "Book a Consultation",
+    "secondaryCtaIntent": "consultation"
   }
 ]

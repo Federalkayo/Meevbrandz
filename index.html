@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meevbrandz | Visual Identity &amp; Branding Studio in Lagos</title>
-    <meta name="description" content="Meevbrandz is a design studio crafting logos, brand identities and graphics that drive visibility and growth. See our portfolio, services and pricing." />
+    <title>Meevbrandz | Beyond Creative — Brand Identity, Web &amp; Digital Agency in Lagos</title>
+    <meta name="description" content="Meevbrandz is a creative agency in Lagos combining strategy, design, and technology across brand identity, print production, web development, digital marketing, and drone production." />
     <meta name="author" content="Meevbrandz" />
     <link rel="canonical" href="https://meevbrandz.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -13,17 +13,17 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Meevbrandz" />
     <meta property="og:locale" content="en_NG" />
-    <meta property="og:title" content="Meevbrandz | Visual Identity &amp; Branding" />
-    <meta property="og:description" content="We craft timeless brands through simplicity, precision, and clarity that drive visibility and growth." />
+    <meta property="og:title" content="Meevbrandz | Beyond Creative Agency" />
+    <meta property="og:description" content="We help businesses build distinctive brands, establish their digital presence, and communicate their value through strategic creative solutions." />
     <meta property="og:url" content="https://meevbrandz.com/" />
     <meta property="og:image" content="https://meevbrandz.com/assets/images/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Meevbrandz - Visual Identity and Branding Studio" />
+    <meta property="og:image:alt" content="Meevbrandz - Beyond Creative Agency" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Meevbrandz | Visual Identity &amp; Branding" />
-    <meta name="twitter:description" content="We craft timeless brands through simplicity, precision, and clarity that drive visibility and growth." />
+    <meta name="twitter:title" content="Meevbrandz | Beyond Creative Agency" />
+    <meta name="twitter:description" content="We help businesses build distinctive brands, establish their digital presence, and communicate their value through strategic creative solutions." />
     <meta name="twitter:image" content="https://meevbrandz.com/assets/images/og-image.jpg" />
 
     <script type="application/ld+json">
@@ -33,22 +33,25 @@
       "name": "Meevbrandz",
       "url": "https://meevbrandz.com/",
       "image": "https://meevbrandz.com/assets/images/og-image.jpg",
-      "description": "Design studio for visual identity, logo design and branding.",
+      "description": "Creative agency for brand identity, printing and production, website design and development, digital marketing, and drone photography and videography.",
       "areaServed": "NG",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "8 Unity Avenue",
         "addressLocality": "Lagos",
         "addressCountry": "NG"
       },
       "sameAs": [
         "https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr",
         "https://pin.it/4nW8w15Vr",
-        "https://instagram.com/meevbrandz.initiatives"
+        "https://instagram.com/meevbrandz.initiatives",
+        "https://linkedin.com/in/chike-ibekwe-421043186"
       ]
     }
     </script>
 
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preload" as="image" href="/assets/images/hero-bg-poster.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
           integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
           crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -57,38 +60,76 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Hero text styles */
-        .hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; line-height: 1; margin: 0; font-size: clamp(3rem, 8vw, 6rem); }
-        .hero h1 .highlight { font-weight: 700; color: var(--accent, #000); }
-        @media (max-width: 640px) { .hero h1 br { display: none; } }
+        /* Hero text & background */
+        .hero { position: relative; overflow: hidden; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; color: white; padding-top: 96px; padding-bottom: 4rem; }
+        .hero-content { max-width: 960px; }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+        .hero-eyebrow::before { content: ""; width: 2.25rem; height: 2px; background: #ffffff; }
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; line-height: 1.02; margin: 0 0 1.5rem; font-size: clamp(3rem, 8vw, 6.2rem); letter-spacing: -0.04em; }
+        .hero h1 .highlight { font-weight: 700; color: rgba(255, 255, 255, 0.72) !important; }
+        .hero .hero-sub { font-size: clamp(1.08rem, 2vw, 1.35rem); line-height: 1.65; color: rgba(255, 255, 255, 0.84) !important; max-width: 40rem; margin-bottom: 2.25rem; font-weight: 300; }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+        .hero-capabilities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem 1.75rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.68);
+        }
+        @media (max-width: 640px) {
+            .hero h1 br { display: none; }
+            .hero-actions .btn { width: 100%; text-align: center; }
+        }
 
-        /* VIDEO BACKGROUND */
-        .hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; justify-content: center; color: white; }
         .video-bg { position: absolute; inset: 0; z-index: -2; }
         .video-bg video { width: 100%; height: 100%; object-fit: cover; min-width: 100%; min-height: 100%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-        .video-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 42%, rgba(0,0,0,0.9) 100%); z-index: -1; }
+        .video-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.62) 45%, rgba(0,0,0,0.92) 100%); z-index: -1; }
 
-        /* ==================== SMALLER MARQUEE ==================== */
-        .marquee-container { background: #000; padding: 14px 0; overflow: hidden; white-space: nowrap; position: relative; }
-        .marquee-content { display: inline-block; animation: marquee 18s linear infinite; will-change: transform; }
-        .marquee-item { display: inline-block; color: #fff; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 3rem; opacity: 0.9; }
+        /* ==================== MARQUEE ==================== */
+        .marquee-container { background: #000; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0; overflow: hidden; white-space: nowrap; position: relative; }
+        .marquee-content { display: inline-block; animation: marquee 22s linear infinite; will-change: transform; }
+        .marquee-item { display: inline-block; color: #fff; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 3rem; opacity: 0.85; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         .marquee-container:hover .marquee-content { animation-play-state: paused; }
         @media (max-width: 640px) {
-            .marquee-container { padding: 10px 0; }
-            .marquee-item { font-size: 0.95rem; margin-right: 2rem; }
+            .marquee-container { padding: 11px 0; }
+            .marquee-item { font-size: 0.85rem; margin-right: 2rem; }
+        }
+
+        /* ==================== PHILOSOPHY SPLIT ==================== */
+        .home-philosophy-media { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); aspect-ratio: 4 / 3; }
+        .home-philosophy-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .home-philosophy-copy { display: flex; flex-direction: column; justify-content: center; padding-left: var(--spacing-md); }
+        .home-philosophy-copy p { margin-bottom: 1.35rem; font-size: 1.08rem; line-height: 1.8; color: rgba(255, 255, 255, 0.78) !important; }
+        .home-philosophy-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+        @media (max-width: 900px) {
+            .home-philosophy-copy { padding-left: 0; }
         }
 
         /* ==================== WORKED WITH 2-ROW MARQUEE ==================== */
         .clients-marquee-wrapper { display: flex; flex-direction: column; gap: 1.5rem; overflow: hidden; position: relative; width: 100%; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
         .clients-marquee-row { overflow: hidden; width: 100%; }
         .clients-marquee-track { display: flex; width: max-content; will-change: transform; }
-        .clients-marquee-track--right { animation: clients-scroll-right 28s linear infinite; }
-        .clients-marquee-track--left { animation: clients-scroll-left 28s linear infinite; }
+        .clients-marquee-track--right { animation: clients-scroll-right 30s linear infinite; }
+        .clients-marquee-track--left { animation: clients-scroll-left 30s linear infinite; }
         .clients-marquee-row:hover .clients-marquee-track { animation-play-state: paused; }
         .clients-marquee-group { display: flex; align-items: center; gap: 1.5rem; padding-right: 1.5rem; }
         .client-tile { width: 155px; height: 96px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease; }
-        .client-tile:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+        .client-tile:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.24); }
         .client-tile .client-logo { width: 100%; height: 100%; max-height: 68px; object-fit: contain; opacity: 0.92; }
         .client-tile:hover .client-logo { transform: none; opacity: 1; }
         @keyframes clients-scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
@@ -100,50 +141,28 @@
             .client-tile .client-logo { max-height: 54px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .clients-marquee-track--right, .clients-marquee-track--left { animation: none; }
-            .testimonials-marquee-track { animation: none !important; }
+            .clients-marquee-wrapper { -webkit-mask-image: none; mask-image: none; }
+            .clients-marquee-track { width: 100%; animation: none !important; }
+            .clients-marquee-group--clone { display: none; }
+            .clients-marquee-group { flex-wrap: wrap; justify-content: center; padding-right: 0; }
         }
-
-        /* ==================== TESTIMONIALS MARQUEE ==================== */
-        .testimonials-marquee { overflow: hidden; width: 100%; }
-        .testimonials-marquee-track { display: flex; width: max-content; animation: testimonials-scroll-left 36s linear infinite; }
-        .testimonials-marquee:hover .testimonials-marquee-track,
-        .testimonials-marquee:focus-within .testimonials-marquee-track { animation-play-state: paused; }
-        .testimonials-marquee-group { display: flex; gap: var(--spacing-lg); padding-right: var(--spacing-lg); }
-        .testimonials-marquee-group .testimonial-card { flex: 0 0 clamp(280px, 25vw, 340px); border-radius: 20px; padding: 2rem 1.75rem !important; }
-        .testimonials-marquee-group .testimonial-quote { font-size: 1.1rem !important; line-height: 1.45; margin-bottom: 1.25rem; }
-        @keyframes testimonials-scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        @media (max-width: 600px) { .testimonials-marquee-group .testimonial-card { flex-basis: 82vw; } }
-
-        /* Testimonials alignment fixes */
-        section[aria-labelledby="home-testimonials-title"] { padding-top: var(--spacing-lg); padding-bottom: var(--spacing-xl); }
-        section[aria-labelledby="home-testimonials-title"] > div:first-child { margin-bottom: 3rem !important; }
-        .testimonials-marquee {
-            padding: 14px 0;
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-            mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-        }
-        .testimonials-marquee-group { gap: 1.5rem; padding-right: 1.5rem; }
-        .testimonial-meta { gap: 0.85rem; }
-        .testimonial-meta > div:first-child {
-            width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.85rem; letter-spacing: 0.04em;
-        }
-        .testimonial-meta > div > div:only-child { color: #ffffff !important; font-size: 1rem; }
 
         /* ==================== HOME WORK GRID ==================== */
         .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-lg) var(--spacing-md); max-width: var(--container-width); margin: 0 auto; }
         @media (max-width: 768px) { .work-grid { grid-template-columns: 1fr; gap: var(--spacing-md); } }
         .work-card { display: block; text-decoration: none; color: var(--text-color); }
-        .work-card-media { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background-color: var(--gray-light); }
+        .work-card-media { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background-color: var(--gray-light); border: 1px solid rgba(255, 255, 255, 0.08); }
         .work-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: var(--transition); }
-        .work-card:hover .work-card-media img { transform: scale(1.04); }
+        .work-card:hover .work-card-media img,
+        .work-card:focus-visible .work-card-media img { transform: scale(1.04); }
         .work-card-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-main); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-color); opacity: 0.45; }
         .work-card-body { padding-top: var(--spacing-sm); }
-        .work-card-cats { font-family: var(--font-main); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-color); opacity: 0.6; margin-bottom: var(--spacing-xs); }
+        .work-card-cats { font-family: var(--font-main); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-color); opacity: 0.62; margin-bottom: var(--spacing-xs); }
         .work-card-title { font-family: var(--font-main); font-size: 1.45rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--text-color); margin-bottom: var(--spacing-xs); }
-        .work-card-desc { font-family: var(--font-main); font-size: 0.95rem; font-weight: 400; line-height: 1.6; color: var(--text-color); opacity: 0.72; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+        .work-card-desc { font-family: var(--font-main); font-size: 0.95rem; font-weight: 400; line-height: 1.65; color: var(--text-color); opacity: 0.72; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 0.85rem; }
+        .work-card-cta { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.72; transition: opacity 0.25s ease, gap 0.25s var(--ease-out-expo); }
+        .work-card:hover .work-card-cta,
+        .work-card:focus-visible .work-card-cta { opacity: 1; gap: 0.75rem; }
         .work-state { grid-column: 1 / -1; text-align: center; padding: var(--spacing-lg) var(--spacing-sm); font-family: var(--font-main); font-size: 1.15rem; color: var(--text-color); opacity: 0.65; }
     </style>
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48.png">
@@ -151,228 +170,438 @@
     <link rel="apple-touch-icon" href="/assets/images/favicon-192.png">
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
     <div class="noise-overlay"></div>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main">
         <div class="container nav-container">
             <a href="/" class="logo">
-                <img src="assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
+                <img src="/assets/images/logo.avif" alt="Meevbrandz logo" class="logo-img" width="1080" height="1080">
                 <span class="logo-text">Meevbrandz</span>
             </a>
-            <div class="mobile-menu-btn" aria-expanded="false">☰</div>
+            <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
             <div class="nav-links">
-                <a href="/" class="active">Home</a>
-                <a href="about.html">About</a>
+                <a href="/" class="active" aria-current="page">Home</a>
+                <a href="/about.html">About</a>
                 <a href="/work">Work</a>
                 <a href="/gallery.html">Gallery</a>
-                <a href="services.html">Services</a>
-                <a href="contact.html">Contact</a>
+                <a href="/services.html">Services</a>
+                <a href="/contact.html">Contact</a>
             </div>
         </div>
     </nav>
 
-    <section class="hero">
-        <div class="video-bg">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-bg-poster.jpg" aria-hidden="true">
-                <source src="assets/videos/hero-bg.mp4" type="video/mp4">
-                Your browser does not support HTML5 video.
-            </video>
-        </div>
-        <div class="video-overlay"></div>
-
-        <div class="container hero-content">
-            <h1 class="reveal-up">
-                Beyond  <span class="highlight">Creative</span>
-            </h1>
-            <p class="reveal-up delay-1">
-                We bring brands to life through strategic creativity, compelling visuals, and digital solutions that drive visibility, connection, and growth.
-            </p>
-            <div class="reveal-up delay-2">
-                <a href="/work" class="btn">Completed Projects</a>
-                <a href="contact.html" class="btn btn-outline" style="margin-left: 1rem;">Get in Touch</a>
+    <main id="main">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="video-bg">
+                <video autoplay muted loop playsinline preload="metadata" poster="/assets/images/hero-bg-poster.jpg" aria-hidden="true">
+                    <source src="/assets/videos/hero-bg.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                </video>
             </div>
-        </div>
-    </section>
+            <div class="video-overlay"></div>
 
-    <div class="marquee-container">
-        <div class="marquee-content">
-            <span class="marquee-item">Brand Design &amp; Printing • Web Development • Digital Marketing • Drone Photography &amp; Videography • </span>
-            <span class="marquee-item">Brand Design &amp; Printing • Web Development • Digital Marketing • Drone Photography &amp; Videography • </span>
-        </div>
-    </div>
-
-    <section class="section container">
-        <div class="grid grid-2">
-            <div class="reveal-up">
-                <div class="gallery-item" style="height:600px;overflow:hidden;">
-                    <img src="assets/images/meev-opt.jpeg" alt="Meevbrandz creative studio workspace" loading="lazy" decoding="async"
-                         width="1400" height="933" style="width:100%;height:100%;object-fit:cover;">
-                </div>
-            </div>
-            <div style="display:flex;flex-direction:column;justify-content:center;padding-left:var(--spacing-md);">
-                <h2 class="reveal-up">Less is More.</h2>
-                <p class="reveal-up delay-1" style="margin-bottom:2rem;font-size:1.2rem;color:var(--gray-dark);">
-                    We believe in the power of subtraction. By removing the unnecessary, we reveal the essential.
+            <div class="container hero-content">
+                <p class="hero-eyebrow reveal-up">Meevbrandz &mdash; Lagos Creative Agency</p>
+                <h1 class="reveal-up delay-1">
+                    Beyond <span class="highlight">Creative.</span>
+                </h1>
+                <p class="hero-sub reveal-up delay-2">
+                    We don&rsquo;t just create designs. We partner with businesses to build distinctive brands, establish their digital presence, and communicate real value through strategy, craft, and technology.
                 </p>
-                <div class="reveal-up delay-2">
-                    <a href="about.html" class="btn btn-outline">Read Our Story</a>
+                <div class="hero-actions reveal-up delay-2">
+                    <a href="/contact.html" class="btn btn-solid">Start a Project</a>
+                    <a href="/services.html" class="btn btn-outline">Explore Our Services</a>
+                </div>
+                <div class="hero-capabilities reveal-up delay-3" aria-label="Core capabilities">
+                    <span>Brand Identity &amp; Printing</span>
+                    <span>Website Design &amp; Development</span>
+                    <span>Digital Marketing</span>
+                    <span>Drone Photography &amp; Videography</span>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="section" style="background:var(--gray-light);">
-        <div class="container">
-            <h2 class="reveal-up" style="text-align:center;margin-bottom:var(--spacing-lg);">Completed Projects</h2>
-            <div class="work-grid" id="home-work-grid">
-                <p class="work-state">Loading projects...</p>
-            </div>
-
-            <div style="text-align:center;margin-top:var(--spacing-md);margin-bottom:4rem;" class="reveal-up">
-                <a href="/work" class="btn">View All Work</a>
+        <div class="marquee-container" aria-hidden="true">
+            <div class="marquee-content">
+                <span class="marquee-item">Brand Identity &amp; Printing • Web Design &amp; Development • Digital Marketing • Drone Photography &amp; Videography • </span>
+                <span class="marquee-item">Brand Identity &amp; Printing • Web Design &amp; Development • Digital Marketing • Drone Photography &amp; Videography • </span>
             </div>
         </div>
-    </section>
 
-    <section class="section clients-section" style="padding-top:0;">
-        <div class="container">
-            <h2 class="reveal-up" style="text-align:center;margin-bottom:3rem;">
-                Worked With
-            </h2>
-
-            <div class="clients-marquee-wrapper">
-                <!-- Row 1: Moving Right -->
-                <div class="clients-marquee-row">
-                    <div class="clients-marquee-track clients-marquee-track--right">
-                        <div class="clients-marquee-group">
-                            <div class="client-tile"><img src="assets/images/clients/client1.avif" alt="Meevbrandz client logo 1" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client2.avif" alt="Meevbrandz client logo 2" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client3.avif" alt="Meevbrandz client logo 3" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client4.avif" alt="Meevbrandz client logo 4" class="client-logo" loading="lazy" width="500" height="500"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client5.avif" alt="Meevbrandz client logo 5" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client6.avif" alt="Meevbrandz client logo 6" class="client-logo" loading="lazy" width="1600" height="1600"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client7.avif" alt="Meevbrandz client logo 7" class="client-logo" loading="lazy" width="1600" height="1600"></div>
-                        </div>
-                        <div class="clients-marquee-group" aria-hidden="true">
-                            <div class="client-tile"><img src="assets/images/clients/client1.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client2.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client3.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client4.avif" alt="" class="client-logo" loading="lazy" width="500" height="500"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client5.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client6.avif" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client7.avif" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
-                        </div>
+        <!-- WHO WE ARE / PHILOSOPHY -->
+        <section class="section container" aria-labelledby="home-about-title">
+            <div class="grid grid-2">
+                <div class="reveal-up">
+                    <div class="home-philosophy-media">
+                        <img src="/assets/images/meev-opt.jpeg" alt="Meevbrandz creative studio workspace in Lagos" loading="lazy" decoding="async" width="1400" height="933">
                     </div>
                 </div>
-
-                <!-- Row 2: Moving Left -->
-                <div class="clients-marquee-row">
-                    <div class="clients-marquee-track clients-marquee-track--left">
-                        <div class="clients-marquee-group">
-                            <div class="client-tile"><img src="assets/images/clients/client8.avif" alt="Meevbrandz client logo 8" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client9.jpeg" alt="Meevbrandz client logo 9" class="client-logo" loading="lazy" width="954" height="1600"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client10.jpeg" alt="Meevbrandz client logo 10" class="client-logo" loading="lazy" width="1600" height="1600"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client11.jpeg" alt="Meevbrandz client logo 11" class="client-logo" loading="lazy" width="194" height="98"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client12.jpeg" alt="Meevbrandz client logo 12" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client13.jpeg" alt="Meevbrandz client logo 13" class="client-logo" loading="lazy" width="1080" height="1350"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client14.jpeg" alt="Meevbrandz client logo 14" class="client-logo" loading="lazy" width="286" height="154"></div>
-                        </div>
-                        <div class="clients-marquee-group" aria-hidden="true">
-                            <div class="client-tile"><img src="assets/images/clients/client8.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client9.jpeg" alt="" class="client-logo" loading="lazy" width="954" height="1600"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client10.jpeg" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client11.jpeg" alt="" class="client-logo" loading="lazy" width="194" height="98"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client12.jpeg" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client13.jpeg" alt="" class="client-logo" loading="lazy" width="1080" height="1350"></div>
-                            <div class="client-tile"><img src="assets/images/clients/client14.jpeg" alt="" class="client-logo" loading="lazy" width="286" height="154"></div>
-                        </div>
+                <div class="home-philosophy-copy">
+                    <p class="eyebrow-kicker reveal-up">Who We Are</p>
+                    <h2 id="home-about-title" class="reveal-up delay-1">Less is More.<br>Strategy First.</h2>
+                    <p class="reveal-up delay-2">
+                        We believe in the power of subtraction. By stripping away what is unnecessary, we reveal what makes your business unmistakable.
+                    </p>
+                    <p class="reveal-up delay-2">
+                        Serving growing startups and established organisations from our Lagos studio, we unite brand strategy, visual design, print production, web engineering, and digital campaigns under one roof.
+                    </p>
+                    <div class="home-philosophy-actions reveal-up delay-3">
+                        <a href="/about.html" class="btn btn-outline">About Meevbrandz</a>
+                        <a href="/work" class="btn btn-outline">View Selected Work</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="section container" aria-labelledby="home-testimonials-title">
-        <div style="text-align:center;margin-bottom:var(--spacing-lg);">
-            <h2 class="reveal-up" id="home-testimonials-title">Client Testimonials</h2>
-            <p class="reveal-up delay-1">What clients say about our services.</p>
-        </div>
-        <div class="testimonials-marquee">
-          <div class="testimonials-marquee-track">
-            <div class="testimonials-marquee-group">
-            <article class="testimonial-card">
+        <!-- CORE SERVICES OVERVIEW -->
+        <section class="section container" style="padding-top: 0;" aria-labelledby="home-services-title">
+            <div class="section-header-split">
                 <div>
-                    <p class="purpose-kicker">Brand Design &amp; Printing</p>
-                    <div class="testimonial-quote">“Meevbrandz completely transformed our visual identity. Their minimalist approach was exactly what we needed to stand out in a crowded market.”</div>
+                    <p class="eyebrow-kicker reveal-up">What We Do</p>
+                    <h2 id="home-services-title" class="reveal-up delay-1">Integrated Creative<br>Capabilities.</h2>
                 </div>
-                <div class="testimonial-meta"><div aria-hidden="true">SA</div><div><div>Sarah Adeyemi</div></div></div>
-            </article>
-            <article class="testimonial-card">
-                <div>
-                    <p class="purpose-kicker">Web Development</p>
-                    <div class="testimonial-quote">“The attention to detail is unmatched. Every pixel feels intentional. They didn't just make it look good, they made it work.”</div>
-                </div>
-                <div class="testimonial-meta"><div aria-hidden="true">JA</div><div><div>Joseph Adebayo</div></div></div>
-            </article>
-            <article class="testimonial-card">
-                <div>
-                    <p class="purpose-kicker">Digital Marketing</p>
-                    <div class="testimonial-quote">“A masterclass in simplicity. Our rebranding campaign saw a 40% increase in engagement thanks to their work.”</div>
-                </div>
-                <div class="testimonial-meta"><div aria-hidden="true">CE</div><div><div>Chidi Emmanuel</div></div></div>
-            </article>
-            <article class="testimonial-card">
-                <div>
-                    <p class="purpose-kicker">Drone Photography &amp; Videography</p>
-                    <div class="testimonial-quote">“Professional, timely, and incredibly talented. The best design experience we've had in years. They truly understand the essence of luxury.”</div>
-                </div>
-                <div class="testimonial-meta"><div aria-hidden="true">MA</div><div><div>Mark Akindayo</div></div></div>
-            </article>
+                <p class="section-header-sub reveal-up delay-2">
+                    One strategic partner across identity, print, web, digital growth, and aerial media—so every touchpoint speaks the same language.
+                </p>
             </div>
-            <div class="testimonials-marquee-group" aria-hidden="true">
-            <article class="testimonial-card">
-                <div><p class="purpose-kicker">Brand Design &amp; Printing</p><div class="testimonial-quote">“Meevbrandz completely transformed our visual identity. Their minimalist approach was exactly what we needed to stand out in a crowded market.”</div></div>
-                <div class="testimonial-meta"><div>SA</div><div><div>Sarah Adeyemi</div></div></div>
-            </article>
-            <article class="testimonial-card">
-                <div><p class="purpose-kicker">Web Development</p><div class="testimonial-quote">“The attention to detail is unmatched. Every pixel feels intentional. They didn't just make it look good, they made it work.”</div></div>
-                <div class="testimonial-meta"><div>JA</div><div><div>Joseph Adebayo</div></div></div>
-            </article>
-            <article class="testimonial-card">
-                <div><p class="purpose-kicker">Digital Marketing</p><div class="testimonial-quote">“A masterclass in simplicity. Our rebranding campaign saw a 40% increase in engagement thanks to their work.”</div></div>
-                <div class="testimonial-meta"><div>CE</div><div><div>Chidi Emmanuel</div></div></div>
-            </article>
-            <article class="testimonial-card">
-                <div><p class="purpose-kicker">Drone Photography &amp; Videography</p><div class="testimonial-quote">“Professional, timely, and incredibly talented. The best design experience we've had in years. They truly understand the essence of luxury.”</div></div>
-                <div class="testimonial-meta"><div>MA</div><div><div>Mark Akindayo</div></div></div>
-            </article>
-            </div>
-          </div>
-        </div>
-    </section>
 
-    <footer style="background:#1a1a1a;padding:60px 0 40px;">
-        <div class="container" style="max-width:1200px;margin:0 auto;padding:0 20px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;margin-bottom:3rem;">
-                <a href="/" class="logo" style="color:white;font-size:1.8rem;font-weight:600;text-decoration:none;">Meevbrandz</a>
-                <div style="display:flex;gap:2rem;">
-                    <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" style="color:white;font-size:1.5rem;opacity:0.8;transition:opacity .2s;">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-pinterest-p"></i>
-                    </a>
-                    <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:white;font-size:1.5rem;opacity:0.8;">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
+            <div class="home-services-grid">
+                <a href="/service/brand-design-printing.html" class="home-service-card reveal-up">
+                    <img src="/assets/images/brand-design.jpeg" alt="" class="service-card-bg" loading="lazy" decoding="async" aria-hidden="true">
+                    <div class="service-card-overlay" aria-hidden="true"></div>
+                    <div class="service-card-content">
+                        <div class="home-service-top">
+                            <span class="home-service-num">01</span>
+                            <span class="home-service-arrow" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                        <h3>Brand Identity &amp; Printing</h3>
+                        <p>Distinctive logos, cohesive visual identity systems, and press-ready corporate print collateral built for consistency across digital and physical spaces.</p>
+                        <div class="home-service-tags">
+                            <span>Brand Identity</span>
+                            <span>Flyers &amp; Brochures</span>
+                            <span>Large-Format Print</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="/service/web-development.html" class="home-service-card reveal-up delay-1">
+                    <img src="/assets/images/web-development.jpeg" alt="" class="service-card-bg" loading="lazy" decoding="async" aria-hidden="true">
+                    <div class="service-card-overlay" aria-hidden="true"></div>
+                    <div class="service-card-content">
+                        <div class="home-service-top">
+                            <span class="home-service-num">02</span>
+                            <span class="home-service-arrow" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                        <h3>Website Design &amp; Development</h3>
+                        <p>Custom, mobile-responsive websites structured to communicate your value clearly, build buyer confidence, and convert visitors into enquiries.</p>
+                        <div class="home-service-tags">
+                            <span>Custom Websites</span>
+                            <span>Responsive UI</span>
+                            <span>Landing Pages</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="/service/digital-marketing.html" class="home-service-card reveal-up">
+                    <img src="/assets/images/digital-marketing.png" alt="" class="service-card-bg" loading="lazy" decoding="async" aria-hidden="true">
+                    <div class="service-card-overlay" aria-hidden="true"></div>
+                    <div class="service-card-content">
+                        <div class="home-service-top">
+                            <span class="home-service-num">03</span>
+                            <span class="home-service-arrow" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                        <h3>Digital Marketing</h3>
+                        <p>Targeted paid campaigns, brand promotion, and audience strategy engineered to put your business in front of the right customers.</p>
+                        <div class="home-service-tags">
+                            <span>Paid Ads</span>
+                            <span>Strategy</span>
+                            <span>Lead Generation</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="/service/drone-photography-videography.html" class="home-service-card reveal-up delay-1">
+                    <img src="/assets/images/drone.jpeg" alt="" class="service-card-bg" loading="lazy" decoding="async" aria-hidden="true">
+                    <div class="service-card-overlay" aria-hidden="true"></div>
+                    <div class="service-card-content">
+                        <div class="home-service-top">
+                            <span class="home-service-num">04</span>
+                            <span class="home-service-arrow" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                        <h3>Drone Photography &amp; Videography</h3>
+                        <p>High-resolution aerial coverage for real estate, construction sites, corporate events, weddings, and brand storytelling from a cinematic perspective.</p>
+                        <div class="home-service-tags">
+                            <span>Real Estate</span>
+                            <span>Corporate Events</span>
+                            <span>Aerial Production</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- WHY MEEVBRANDZ -->
+        <section class="section diff-section" aria-labelledby="home-why-title">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <p class="eyebrow-kicker reveal-up">Why Meevbrandz</p>
+                        <h2 id="home-why-title" class="reveal-up delay-1">A Strategic Partner,<br>Not Just a Vendor.</h2>
+                    </div>
+                    <p class="section-header-sub reveal-up delay-2">
+                        Great design should solve real business problems. Here is how we ensure every project delivers lasting clarity and commercial value.
+                    </p>
+                </div>
+
+                <div class="diff-grid">
+                    <article class="diff-card reveal-up">
+                        <span class="diff-num">01</span>
+                        <h3>Strategic Creativity</h3>
+                        <p>We begin with your business objectives, target customers, and market positioning before creating a single visual or layout.</p>
+                    </article>
+                    <article class="diff-card reveal-up delay-1">
+                        <span class="diff-num">02</span>
+                        <h3>Integrated Capabilities</h3>
+                        <p>Branding, print production, web development, digital marketing, and aerial media work together under one cohesive creative partner.</p>
+                    </article>
+                    <article class="diff-card reveal-up delay-2">
+                        <span class="diff-num">03</span>
+                        <h3>Attention to Detail</h3>
+                        <p>Thoughtful execution across every deliverable—from typography hierarchy and colour precision to finished print stocks and responsive code.</p>
+                    </article>
+                    <article class="diff-card reveal-up delay-3">
+                        <span class="diff-num">04</span>
+                        <h3>Business-Focused Thinking</h3>
+                        <p>Every creative choice is designed to strengthen credibility, communicate value clearly, and make it easier for clients to choose you.</p>
+                    </article>
                 </div>
             </div>
-            <p style="text-align:center;opacity:0.5;font-size:0.875rem;color:white;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;">
-                © 2026 Meevbrandz. All Rights Reserved.
-            </p>
+        </section>
+
+        <!-- COMPLETED PROJECTS -->
+        <section class="section" style="background:var(--gray-light);" aria-labelledby="home-projects-title">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <p class="eyebrow-kicker reveal-up">Selected Work</p>
+                        <h2 id="home-projects-title" class="reveal-up delay-1">Completed Projects</h2>
+                    </div>
+                    <p class="section-header-sub reveal-up delay-2">
+                        A curated selection of brand identities, design systems, and client projects delivered by our studio.
+                    </p>
+                </div>
+
+                <div class="work-grid" id="home-work-grid">
+                    <p class="work-state">Loading projects...</p>
+                </div>
+
+                <div style="text-align:center;margin-top:var(--spacing-lg);" class="reveal-up">
+                    <a href="/work" class="btn">Explore All Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENT RELATIONSHIPS -->
+        <section class="section clients-section" style="padding-top:var(--spacing-lg);" aria-labelledby="home-clients-title">
+            <div class="container">
+                <div style="text-align:center;max-width:40rem;margin:0 auto 3rem;">
+                    <p class="eyebrow-kicker reveal-up" style="justify-content:center;">Client Relationships</p>
+                    <h2 id="home-clients-title" class="reveal-up delay-1" style="margin-bottom:0.85rem;">Brands We&rsquo;ve Worked With</h2>
+                    <p class="reveal-up delay-2" style="color:rgba(255,255,255,0.68);font-size:1rem;">Trusted by growing ventures, organisations, and businesses across industries.</p>
+                </div>
+
+                <div class="clients-marquee-wrapper">
+                    <!-- Row 1: Moving Right -->
+                    <div class="clients-marquee-row">
+                        <div class="clients-marquee-track clients-marquee-track--right">
+                            <div class="clients-marquee-group">
+                                <div class="client-tile"><img src="/assets/images/clients/client1.avif" alt="Client partner brand 1" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client2.avif" alt="Client partner brand 2" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client3.avif" alt="Client partner brand 3" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client4.avif" alt="Client partner brand 4" class="client-logo" loading="lazy" width="500" height="500"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client5.avif" alt="Client partner brand 5" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client6.avif" alt="Client partner brand 6" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client7.avif" alt="Client partner brand 7" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                            </div>
+                            <div class="clients-marquee-group clients-marquee-group--clone" aria-hidden="true">
+                                <div class="client-tile"><img src="/assets/images/clients/client1.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client2.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client3.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client4.avif" alt="" class="client-logo" loading="lazy" width="500" height="500"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client5.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client6.avif" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client7.avif" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Moving Left -->
+                    <div class="clients-marquee-row">
+                        <div class="clients-marquee-track clients-marquee-track--left">
+                            <div class="clients-marquee-group">
+                                <div class="client-tile"><img src="/assets/images/clients/client8.avif" alt="Client partner brand 8" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client9.jpeg" alt="Client partner brand 9" class="client-logo" loading="lazy" width="954" height="1600"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client10.jpeg" alt="Client partner brand 10" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client11.jpeg" alt="Client partner brand 11" class="client-logo" loading="lazy" width="194" height="98"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client12.jpeg" alt="Client partner brand 12" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client13.jpeg" alt="Client partner brand 13" class="client-logo" loading="lazy" width="1080" height="1350"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client14.jpeg" alt="Client partner brand 14" class="client-logo" loading="lazy" width="286" height="154"></div>
+                            </div>
+                            <div class="clients-marquee-group clients-marquee-group--clone" aria-hidden="true">
+                                <div class="client-tile"><img src="/assets/images/clients/client8.avif" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client9.jpeg" alt="" class="client-logo" loading="lazy" width="954" height="1600"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client10.jpeg" alt="" class="client-logo" loading="lazy" width="1600" height="1600"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client11.jpeg" alt="" class="client-logo" loading="lazy" width="194" height="98"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client12.jpeg" alt="" class="client-logo" loading="lazy" width="1080" height="1080"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client13.jpeg" alt="" class="client-logo" loading="lazy" width="1080" height="1350"></div>
+                                <div class="client-tile"><img src="/assets/images/clients/client14.jpeg" alt="" class="client-logo" loading="lazy" width="286" height="154"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENT TESTIMONIALS (Static Editorial Grid — Zero Duplicates) -->
+        <section class="section container" aria-labelledby="home-testimonials-title">
+            <div class="section-header-split">
+                <div>
+                    <p class="eyebrow-kicker reveal-up">Client Feedback</p>
+                    <h2 class="reveal-up delay-1" id="home-testimonials-title">What Clients Say</h2>
+                </div>
+                <p class="section-header-sub reveal-up delay-2">
+                    Words from businesses and partners who have trusted Meevbrandz with their brand presence.
+                </p>
+            </div>
+
+            <div class="testimonials-editorial-grid">
+                <figure class="testimonial-editorial-card reveal-up">
+                    <div>
+                        <p class="testimonial-service-tag">Brand Design &amp; Identity</p>
+                        <blockquote class="testimonial-editorial-quote">
+                            &ldquo;Meevbrandz completely transformed our visual identity. Their minimalist approach was exactly what we needed to stand out in a crowded market.&rdquo;
+                        </blockquote>
+                    </div>
+                    <figcaption class="testimonial-author">
+                        <div class="testimonial-initials" aria-hidden="true">SA</div>
+                        <div class="testimonial-author-name">Sarah Adeyemi</div>
+                    </figcaption>
+                </figure>
+
+                <figure class="testimonial-editorial-card reveal-up delay-1">
+                    <div>
+                        <p class="testimonial-service-tag">Website Design &amp; Development</p>
+                        <blockquote class="testimonial-editorial-quote">
+                            &ldquo;The attention to detail is unmatched. Every pixel feels intentional. They didn&rsquo;t just make it look good, they made it work.&rdquo;
+                        </blockquote>
+                    </div>
+                    <figcaption class="testimonial-author">
+                        <div class="testimonial-initials" aria-hidden="true">JA</div>
+                        <div class="testimonial-author-name">Joseph Adebayo</div>
+                    </figcaption>
+                </figure>
+
+                <figure class="testimonial-editorial-card reveal-up">
+                    <div>
+                        <p class="testimonial-service-tag">Brand Strategy &amp; Digital Marketing</p>
+                        <blockquote class="testimonial-editorial-quote">
+                            &ldquo;A masterclass in simplicity. Our rebranding campaign saw a 40% increase in engagement thanks to their work.&rdquo;
+                        </blockquote>
+                    </div>
+                    <figcaption class="testimonial-author">
+                        <div class="testimonial-initials" aria-hidden="true">CE</div>
+                        <div class="testimonial-author-name">Chidi Emmanuel</div>
+                    </figcaption>
+                </figure>
+
+                <figure class="testimonial-editorial-card reveal-up delay-1">
+                    <div>
+                        <p class="testimonial-service-tag">Creative Direction &amp; Brand Design</p>
+                        <blockquote class="testimonial-editorial-quote">
+                            &ldquo;Professional, timely, and incredibly talented. The best design experience we&rsquo;ve had in years. They truly understand the essence of luxury.&rdquo;
+                        </blockquote>
+                    </div>
+                    <figcaption class="testimonial-author">
+                        <div class="testimonial-initials" aria-hidden="true">MA</div>
+                        <div class="testimonial-author-name">Mark Akindayo</div>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- CONVERSION CTA BAND -->
+        <section class="cta-band" aria-labelledby="home-cta-title">
+            <div class="container cta-band-inner">
+                <div class="cta-band-copy">
+                    <p class="eyebrow-kicker reveal-up">Start a Conversation</p>
+                    <h2 id="home-cta-title" class="reveal-up delay-1">Ready to build a brand people remember?</h2>
+                    <p class="reveal-up delay-2">
+                        Tell us what you are building—whether it is a new brand identity, print production, website launch, campaign, or aerial shoot. We will reply with clear next steps.
+                    </p>
+                </div>
+                <div class="cta-band-actions reveal-up delay-2">
+                    <a href="/contact.html" class="btn btn-solid">Start a Project</a>
+                    <a href="/contact.html?intent=consultation" class="btn btn-outline">Book a Consultation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="logo" style="font-size:1.6rem;">Meevbrandz</a>
+                    <p class="footer-brand-desc">
+                        Beyond Creative. A Lagos creative agency building distinctive brands, digital experiences, campaigns, and visual production for growing businesses.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://instagram.com/meevbrandz.initiatives" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1HTzjygBMX/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com/in/chike-ibekwe-421043186" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://pin.it/4nW8w15Vr" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Agency</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about.html">About Meevbrandz</a></li>
+                        <li><a href="/work">Selected Work</a></li>
+                        <li><a href="/gallery.html">Visual Gallery</a></li>
+                        <li><a href="/videos.html">Motion &amp; Video</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="/service/brand-design-printing.html">Brand Design &amp; Printing</a></li>
+                        <li><a href="/service/web-development.html">Web Development</a></li>
+                        <li><a href="/service/digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="/service/drone-photography-videography.html">Drone Photography &amp; Video</a></li>
+                        <li><a href="/services.html">All Services</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Studio &amp; Enquiries</h3>
+                    <ul class="footer-links">
+                        <li class="footer-contact-item">8 Unity Avenue, Lagos, Nigeria</li>
+                        <li><a href="mailto:Mevibrandz@gmail.com">Mevibrandz@gmail.com</a></li>
+                        <li><a href="https://wa.me/2347063363052" target="_blank" rel="noopener">WhatsApp: +234 706 336 3052</a></li>
+                    </ul>
+                    <a href="/contact.html" class="footer-cta-link">Start a Project <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Meevbrandz Initiatives. All Rights Reserved.</p>
+                <p>Lagos, Nigeria</p>
+            </div>
         </div>
     </footer>
 
@@ -428,6 +657,7 @@
                         const img = document.createElement('img');
                         img.src = sb.storage.from('portfolio_media').getPublicUrl(project.cover_image).data.publicUrl;
                         img.loading = 'lazy';
+                        img.decoding = 'async';
                         img.alt = (project.title || 'Project') + ' — Meevbrandz';
                         media.appendChild(img);
                     } else {
@@ -462,6 +692,11 @@
                         body.appendChild(descEl);
                     }
 
+                    const ctaEl = document.createElement('span');
+                    ctaEl.className = 'work-card-cta';
+                    ctaEl.innerHTML = 'View Case Study <span aria-hidden="true">&rarr;</span>';
+                    body.appendChild(ctaEl);
+
                     card.appendChild(media);
                     card.appendChild(body);
                     grid.appendChild(card);
@@ -471,7 +706,7 @@
             }
         })();
     </script>
-    <script defer src="js/main.js"></script>
+    <script defer src="/js/main.js"></script>
     <script src="/js/services-menu.js" defer></script>
     <script src="/js/contact-badge.js" defer></script>
 </body>
