@@ -2475,3 +2475,140 @@ footer a[aria-label]:hover {
         transform: none;
     }
 }
+/* ============================================= */
+/* 11. NEWSLETTER SUBSCRIBE SECTION (above footer) */
+/* Appended to css/styles.css                      */
+/* ============================================= */
+.newsletter-section {
+    background: #060606;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+    text-align: left;
+}
+.newsletter-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+}
+.newsletter-copy h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.08;
+}
+.newsletter-lede {
+    margin: 0;
+    max-width: 30rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+.nl-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.25rem;
+}
+.nl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+.nl-field label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.78);
+}
+.nl-optional {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+}
+.nl-field input {
+    width: 100%;
+    padding: 0.85rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0;
+    color: #ffffff;
+    font-family: var(--font-main);
+    font-size: 1.05rem;
+    transition: border-color 0.25s ease;
+}
+.nl-field input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+.nl-field input:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+.nl-field input:focus {
+    outline: none;
+    border-bottom-color: #ffffff;
+}
+.nl-field input:focus-visible {
+    outline: none;
+}
+.nl-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.nl-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+.nl-consent input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 0.15rem;
+    accent-color: #ffffff;
+    cursor: pointer;
+}
+.nl-submit {
+    align-self: flex-start;
+    min-width: 12rem;
+    text-align: center;
+}
+.nl-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.nl-message {
+    min-height: 1.5rem;
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+.nl-message.is-success {
+    color: #9ee6b8 !important;
+}
+.nl-message.is-error {
+    color: #ff9b9b !important;
+}
+@media (max-width: 900px) {
+    .newsletter-inner {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .nl-row {
+        grid-template-columns: 1fr;
+    }
+    .nl-submit {
+        align-self: stretch;
+    }
+}

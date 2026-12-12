@@ -332,6 +332,7 @@ ${othersHtml}
     <script src="/js/main.js"></script>
     <script src="/js/services-menu.js" defer></script>
     <script src="/js/contact-badge.js" defer></script>
+    <script src="/js/newsletter.js" defer></script>
 </body>
 </html>
 `;

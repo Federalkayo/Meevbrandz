@@ -1155,6 +1155,7 @@
             .topbar-crumb { display: none; }
         }
     </style>
+    <link rel="stylesheet" href="css/newsletter-admin.css">
 </head>
 <body>
 
@@ -1190,6 +1191,9 @@
         <nav class="sidebar-nav">
             <a href="#media" class="active" data-section="media"><i class="fas fa-images"></i> Media Library</a>
             <a href="#projects" data-section="projects"><i class="fas fa-briefcase"></i> Projects</a>
+
+            <div class="sidebar-group-label">Marketing</div>
+            <a href="#subscribers" data-section="subscribers"><i class="fas fa-envelope-open-text"></i> Subscribers</a>
 
             <div class="sidebar-group-label">Insights &amp; Config</div>
             <a href="analytics.html" data-section="analytics"><i class="fas fa-chart-line"></i> Analytics</a>
@@ -1438,7 +1442,7 @@
             document.body.classList.add('logged-in');
             updateDate();
             const initialHash = window.location.hash.replace('#', '');
-            if (['media', 'projects', 'analytics', 'settings', 'pricing'].includes(initialHash)) {
+            if (['media', 'projects', 'subscribers', 'analytics', 'settings', 'pricing'].includes(initialHash)) {
                 switchAdminSection(initialHash, false);
             }
             loadMedia();
@@ -1500,6 +1504,12 @@
             pricing: { src: 'pricing-editor.html?embed=1', label: 'Pricing Editor', liveHref: '/pricing.html', liveLabel: 'View Live Pricing' }
         };
 
+        const PANEL_META = {
+            media:       { heading: 'Media Management',       subtitle: 'Upload, preview, and manage all your portfolio images & videos', crumb: 'Media Library' },
+            projects:    { heading: 'Projects Management',    subtitle: 'Create, reorder, and publish case study projects for your Work page', crumb: 'Projects' },
+            subscribers: { heading: 'Newsletter Subscribers', subtitle: 'Manage your audience, consent and subscription status', crumb: 'Subscribers' }
+        };
+
         function switchAdminSection(section, updateHash = true) {
             const adminFrame = document.getElementById('admin-frame');
             const liveLink = document.getElementById('topbar-live-link');
@@ -1516,24 +1526,22 @@
                 liveLink.href = cfg.liveHref;
                 liveLabel.textContent = cfg.liveLabel;
             } else {
-                const isProjects = section === 'projects';
+                const key = PANEL_META[section] ? section : 'media';
+                const meta = PANEL_META[key];
                 document.body.classList.remove('frame-mode');
                 adminFrame.hidden = true;
 
-                document.getElementById('media-section').hidden = isProjects;
-                document.getElementById('projects-section').hidden = !isProjects;
+                document.querySelectorAll('.admin-panel').forEach(p => { p.hidden = p.id !== key + '-section'; });
+                document.querySelector('.admin-section-tabs').style.display =
+                    (key === 'media' || key === 'projects') ? '' : 'none';
 
-                document.getElementById('dashboard-heading').textContent = isProjects
-                    ? 'Projects Management'
-                    : 'Media Management';
-                document.getElementById('dashboard-subtitle').textContent = isProjects
-                    ? 'Create, reorder, and publish case study projects for your Work page'
-                    : 'Upload, preview, and manage all your portfolio images & videos';
-                document.getElementById('topbar-section-label').textContent = isProjects
-                    ? 'Projects'
-                    : 'Media Library';
+                document.getElementById('dashboard-heading').textContent = meta.heading;
+                document.getElementById('dashboard-subtitle').textContent = meta.subtitle;
+                document.getElementById('topbar-section-label').textContent = meta.crumb;
                 liveLink.href = '/work';
                 liveLabel.textContent = 'View Live Work';
+
+                if (key === 'subscribers' && window.NewsletterAdmin) window.NewsletterAdmin.open();
             }
 
             document.querySelectorAll('.sidebar-nav a[data-section]').forEach(a => {
@@ -1550,7 +1558,7 @@
 
         window.addEventListener('hashchange', () => {
             const target = window.location.hash.replace('#', '') || 'media';
-            if (['media', 'projects', 'analytics', 'settings', 'pricing'].includes(target)) {
+            if (['media', 'projects', 'subscribers', 'analytics', 'settings', 'pricing'].includes(target)) {
                 switchAdminSection(target, false);
             }
         });
@@ -2350,5 +2358,6 @@
 
         loadMedia();
     </script>
+    <script src="js/newsletter-admin.js"></script>
 </body>
 </html>
